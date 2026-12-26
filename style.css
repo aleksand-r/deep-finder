@@ -344,3 +344,5 @@ article{padding:12px 14px;margin:0 0 8px;--e:#3d5875;--f:var(--card)}article p{m
 #mus{padding-top:var(--st)}#mus>header{padding-left:calc(14px + var(--sl));padding-right:calc(4px + var(--sr));box-shadow:0 calc(-1*var(--st)) 0 #101929}#mup{padding-bottom:var(--sb)}.side #mup{padding-right:var(--sr)}.side #muc{left:calc(8px + var(--sl))}#mus.auc>header{padding-right:calc(14px + var(--sr))}
 .ld{margin-bottom:calc(max(6vh,18px) + var(--sb))}.short .ld{margin-bottom:calc(10px + var(--sb))}
 .side .shut #tabs{border:0}.side #pn header{box-shadow:var(--sr) 0 var(--strip)}
+#inst ol{margin:5px 0 6px;padding-left:20px}#inst li{margin:3px 0}#inst svg{display:inline-block;width:25px;height:25px;margin:0 3px;padding:4px;vertical-align:-7px;background:#dff1fb;border-radius:6px;fill:none;stroke:#0d2236;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#title:has(#inst:not([hidden])) :is(#how,.full:not(.setB)){display:none}

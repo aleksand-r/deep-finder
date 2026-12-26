@@ -40,6 +40,6 @@ function put(){if(!got)return;const s={...got.s,ts:Date.now()};
 $('movX').onclick=close;$('mov').onclick=e=>{if(e.target==$('mov'))close()};
 addEventListener('keydown',e=>{if($('mov').hidden)return;if(e.code=='Escape')close();if(e.target.tagName!='BUTTON'||e.code!='Enter'&&e.code!='Space')e.stopImmediatePropagation()},true);
 // титул на власному сайті: у браузері iPhone підказуємо іконку, у новій грі з іконки пропонуємо перенести прогрес
-if(!inClaude){const web=SCR.ios&&!SCR.app;$('movN').hidden=web||!!game.S.seen;$('movN').onclick=open;if(web){$('inst').hidden=false;$('inst').textContent='Щоб грати на весь екран: «Поширити» → «На Початковий екран» → «Додати». Далі запускай гру з іконки, прогрес перенесеш уже там.'}
+if(!inClaude){const web=SCR.ios&&!SCR.app;$('movN').hidden=web||!!game.S.seen;$('movN').onclick=open;if(web){$('inst').hidden=false;const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;$('inst').innerHTML=`<b>Щоб грати на весь екран</b><ol><li>Торкнись ${ic('M4 6h16M4 12h16M4 18h10')} ліворуч від адреси сайту. Якщо її там немає, шукай •••.</li><li>«Поширити» ${ic('M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2')}</li><li>«На Початковий екран», «Додати»</li></ol>Далі запускай гру з іконки, прогрес перенесеш уже там.`}
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
 return{open,close,pack,unpack}})();
