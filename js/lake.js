@@ -72,7 +72,7 @@ function buildLake(){
  // буй на ланцюзі
  {const x=BUOY.x,z=BUOY.z,y=ground(x,z);frame(x,z,0,0);put_(sph(.45,18,12),'#ff5b2e',0,.1,0);put_(cyl(.08,.12,.7,10),'#f4f3ea',0,.75,0);put_(sph(.1),'#ffd447',0,1.15,0);put_(cyl(.018,.018,-y,6),'#59666a',0,y/2,0);put_(box(.7,.45,.7),wood('#8b8f88'),0,y+.2,0)}
  // причал
- frame(LPIER.x,LPIER.z,0,0);for(let i=0;i<46;i++)put_(box(2.2,.07,.36),i%2?'#8f7a58':'#a58c64',0,.72,i*.4,[0,rr(-.01,.01),0]);for(let i=0;i<7;i++)for(const s of[-1,1]){const z=LPIER.z+.2+i*2.8,y=ground(s,z);put_(cyl(.1,.12,1.2-y,9),wood('#75583a'),s,(1.2+y)/2-.1,.2+i*2.8);solid.push({x:s,z,r:.16,y0:-99,y1:1})}
+ frame(LPIER.x,LPIER.z,0,0);for(let i=0;i<46;i++)rr(-.01,.01);{const L=[],R=[],y0=0;deck(L,0,y0+.726,LPIER.z,46,2.24,0,0,.4);for(let i=0;i<7;i++)for(const s of[-1.02,1.02]){const z=LPIER.z+.2+i*2.8;pile(L,R,s,z,y0+[1.20,1.06,1.12,1.0,1.16][(i*2+(s>0))%5],.108,s>0?i==1:i==2);solid.push({x:Math.sign(s),z,r:.16,y0:-99,y1:1})}for(const s of[-.9,.9])timber(L,new T.BoxGeometry(.09,.15,18.2,1,1,6),lin2('#7a5d3b'),2,9.1,.075,[s,y0+.61,LPIER.z+9]);coil(R,-.62,y0+.755,LPIER.z+1.5);ringStand(L,R,.86,y0+.75,LPIER.z+4.4,.5);planks(L);add(merge(R))}
  for(const s of[-.25,.25])put_(box(.06,2.3,.06),'#c9ccc4',s,-.1,-.25);for(let i=0;i<5;i++)put_(cyl(.025,.025,.5,6),'#c9ccc4',0,-1.1+i*.42,-.25,[0,0,1.57]);
  add(merge(A));A.length=0;
  // рослини й каміння

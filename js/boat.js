@@ -33,7 +33,7 @@ const bench=(z,d)=>{const t=(z+L)/(L+A),w=wy(t,.43)*2.02;for(let i=0;i<2;i++)P_(
 {const a=GEO.anchor.clone();a.computeBoundingBox();const c=a.boundingBox.getCenter(V());a.translate(-c.x,-c.y,-c.z);a.rotateX(H-.05);a.rotateY(.5);a.scale(1.15,1.15,1.15);a.translate(.02,.90,-1.92);S.push(a)}
 const coil=(x,y,z,r,n)=>{const p=[];for(let i=0;i<=n*14;i++){const a=i/14*2*PI,k=Math.floor(i/14);p.push([x+Math.cos(a)*(r-.028*(k%4)),y+.027*Math.floor(k/4)+.006*Math.sin(a*2),z+Math.sin(a)*(r-.028*(k%4))])}P_(tubeP(p,.0145,n*20,6),[(a,b,c)=>lin('#c9b483').multiplyScalar(.7+.3*Math.abs(Math.sin((a+c)*70+b*40))),.1,0])};coil(-.42,.20,-1.55,.2,9);
 {const c=PROP.crate(.52,.3,.36,{gap:1});c.rotateY(1.45);c.translate(.62,.185,-.42);S.push(c)}
-{const r=tor(.27,.065,2*PI,34);P_(r,[(x,y,z)=>lin(Math.sin(Math.atan2(y-.44,z-1.55)*4)>.55?'#f6f3ea':'#e4512d'),.45,0],[-.93,.44,1.55],[0,H,.2])}
+for(const[g,c]of ringParts(.27,.07))P_(g,[c,.3,0],[-.93,.46,1.55],[0,H,.2]);
 P_(rbox(.2,.34,.3,.03),['#b8322a',.5,0],[.68,.35,1.75]);P_(tubeP([[.68,.52,1.64],[.68,.57,1.68],[.68,.57,1.82],[.68,.52,1.86]],.014,14,8),['#b8322a',.5,0]);P_(cyl(.028,.028,.05,12),BLACK,[.68,.54,1.62]);
 // драбинка для пірнальника за кормою праворуч
 for(const x of[.42,.78])P_(tubeP([[x,.52,A-.12],[x,.72,A-.02],[x,.66,A+.13],[x,.1,A+.16],[x,-.95,A+.16]],.018,30,8),STEEL);for(let i=0;i<5;i++)P_(cyl(.016,.016,.36,8),STEEL,[.6,.32-i*.29,A+.16],[0,0,H]);

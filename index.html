@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <title>Deep Finder</title>
-<meta name="description" content="Гра від першої особи про пірнання: шукай загублені речі на дні, продавай їх або повертай власникам.">
+<meta name="description" content="Пірнай по загублені скарби: від рідної річки до океанської безодні. Повертай їх власникам, збирай власний музей або веди справи з чорним ринком. Ким ти станеш, вирішувати тобі.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg" sizes="any"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Deep Finder">
@@ -9,17 +9,17 @@
 <!-- без apple-mobile-web-app-status-bar-style: black-translucent на iOS 26-27 лишає порожню смугу внизу (WebKit 313800) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts/fonts.css?v=70fff15e">
-<link rel="stylesheet" href="style.css?v=1954a96b">
+<link rel="stylesheet" href="style.css?v=8b0df19c">
 </head><body>
 <canvas id="c" aria-label="Підводний світ річки"></canvas>
 <div id="mask"></div><div id="cold"></div><div id="dark"></div><div id="flash"></div>
 
 <section id="title">
   <h1>Deep Finder</h1>
-  <p>Маска, трубка і рідна річка. На дні лежить те, що люди губили роками: продай знахідку або поверни її власнику.</p>
+  <p>Пірнай по загублені скарби: від рідної річки до океанської безодні. Повертай їх власникам, збирай власний музей або веди справи з чорним ринком. Ким ти станеш, вирішувати тобі.</p>
   <button id="start" class="go" disabled>Завантаження</button>
   <button class="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>На весь екран</span></button>
-  <button class="setB full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h2M12 17h8"/><circle cx="16" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg><span>Звук і керування</span></button>
+  <button class="setB full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.700a3.300 3.300 0 100 6.600 3.300 3.300 0 000-6.600z"/><path d="M19.200 13.300l1.900 1.500-1.900 3.300-2.300-.900a7.600 7.600 0 01-2.200 1.300l-.400 2.400h-3.800l-.400-2.400a7.600 7.600 0 01-2.200-1.300l-2.300.900-1.900-3.300 1.900-1.500a7.600 7.600 0 010-2.600L3.700 9.200l1.900-3.300 2.300.900a7.600 7.600 0 012.200-1.300l.400-2.400h3.800l.400 2.400a7.600 7.600 0 012.200 1.300l2.300-.900 1.900 3.300-1.900 1.500a7.600 7.600 0 010 2.600z"/></svg><span>Налаштування</span></button>
   <div id="inst" hidden></div>
   <button id="movN" hidden>Перенести прогрес із Claude</button>
   <small id="how"></small>
@@ -36,7 +36,7 @@
   <button id="miniB" aria-label="Відкрити мапу"><canvas id="mini"></canvas></button>
   <button id="ashore">На берег</button>
   <button class="full" id="fullH" aria-label="На весь екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-  <button class="setB full" id="setH" aria-label="Звук і керування"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h2M12 17h8"/><circle cx="16" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg></button>
+  <button class="setB full" id="setH" aria-label="Налаштування й підказки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.700a3.300 3.300 0 100 6.600 3.300 3.300 0 000-6.600z"/><path d="M19.200 13.300l1.900 1.500-1.900 3.300-2.300-.900a7.600 7.600 0 01-2.200 1.300l-.400 2.400h-3.800l-.400-2.400a7.600 7.600 0 01-2.200-1.300l-2.300.900-1.900-3.300 1.900-1.500a7.600 7.600 0 010-2.600L3.700 9.200l1.900-3.300 2.300.900a7.600 7.600 0 012.200-1.300l.400-2.400h3.800l.400 2.400a7.600 7.600 0 012.200 1.300l2.300-.900 1.900 3.300-1.900 1.500a7.600 7.600 0 010 2.600z"/></svg></button>
   <div id="det" hidden><i></i><span></span></div>
   <div id="toast" role="status"></div>
   <div id="hint"></div>
@@ -59,7 +59,7 @@
 
 <section id="turn" role="dialog" aria-modal="true" aria-labelledby="turnT" hidden><div><h2 id="turnT">Вимкни автоповорот</h2><p id="turnP"></p><ol><li>Проведи пальцем униз від правого верхнього кута екрана.</li><li>Натисни замок із круглою стрілкою, щоб він засвітився.</li><li>Повернися в гру й поверни телефон верхом уліво.</li></ol><button id="turnX" class="go">Зрозуміло</button></div></section>
 
-<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div><header><h2 id="setT">Звук і керування</h2><button id="setX">Закрити</button></header><div class="sb"><h3>Гучність: <span id="volT" role="status"></span></h3><div class="vol"><button id="volM" aria-label="Тихіше">−</button><div id="volB" role="slider" tabindex="0" aria-label="Гучність" aria-valuemin="0" aria-valuemax="10"></div><button id="volP" aria-label="Гучніше">+</button></div><p id="volN"></p><button id="movO">Перенести прогрес</button><div id="keysL"></div></div></div></section>
+<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div><header><h2 id="setT">Налаштування</h2><button id="setX">Закрити</button></header><div class="sb"><h3>Гучність: <span id="volT" role="status"></span></h3><div class="vol"><button id="volM" aria-label="Тихіше">−</button><div id="volB" class="vb" role="slider" tabindex="0" aria-label="Гучність" aria-valuemin="0" aria-valuemax="10"></div><button id="volP" aria-label="Гучніше">+</button></div><p id="volN"></p><h3 id="senH" class="s2">Чутливість: <span id="senT" role="status"></span></h3><div class="vol"><button id="senM" aria-label="Повільніше">−</button><div id="senB" class="vb" role="slider" tabindex="0" aria-label="Чутливість" aria-valuemin="1" aria-valuemax="10"></div><button id="senP" aria-label="Швидше">+</button></div><button id="tipO">Показати підказки знову</button><button id="movO">Перенести прогрес</button><div id="keysL"></div></div></div></section>
 
 <section id="mov" role="dialog" aria-modal="true" aria-labelledby="movT" hidden><div><header><h2 id="movT">Перенести прогрес</h2><button id="movX">Закрити</button></header><div class="sb" id="movB"></div></div></section>
 
@@ -70,7 +70,7 @@
 
 <section id="shore" class="shut" hidden>
   <div id="mst"></div>
-  <div id="mtl"><button id="tod"></button><button id="snd" aria-label="Звук і керування"></button><button class="full" id="fullS" aria-label="На весь екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div id="mtl"><button id="tod"></button><button id="snd" aria-label="Налаштування й підказки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.700a3.300 3.300 0 100 6.600 3.300 3.300 0 000-6.600z"/><path d="M19.200 13.300l1.900 1.500-1.900 3.300-2.300-.900a7.600 7.600 0 01-2.200 1.300l-.400 2.400h-3.800l-.400-2.400a7.600 7.600 0 01-2.200-1.300l-2.300.900-1.900-3.300 1.900-1.500a7.600 7.600 0 010-2.600L3.700 9.200l1.900-3.300 2.300.900a7.600 7.600 0 012.200-1.300l.400-2.400h3.800l.400 2.400a7.600 7.600 0 012.200 1.300l2.300-.900 1.900 3.300-1.900 1.500a7.600 7.600 0 010 2.600z"/></svg><span>Налаштування</span></button><button class="full" id="fullS" aria-label="На весь екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div id="mgo"><div id="bub" class="said" hidden></div><button id="dive" class="go">Пірнати</button><button id="boatB" aria-label="Вийти в море човном"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14h20l-3 6H6zM11 14V3l7 8h-7"/></svg><span>Човен</span></button><button id="subB" aria-label="Батискаф: стан, покращення, занурення" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h7a6 6 0 010 12H8a6 6 0 010-12zM10 7V4h4M20.500 10l2-2M20.500 16l2 2M5 21.500h12"/><circle cx="8.500" cy="13" r="2.600"/></svg><span>Батискаф</span></button></div>
   <button id="push" role="status"></button>
   <div id="pn">
@@ -80,14 +80,15 @@
   </div>
 </section>
 <section id="mus" role="dialog" aria-modal="true" aria-label="Музей" hidden><header><h2 id="muT"></h2><b id="muM"></b><button id="muX" aria-label="На берег"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div id="muv"><button id="muc" aria-label="Настрій відвідувачів"></button><div id="mut" role="status"></div></div><div id="mup"><main id="muw"></main><footer id="muf"></footer><nav id="mun"></nav></div></section>
-<section id="gram" role="dialog" aria-modal="true" aria-label="Аквалангістограм" hidden><header id="gh"></header><main id="gv"></main><footer id="gf" hidden></footer><nav id="gn"></nav><div id="gt" role="status"></div></section>
-<script src="js/screen.js?v=cf70cf50"></script>
+<section id="gram" role="dialog" aria-modal="true" aria-label="Аквалангістограм" hidden><div id="gfr"><div id="gs" aria-hidden="true"><b></b><i></i><span></span></div><header id="gh"></header><main id="gv"></main><footer id="gf" hidden></footer><nav id="gn"></nav><div id="gt" role="status"></div></div></section>
+<button id="back" aria-label="Назад" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+<script src="js/screen.js?v=4c536911"></script>
 <script src="vendor/three.min.js?v=7b1c5d75"></script>
-<script src="js/data.js?v=997e4ef2"></script>
+<script src="js/data.js?v=2b8077bf"></script>
 <script src="js/data2.js?v=1dd2670b"></script>
 <script src="js/tex.js?v=0b789be8"></script>
 <script src="js/items-tex.js?v=7384274e"></script>
-<script src="js/world.js?v=b3383cfa"></script>
+<script src="js/world.js?v=e4204acf"></script>
 <script src="js/flora.js?v=d7901522"></script>
 <script src="js/items.js?v=8c2bcfbc"></script>
 <script src="js/items2.js?v=48fb2402"></script>
@@ -100,18 +101,18 @@
 <script src="js/props.js?v=056d50cc"></script>
 <script src="js/fish.js?v=961ee26e"></script>
 <script src="js/giants.js?v=f9200cab"></script>
-<script src="js/lake.js?v=190db9b4"></script>
-<script src="js/sea.js?v=d2e15b28"></script>
+<script src="js/lake.js?v=d2399360"></script>
+<script src="js/sea.js?v=6098524c"></script>
 <script src="js/sky.js?v=3bc37464"></script>
-<script src="js/boat.js?v=70df52a1"></script>
+<script src="js/boat.js?v=7597c188"></script>
 <script src="js/sites.js?v=1802a4aa"></script>
 <script src="js/deep.js?v=2dc96697"></script>
-<script src="js/ocean.js?v=96df8a6e"></script>
+<script src="js/ocean.js?v=c904cb8b"></script>
 <script src="js/hand-data.js?v=a43fa12b"></script>
 <script src="js/hands.js?v=a0dbd30d"></script>
 <script src="js/map.js?v=c30fc4bc"></script>
 <script src="js/shade.js?v=29819d89"></script>
-<script src="js/post.js?v=76efeddf"></script>
+<script src="js/post.js?v=457f2285"></script>
 <script src="js/gram-data.js?v=52c8e9d5"></script>
 <script src="js/gram.js?v=f1f3bf2d"></script>
 <script src="js/feed.js?v=6fa31276"></script>
@@ -126,8 +127,9 @@
 <script src="js/folk.js?v=0f1d4e72"></script>
 <script src="js/mus3d.js?v=22bd896b"></script>
 <script src="js/sub.js?v=60cfda4f"></script>
-<script src="js/gram-ui.js?v=80e5b75b"></script>
-<script src="js/mus-ui.js?v=f991c9d8"></script>
-<script src="js/game.js?v=e6a6e3a2"></script>
+<script src="js/gram-ui.js?v=e305a63d"></script>
+<script src="js/mus-ui.js?v=ec90e7af"></script>
+<script src="js/sound.js?v=d6bcc252"></script>
+<script src="js/game.js?v=4137ed0b"></script>
 <script src="js/move.js?v=e5313f17"></script>
 </body></html>

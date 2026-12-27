@@ -94,4 +94,4 @@ function close(){if(A)return;if(res||set){res=set=null;draw(1);return}hide();c.s
 addEventListener('keydown',e=>{if(!on||c.busy())return;if(e.code=='Escape'){e.preventDefault();e.stopPropagation();if(sel>=0&&!set&&!res&&!A){sel=-1;draw(1)}else close()}else if(A&&!A.end&&e.code=='Space'){e.preventDefault();const q=F.querySelector('.sell');if(q&&!e.repeat)q.click()}},true);
 // позначка на вкладці: музей просить уваги
 const badge=()=>{const s=S(),M=s.mu;return!M.o?s.lake&&s.money>=MUS.OPEN&&!M.hi:M.g>0||!MUS.list(s).length||MUS.mood(s).v<45};
-return{show,hide,tick,paint,stepper,badge,toast,get A(){return A},get on(){return on}}};
+return{show,hide,back:()=>{if(sel>=0&&!set&&!res&&!A){sel=-1;list=0;draw(1)}else if(tab!='hall'&&!set&&!res){tab='hall';draw(1)}else close()},tick,paint,stepper,badge,toast,get A(){return A},get on(){return on}}};

@@ -26,7 +26,7 @@ function useLoc(l){CUR.root.visible=false;CUR=l;l.root.visible=true;above=l.abov
 // ---------- спільні шейдери ----------
 // край мапи тіней згасає поступово
 T.ShaderChunk.shadowmap_pars_fragment=T.ShaderChunk.shadowmap_pars_fragment.replace(/return shadow;/,'vec2 ed_=abs(shadowCoord.xy-.5)*2.;return mix(shadow,1.,smoothstep(.72,.98,max(ed_.x,ed_.y)));');
-const U={uT:{value:0},uUnder:{value:0},uDens:{value:.15},uHi:{value:lin('#a9d39a')},uLo:{value:lin('#12504a')},uDim:{value:1},uTorch:{value:0},uCn:{value:V(.80,.97,.05)},uAtt:{value:1},uCaus:{value:null},uNoi:{value:null},uSun:{value:V(.45,.8,-.4).normalize()},uZen:{value:V(.16,.42,.70)},uHor:{value:V(.80,.87,.80)},uSunC:{value:V(1,.8,.5)},uLit:{value:1},uNight:{value:0},uCloud:{value:.5},uFog:{value:.0042},uRain:{value:0},uShaft:{value:1},uTree:{value:V(.13,.24,.12)},uSand:{value:null},uRock:{value:null},uBark:{value:null},uSplit:{value:0},uWv:{value:1},uClr:{value:.55},uMoss:{value:1},uDeep:{value:0},uTd:{value:12},uOld:{value:1},uDw:{value:V(.14,.50,.70)},uDe:{value:V(2.,1.16,1.02)},uNear:{value:24},uL0:{value:V(0,0,0)},uLx:{value:V(0,0,0)},uLy:{value:V(0,0,0)},uGlow:{value:0},uDk:{value:[0,1].map(()=>new T.Vector4(0,-999,0,0))},uDs:{value:[0,1].map(()=>V(.01,.01,.01))},uShow:{value:0},uDirt:{value:null},uAmt:{value:0},uFix:{value:0},uAtl:{value:null},uAtb:{value:null},uMn:{value:V(0,0,0)},uIv:{value:V(1,1,1)}};
+const U={uT:{value:0},uUnder:{value:0},uDens:{value:.15},uHi:{value:lin('#a9d39a')},uLo:{value:lin('#12504a')},uDim:{value:1},uTorch:{value:0},uCn:{value:V(.80,.97,.05)},uAtt:{value:1},uCaus:{value:null},uNoi:{value:null},uSun:{value:V(.45,.8,-.4).normalize()},uZen:{value:V(.16,.42,.70)},uHor:{value:V(.80,.87,.80)},uSunC:{value:V(1,.8,.5)},uLit:{value:1},uNight:{value:0},uCloud:{value:.5},uFog:{value:.0042},uRain:{value:0},uShaft:{value:1},uTree:{value:V(.13,.24,.12)},uSand:{value:null},uRock:{value:null},uBark:{value:null},uSplit:{value:0},uWv:{value:1},uClr:{value:.55},uMoss:{value:1},uDeep:{value:0},uTd:{value:12},uOld:{value:1},uDw:{value:V(.14,.50,.70)},uDe:{value:V(2.,1.16,1.02)},uNear:{value:24},uMe:{value:V(0,99,0)},uMw:{value:V(0,0,0)},uHp:{value:[V(0,99,0),V(0,99,0)]},uHv:{value:[V(0,0,0),V(0,0,0)]},uL0:{value:V(0,0,0)},uLx:{value:V(0,0,0)},uLy:{value:V(0,0,0)},uGlow:{value:0},uDk:{value:[0,1].map(()=>new T.Vector4(0,-999,0,0))},uDs:{value:[0,1].map(()=>V(.01,.01,.01))},uShow:{value:0},uDirt:{value:null},uAmt:{value:0},uFix:{value:0},uAtl:{value:null},uAtb:{value:null},uMn:{value:V(0,0,0)},uIv:{value:V(1,1,1)}};
 // текстури: доки картинка не готова, працює рівна сіра плитка
 const TEXR=[];
 // аркуш малюнків і рельєфів знахідок (items-tex.js)
@@ -110,20 +110,36 @@ coral:`#include <color_fragment>
  vec3 gN=normalize(vWN)*(gl_FrontFacing?1.:-1.),cq=vW*1.9;vec3 c1=mix(texture2D(uRock,cq.xy+cq.z*.3).rgb,texture2D(uSand,cq.xz*.7).rgb,smoothstep(.4,.7,abs(gN.y)));float big_=texture2D(uNoi,vW.xz*.9+vW.y).r;diffuseColor.rgb*=pow(c1.r/.55,1.5)*(.62+.55*big_);vec3 tN=normalize(gN+vec3(c1.g-.502,0.,c1.b-.502)*1.6);
  if(uDeep>.5){vec3 aw=abs(gN);vec2 cu=(aw.y>.6?vW.xz:aw.x>aw.z?vW.zy:vW.xy)*2.6;float ce=texture2D(uCaus,cu).r,cf=texture2D(uNoi,cu*2.6).r,ho=big_;
   diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.90);diffuseColor.rgb*=mix(1.18,.92,smoothstep(.15,.7,ce))*(.72+.95*cf);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.70,1.05,.80)+vec3(.02,.03,.008),smoothstep(.5,.7,ho)*.65);diffuseColor.rgb*=mix(.55,1.2,smoothstep(-.05,.40,vO.y));tN=normalize(tN+vec3(cf-.5,.2-ce,cf-.5)*.5);}`,
+// дошки й палі: волокно вздовж, сучки, цвяхи, мокре дерево біля води; vP = (вздовж, поперек, пів довжини, пів ширини в см + число дошки)
+plank:`#include <color_fragment>
+ vec3 gN=normalize(vWN)*(gl_FrontFacing?1.:-1.);float sd=fract(vP.w),hw=floor(vP.w)*.01;vec2 q=vP.xy;
+ float wv=texture2D(uNoi,vec2(q.x*.11+sd*7.3,q.y*.35+sd*3.1)).r-.5;float kn=0.;{float kx=(fract(sd*17.3)-.5)*1.7*vP.z,ky=(fract(sd*31.7)-.5)*1.1*hw;vec2 k=vec2((q.x-kx)*.42,q.y-ky);kn=step(.45,fract(sd*57.))*exp(-dot(k,k)*2600.);wv+=.55*exp(-dot(k,k)*700.)*sign(k.y+.0001);}
+ float g1=texture2D(uNoi,vec2(q.x*.055+sd*5.,q.y*2.3+wv*.30+sd*9.)).r,g2=texture2D(uBark,vec2(q.y*1.9+wv*.12+sd,q.x*.16+sd*4.)).r,rg=.5+.5*sin((q.y+wv*.07)*190.+sd*40.);
+ float gr_=(g1-.5)*1.5+(g2-.5)*.75+(rg-.5)*.20;diffuseColor.rgb*=clamp(.96+gr_*.72,.42,1.45);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.42,.34,.28),kn*.85);
+ float lum=dot(diffuseColor.rgb,vec3(.33));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(lum)*vec3(1.05,1.,.93),smoothstep(.42,.72,texture2D(uNoi,vW.xz*.31+sd).r)*.45);
+ if(vP.z<4.){float ed=hw-abs(q.y);diffuseColor.rgb*=mix(.62,1.,smoothstep(0.,.022,ed))*mix(.72,1.,smoothstep(0.,.05,vP.z-abs(q.x)));
+  vec2 nq=vec2(vP.z-.15-abs(q.x),abs(q.y)-hw*.52);float nd=length(nq);diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.40*smoothstep(.05,.012,length(nq*vec2(.35,1.)))),vec3(.10,.085,.075),smoothstep(.0125,.009,nd));}
+ float wt_=smoothstep(.55,.06,vW.y+(g1-.5)*.35);diffuseColor.rgb*=mix(vec3(1.),vec3(.50,.47,.43),wt_);
+ float sl=smoothstep(.16,-.04,vW.y+(g2-.5)*.18)*smoothstep(.30,.56,texture2D(uNoi,vec2(q.y*1.7+sd,vW.y*.9)).r+.12);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.055,.085,.030)*(.7+.9*g2),sl*.75);
+ vec3 up_=abs(gN.y)>.9?vec3(1.,0.,0.):vec3(0.,1.,0.);vec3 tN=normalize(gN+normalize(cross(gN,up_)+vec3(.001))*gr_*.10);`,
 bark:`#include <color_fragment>
  vec3 gN=normalize(vWN)*(gl_FrontFacing?1.:-1.);vec3 aw=abs(gN);vec2 bu=aw.y>.75?vW.xz*vec2(1.,.35):aw.x>aw.z?vec2(vW.y,vW.z*.4):vec2(vW.y,vW.x*.4);vec3 b1=texture2D(uBark,bu.xy*1.15).rgb,b2=texture2D(uRock,vW.xz*.5+vW.yy*.6).rgb;
  diffuseColor.rgb*=pow(b1.r/.5,1.4)*(.55+.5*b2.r/.5);vec3 tN=normalize(gN+vec3(b2.g-.502,b1.g-.502,b2.b-.502)*1.3);
  float al=smoothstep(.2,-.6,vW.y)*uMoss*smoothstep(-.2,.7,tN.y)*smoothstep(.42,.66,texture2D(uNoi,vW.xz*.23+vW.y*.2).r);diffuseColor.rgb=mix(diffuseColor.rgb,dot(diffuseColor.rgb,vec3(.34,.5,.16))*vec3(1.0,1.35,.42),al*.7);`};
 function mat(o={}){const{sway,fish,skin,clean,obj,tex,near,...p}=o,det=!(sway||fish||skin||clean||obj||tex),m=new T.MeshLambertMaterial({vertexColors:true,...p});
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
-  s.vertexShader=(fish?'attribute vec4 aB;attribute float aP;varying vec4 vB;':'')+(obj?'attribute vec2 aG;attribute vec4 aT;varying vec2 vG;varying vec4 vT;'+(obj>1?'attribute vec4 aN;varying vec4 vN;':''):'')+(tex?'varying vec3 vWN;':'')+'varying vec3 vW,vO;uniform float uT,uNear;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-   vO=position;${obj?'vG=aG;vT=aT;'+(obj>1?'vN=aN;':''):''}
+  s.vertexShader=(fish?'attribute vec4 aB;attribute float aP;varying vec4 vB;':'')+(obj?'attribute vec2 aG;attribute vec4 aT;varying vec2 vG;varying vec4 vT;'+(obj>1?'attribute vec4 aN;varying vec4 vN;':''):'')+(tex?'varying vec3 vWN;':'')+(tex=='plank'?'attribute vec4 aPl;varying vec4 vP;':'')+'varying vec3 vW,vO;uniform float uT,uNear;uniform vec3 uMe,uMw;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   vO=position;${tex=='plank'?'vP=aPl;':''}${obj?'vG=aG;vT=aT;'+(obj>1?'vN=aN;':''):''}
    #ifdef USE_INSTANCING
    vec3 ip=instanceMatrix[3].xyz;${near?'transformed*=1.-smoothstep(uNear-7.,uNear-1.,distance(ip.xz,cameraPosition.xz)+fract(ip.x*7.3)*3.);':''}
    #else
    vec3 ip=vec3(0.);
    #endif
-   ${sway?`float sw=position.y*position.y*${sway};transformed.x+=sin(uT*.9+ip.x*.6+position.y*1.4)*sw;transformed.z+=cos(uT*.7+ip.z*.5+position.y*1.1)*sw*.7;`:''}
+   ${sway?`float sw=position.y*position.y*${sway};transformed.x+=sin(uT*.9+ip.x*.6+position.y*1.4)*sw;transformed.z+=cos(uT*.7+ip.z*.5+position.y*1.1)*sw*.7;
+   #ifdef USE_INSTANCING
+   {// стебла розходяться перед пірнальником і хитаються йому вслід
+   vec3 wp=(instanceMatrix*vec4(position,1.)).xyz;vec2 aw=ip.xz-uMe.xz;float ad=length(aw);if(ad<3.2){float hy=wp.y-uMe.y,bend=min(1.,position.y*position.y*1.6),ne=exp(-ad*ad*1.15)*smoothstep(1.5,.35,abs(hy)-.1);vec2 dr=ad>.02?aw/ad:vec2(1.,0.);vec3 pw=vec3(dr.x,-.30,dr.y)*ne*.62+vec3(uMw.x,uMw.y*.35,uMw.z)*exp(-ad*ad*.55)*smoothstep(2.2,.5,abs(hy))*.17;transformed+=(pw*bend)*mat3(instanceMatrix)/max(.04,dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz));}}
+   #endif`:''}
    ${fish==2?BEASTV:fish?`vB=aB;{float fz=clamp(.3-position.z,0.,1.),fw=.010+fz*fz*.15;if(aB.w>8.5)transformed.y+=sin(uT*3.4+position.z*4.)*fw*.9;else transformed.x+=sin(aP+position.z*5.5)*fw;}`:''}`)
    .replace('#include <project_vertex>',`#include <project_vertex>
    vec4 wq=vec4(transformed,1.);
@@ -133,7 +149,7 @@ function mat(o={}){const{sway,fish,skin,clean,obj,tex,near,...p}=o,det=!(sway||f
    vW=(modelMatrix*wq).xyz;${tex?'vWN=inverseTransformDirection(transformedNormal,viewMatrix);':''}`);
   if(fish==2){s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>',BEASTN);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',BEASTB)}
   if(tex)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',TEXF[tex].replace('TS',o.scale_||'.36')).replace('#include <normal_fragment_maps>','normal=normalize((viewMatrix*vec4(gN+(tN-gN)*1.35,0.)).xyz);');
-  s.fragmentShader=(tex?'varying vec3 vWN;uniform sampler2D uSand,uRock,uBark;':det?'uniform sampler2D uRock;':'')+(obj?'varying vec2 vG;varying vec4 vT;uniform float uShow;uniform sampler2D uAtl,uAtb;'+(obj>1?'varying vec4 vN;precision highp sampler3D;uniform sampler3D uDirt;uniform float uAmt,uFix;uniform vec3 uMn,uIv;':''):'')+(fish?'varying vec4 vB;float hash_(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+(fish==2?BEASTH:''):'')+'varying vec3 vW,vO;uniform sampler2D uCaus;\n'+COMMON+DARKF+(fish?s.fragmentShader.replace('#include <color_fragment>',fish==2?BEASTF:FISHF):obj?s.fragmentShader.replace('#include <color_fragment>',obj>1?OBJW:OBJF).replace('#include <normal_fragment_maps>',OBJB):skin?s.fragmentShader.replace('#include <color_fragment>',SKINF):sway?s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;'):s.fragmentShader).replace('#include <opaque_fragment>',`
+  s.fragmentShader=(tex=='plank'?'varying vec4 vP;':'')+(tex?'varying vec3 vWN;uniform sampler2D uSand,uRock,uBark;':det?'uniform sampler2D uRock;':'')+(obj?'varying vec2 vG;varying vec4 vT;uniform float uShow;uniform sampler2D uAtl,uAtb;'+(obj>1?'varying vec4 vN;precision highp sampler3D;uniform sampler3D uDirt;uniform float uAmt,uFix;uniform vec3 uMn,uIv;':''):'')+(fish?'varying vec4 vB;float hash_(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+(fish==2?BEASTH:''):'')+'varying vec3 vW,vO;uniform sampler2D uCaus;\n'+COMMON+DARKF+(fish?s.fragmentShader.replace('#include <color_fragment>',fish==2?BEASTF:FISHF):obj?s.fragmentShader.replace('#include <color_fragment>',obj>1?OBJW:OBJF).replace('#include <normal_fragment_maps>',OBJB):skin?s.fragmentShader.replace('#include <color_fragment>',SKINF):sway?s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;'):s.fragmentShader).replace('#include <opaque_fragment>',`
    vec3 col=outgoingLight,rd=vW-cameraPosition;float dist=length(rd);rd/=dist;float SH=getShadowMask();
    float dep=max(0.,-vW.y);
    ${det?`vec3 dn=inverseTransformDirection(normal,viewMatrix);float g2=mix(texture2D(uNoi,(vW.xz+vW.yy)*.31).r,texture2D(uNoi,(vW.xy+vW.zz)*.31).r,.5-.5*dn.y),wet=smoothstep(.15,-.3,vW.y);
@@ -253,7 +269,8 @@ const _o=new T.Object3D();
 // Екземпляри розкладаємо по клітинках 32 м: далекі й ті, що за спиною, не малюються.
 function scatter(g,m,n,place,parent=CUR.root,CS_=m.near?9:g.low?14:32){const cells=new Map();let k=0,guard=0;while(k<n&&guard++<n*40){_o.position.set(0,0,0);_o.rotation.set(0,rnd()*6.28,0);_o.scale.setScalar(1);const c=place(_o);if(!c)continue;_o.updateMatrix();const key=Math.floor(_o.position.x/CS_)+','+Math.floor(_o.position.z/CS_);(cells.get(key)||cells.set(key,[]).get(key)).push([_o.matrix.clone(),c.isColor?c:_white]);k++}
  for(const L of cells.values()){const I=new T.InstancedMesh(g,m,L.length);L.forEach(([a,c],i)=>{I.setMatrixAt(i,a);I.setColorAt(i,c)});I.computeBoundingSphere();I.boundingSphere.radius+=.6;parent.add(I);if(g.low){const l=I.lo=new T.InstancedMesh(g.low,m,L.length);l.instanceMatrix=I.instanceMatrix;l.instanceColor=I.instanceColor;l.boundingSphere=I.boundingSphere;l.visible=false;parent.add(l)}if(parent==CUR.root)CUR.cells.push(I)}}
-function cullCells(p,far){U.uNear.value=U.uUnder.value?[0,10,17,24][SHADE.level]:9;for(const I of CUR.cells){const b=I.boundingSphere;const d=b.center.distanceTo(p),v=d-b.radius<(I.material.near?U.uNear.value:far);if(I.lo){const n=d<LODD[SHADE.level];I.visible=v&&n;I.lo.visible=v&&!n}else I.visible=v}}
+// дрібні рослини видно однаково далеко з поверхні й з-під води (wet), межа рухається плавно
+let nearS=0;function cullCells(p,far,wet){const nw=wet||U.uUnder.value?[0,10,17,24][SHADE.level]:9;nearS=nearS&&Math.abs(nw-nearS)<16?nearS+clamp(nw-nearS,-.12,.12):nw;U.uNear.value=nearS;for(const I of CUR.cells){const b=I.boundingSphere;const d=b.center.distanceTo(p),v=d-b.radius<(I.material.near?U.uNear.value:far);if(I.lo){const n=d<LODD[SHADE.level];I.visible=v&&n;I.lo.visible=v&&!n}else I.visible=v}}
 // зблизька повна модель, далі легка
 const LODD=[0,9,14,18];
 const _white=new T.Color(1,1,1),tint=(a,b)=>{const v=rr(a,b);return new T.Color(v,v*rr(.92,1.05),v*rr(.85,1))};
@@ -276,19 +293,59 @@ scatter(merge([part(sph(.05,8,6),'#ffd447',[0,.07,0]),...[...Array(8)].map((_,i)
 // мушлі
 scatter(merge([part(sph(.09,10,6),(x,y,z)=>lin(Math.sin(Math.hypot(x,z)*120)>.2?'#4c4638':'#86795a'),[0,0,0],[0,0,0],[1,.35,.7])]),M0,130,o=>{if(!inRiver(o,1.5,8))return;o.rotation.z=rr(-.5,.5);o.position.y+=.02;o.scale.setScalar(rr(.6,1.2));return tint(.8,1.3)});
 
+// ---------- дерево причалів і рятувальний круг ----------
+// тор як у справжнього круга: вісім рівних секцій, червоні й білі, шви рівні, бо кожна секція окрема; по краю капроновий шнур у чотирьох манжетах
+function ringParts(R=.3,r=.085){const L=[],Z=Math.PI/4,wear=(c,d)=>(x,y,z)=>lin(c).multiplyScalar(1-d*clamp(noise(x*19+3,y*19+z*23)+.35*noise(x*61,y*57+z*44),0,1));
+ for(let i=0;i<8;i++){const a=i*Z-Z/2,n=9,m=14,g=grid(n,m,(p,q)=>{const t=a+Z*p/n,f=q/m*6.28318,k=R+r*Math.cos(f);return[Math.cos(t)*k,Math.sin(t)*k,Math.sin(f)*r*.86]}),P=g.attributes.position,N=g.attributes.normal;
+  for(let j=0;j<P.count;j++){const x=P.getX(j),y=P.getY(j),h=Math.hypot(x,y);N.setXYZ(j,(x-x/h*R)/r,(y-y/h*R)/r,P.getZ(j)/r)}L.push([g,i%2?wear('#f3efe4',.22):wear('#cf3022',.30)])}
+ for(let i=0;i<8;i++){const t=i*Z+Z/2;L.push([new T.TorusGeometry(r*1.012,.0035,5,20).rotateX(Math.PI/2).translate(R,0,0).scale(1,1,.88).rotateZ(t),'#8d2a20'])}
+ const O=[];for(let i=0;i<=96;i++){const t=i/96*6.28318,k=Math.abs(Math.sin(t*2-Math.PI/2+Math.PI/2));O.push(V(Math.cos(t)*(R+r+.010+.036*k),Math.sin(t)*(R+r+.010+.036*k)-.016*k,.0))}
+ L.push([new T.TubeGeometry(new T.CatmullRomCurve3(O,true),120,.0105,6,true),(x,y)=>lin('#e6dcc0').multiplyScalar(.74+.26*Math.abs(Math.sin(Math.atan2(y,x)*70)))]);
+ for(let i=0;i<4;i++)L.push([new T.CylinderGeometry(r*1.05,r*1.05,.058,18,1,true).translate(R,0,0).scale(1,1,.9).rotateZ(i*Math.PI/2),'#e9e4d6']);
+ return L}
+const ringPut=(L,p,r,s=1)=>ringParts().forEach(([g,c])=>L.push(part(g,c,p,r,s)));
+// брус або паля з волокном: до position, normal, color додає aPl
+function timber(L,g,c,ax,half,hw,p=[0,0,0],r=[0,0,0]){g=g.index?g.toNonIndexed():g;const P=g.attributes.position,N=g.attributes.normal,n=P.count,A=new Float32Array(n*4),sd=hash(L.length*3.7,p[0]*1.3+p[2]*2.1)*.96+.02;
+ for(let i=0;i<n;i++){const q=[P.getX(i),P.getY(i),P.getZ(i)],m=[Math.abs(N.getX(i)),Math.abs(N.getY(i)),Math.abs(N.getZ(i))];let u=q[ax],v;if(half>4)v=Math.atan2(q[2],q[0])*hw;else{const o=[0,1,2].filter(k=>k!=ax);v=m[o[0]]>m[o[1]]?q[o[1]]:q[o[0]];if(m[ax]>.7){u=q[1];v=q[o[0]==1?o[1]:o[0]]}}A.set([u,v,half,Math.round(hw*100)+sd],i*4)}
+ g=part(g,c,p,r);g.setAttribute('aPl',new T.BufferAttribute(A,4));L.push(g)}
+function planks(L,par){PLANKM=PLANKM||mat({tex:'plank'});const g=merge(L);let n=0;L.forEach(q=>n+=q.attributes.aPl.array.length);const a=new Float32Array(n);n=0;L.forEach(q=>{a.set(q.attributes.aPl.array,n);n+=q.attributes.aPl.array.length});g.setAttribute('aPl',new T.BufferAttribute(a,4));return add(g,PLANKM,par||CUR.root)}
+let PLANKM=null;const RINGA=.75,lin2=c=>{const k=lin(c);return()=>k};const WOODS=['#a98a60','#9a7b53','#b3966c','#8d7049','#a2855f','#978062','#b09069'];
+// настил: дошки трохи різні за тоном, шириною й довжиною, між ними щілини; ax: уздовж якої осі лежать дошки (0 = x, 2 = z)
+function deck(L,x,y,z,n,w,ax,sx=0,sz=0){for(let i=0;i<n;i++){const h=hash(i*1.7+x,z+ax*5),h2=hash(i*3.1+z,x+9),h3=hash(i*5.3,x+z),l=w+(h-.5)*.09,d=.366+(h2-.5)*.018,t=.055,g=new T.BoxGeometry(ax?d:l,t,ax?l:d,ax?1:3,1,ax?3:1),P=g.attributes.position;
+  for(let j=0;j<P.count;j++){const u=(ax?P.getZ(j):P.getX(j))/w;P.setY(j,P.getY(j)+(h3-.5)*.022*(u*u*4)+(P.getY(j)>0?0:0))}
+  const k=lin(WOODS[h3*7|0]).multiplyScalar(.80+.30*h2);timber(L,g,()=>k,ax,l/2,d/2,[x+i*sx+(ax?0:(h2-.5)*.03),y+(h-.5)*.010,z+i*sz+(ax?(h2-.5)*.03:0)],[ax?0:(h3-.5)*.012,(h-.5)*.014,ax?(h3-.5)*.012:0])}}
+// паля: трохи нерівна, верх стесаний, на деяких канат
+function pile(L,R,x,z,top,r,rope){const y=ground(x,z),H_=top-y+.3,g=new T.CylinderGeometry(r*.94,r*1.08,H_,12,6),P=g.attributes.position,s=hash(x*7,z*3);for(let i=0;i<P.count;i++){const a=Math.atan2(P.getZ(i),P.getX(i)),k=1+.05*Math.sin(a*2+s*9)+.03*Math.sin(a*5+P.getY(i)*3);P.setX(i,P.getX(i)*k);P.setZ(i,P.getZ(i)*k)}
+ const k=lin(['#8a6c4a','#7c6143','#937757'][s*3|0]);timber(L,g,(a,b,c)=>b>top-.012?k.clone().multiplyScalar(1.12):k,1,9,r,[x,top-H_/2,z],[(s-.5)*.02,s*3,(hash(z,x)-.5)*.02]);
+ if(rope)for(let i=0;i<4;i++)R.push(part(new T.TorusGeometry(r*1.06,.015,6,20),(a,b,c)=>lin('#cdb98c').multiplyScalar(.62+.38*Math.abs(Math.sin(Math.atan2(c-z,a-x)*13+b*60))),[x,top-.14-i*.029,z],[Math.PI/2+.05*(i%2-.5),0,0]))}
+// бухта каната на дошках
+function coil(R,x,y,z,r=.24){for(let k=0;k<3;k++)for(let i=0;i<5-k;i++)R.push(part(new T.TorusGeometry(r-i*.034-k*.012,.0165,6,26),(a,b,c)=>lin('#c9b483').multiplyScalar(.58+.42*Math.abs(Math.sin(Math.atan2(c-z,a-x)*15+i*2+k))),[x,y+.017+k*.029,z],[Math.PI/2+(hash(i,k)-.5)*.06,0,0]))}
+// стійка з кругом: стовпчик, перекладина, гак
+function ringStand(L,R,x,y,z,a){const c=Math.cos(a),s=Math.sin(a),k=lin('#9b7c55');timber(L,new T.BoxGeometry(.09,1.5,.09,1,3,1),()=>k,1,.75,.045,[x,y+.75,z],[0,a,0]);timber(L,new T.BoxGeometry(.5,.09,.04),()=>k,0,.25,.045,[x+s*.055,y+1.30,z+c*.055],[0,a,0]);R.push(part(new T.CylinderGeometry(.012,.012,.16,8),'#7d8488',[x+s*.13,y+1.21,z+c*.13],[Math.PI/2,0,0]));ringPut(R,[x+s*.155,y+.93,z+c*.155],[0,a,0])}
+
 // ---------- причал, човен, міст, авто ----------
-(function(){const L=[],wood=()=>rnd()<.5?'#9b7a4e':'#84663f',x0=PIER.x-1,z=PIER.z;
- for(let i=0;i<38;i++)L.push(part(box(.36,.07,2.1),wood(),[x0+i*.4,.72+rr(-.01,.01),z],[0,rr(-.01,.01),0]));
- for(let i=0;i<5;i++)for(const s of[-.95,.95]){const x=x0+.1+i*2.6,y=ground(x,z+s);L.push(part(cyl(.11,.13,1.15-y,9),(a,b)=>lin(b<.05?'#4f5a34':'#75583a'),[x,(1.15+y)/2-.2,z+s]));solid.push({x,z:z+s,r:.16,y0:-20,y1:1})}
- L.push(part(box(15,.12,.1),'#6d5234',[x0+7.3,.62,z-.95]),part(box(15,.12,.1),'#6d5234',[x0+7.3,.62,z+.95]));
- for(const s of[-.25,.25])L.push(part(box(.06,2.3,.06),'#c9ccc4',[x0-.25,-.1,z+s]));for(let i=0;i<5;i++)L.push(part(cyl(.025,.025,.5,6),'#c9ccc4',[x0-.25,-1.1+i*.42,z],[Math.PI/2,0,0]));
- L.push(part(tor(.3,.09),(a,b,c)=>lin(Math.sin(Math.atan2(b-1.05,a-x0-3)*4)>0?'#ff5b2e':'#fff'),[x0+3,1.05,z+1.02]));
- add(merge(L))})();
-(function(){const g=new T.CylinderGeometry(1,1,3.8,14,10,true,0,Math.PI),P=g.attributes.position;g.rotateX(Math.PI/2);g.rotateZ(Math.PI/2);
- for(let i=0;i<P.count;i++){const z=P.getZ(i)/1.9,k=1-Math.pow(Math.abs(z),2.4)*.94;let x=P.getX(i),y=P.getY(i);P.setXYZ(i,x*k*.75,Math.abs(y)*-.6*(.6+.4*k)+z*z*.22,P.getZ(i))}g.computeVertexNormals();
- const pl=(x,y,z)=>lin(Math.sin(y*38)>.75?'#3a2e1d':noise(x*4,z*3)>.2?'#5d6a3a':'#8c6a40'),L=[part(g,pl)];
- for(const z of[-.9,.1,1])L.push(part(box(1.25,.06,.26),'#7b5d38',[0,-.12,z]));for(let i=-3;i<4;i++)L.push(part(tor(.6,.025,3.14,10),'#5d4528',[0,-.05,i*.42],[0,0,Math.PI],[1,.85,1]));
- L.push(part(cyl(.03,.035,2.3,6),'#8a6b42',[1.1,-.35,.4],[1.5,.4,0]),part(box(.2,.03,.55),'#8a6b42',[1.6,-.42,1.5],[0,.4,.1]));
+(function(){for(let i=0;i<114;i++)rnd();// стільки випадкових чисел брав старий причал: решта річки лишається на місцях
+ const L=[],R=[],x0=PIER.x-1,z=PIER.z;PLANKM=PLANKM||mat({tex:'plank'});
+ deck(L,x0,.728,z,38,2.14,2,.4,0);
+ for(let i=0;i<5;i++)for(const s of[-.98,.98]){const x=x0+.1+i*2.6;pile(L,R,x,z+s,[1.22,1.08,1.14,1.05,1.17][(i*2+(s>0))%5],.112,s>0?i==1:i==0);solid.push({x,z:z+Math.sign(s)*.95,r:.16,y0:-20,y1:1})}
+ for(const s of[-.86,.86])timber(L,new T.BoxGeometry(15,.15,.09,6,1,1),lin2('#7a5d3b'),0,4.1,.075,[x0+7.3,.615,z+s]);for(let i=0;i<5;i++)timber(L,new T.BoxGeometry(.11,.13,2.0),lin2('#6d5234'),2,1,.065,[x0+.22+i*2.6,.49,z]);
+ for(const s of[-.25,.25])R.push(part(new T.CylinderGeometry(.024,.024,2.5,10),'#c3c9c8',[x0-.27,.02,z+s]),part(new T.TorusGeometry(.12,.024,8,12,Math.PI/2),'#c3c9c8',[x0-.15,1.27,z+s],[0,0,Math.PI/2]));for(let i=0;i<5;i++)R.push(part(new T.CylinderGeometry(.02,.02,.5,8),'#c3c9c8',[x0-.27,-1.1+i*.42,z],[Math.PI/2,0,0]));
+ ringStand(L,R,x0+3,.75,z+.80,RINGA);coil(R,x0+1.15,.757,z-.55);
+ planks(L);add(merge(R))})();
+// старий човен на дні: суцільний корпус внахлист, глуха корма, планшир, шпангоути, лави
+(function(){const Ln=3.9,W=t=>.76*(t<.4?.70+.30*Math.sin(t/.4*Math.PI/2):1-Math.pow((t-.4)/.6,2.5)*.985),kl=t=>-.62+.10*(1-t)**3+.62*Math.pow(Math.max(0,(t-.55)/.45),2.6),tp=t=>.02+.05*(1-t)**2+.30*Math.pow(t,2.4),
+  pt=(t,u,k=1,o=0)=>{const q=(u*6)%1,y0=kl(t)+(1-k)*.55;return[W(t)*k*Math.pow(Math.sin(u*Math.PI/2),.72)+(u<.995?o*.022*(1-q):0),y0+(tp(t)-y0)*Math.pow(u,1.4),(t-.5)*Ln]};
+ const old=(b,d)=>(x,y,z)=>{const n=noise(x*4+y*3,z*3)+.4*noise(x*13,z*9+y*17);return lin(n>.24?'#56643a':n<-.42?'#3d3020':b).multiplyScalar(.70+.34*Math.abs(Math.sin(d(x,y,z)+noise(z*2,x*7+y*5)*3))+.12*noise(x*19,z*4+y*21))};
+ const out=old('#87653c',(x,y,z)=>y*34),inn=old('#74552f',(x,y,z)=>y*30),brd=old('#8d6b42',(x,y,z)=>z*28),L=[];
+ for(const s of[-1,1]){L.push(part(grid(34,30,(i,j)=>{const p=pt(i/34,j/30,1,1);return[p[0]*s,p[1],p[2]]}),out),part(grid(34,18,(i,j)=>{const p=pt(i/34,j/18,.945);return[p[0]*s,p[1]+.004,p[2]]}),inn));
+  for(let i=0;i<9;i++){const t=.09+i*.095,q=[];for(let j=0;j<=10;j++){const p=pt(t,j/10*.97,.925);q.push(V(p[0]*s,p[1],p[2]))}L.push(part(new T.TubeGeometry(new T.CatmullRomCurve3(q),14,.026,6),inn))}
+  const g=[];for(let i=0;i<=26;i++){const p=pt(i/26,1,.985);g.push(V(p[0]*s,p[1]+.012,p[2]))}L.push(part(new T.TubeGeometry(new T.CatmullRomCurve3(g),60,.040,8),brd))}
+ // корма: товста дошка на всю ширину, без просвіту
+ for(const z of[0,.075])L.push(part(grid(28,8,(i,j)=>{const u=i/14-1,p=pt(0,Math.abs(u),1),y=lerp(p[1],tp(0)+.03,j/8);return[Math.sign(u)*p[0],y,-Ln/2-.022+z]}),(x,y,z)=>lin(noise(x*5,y*7+z)>.38?'#6d7446':'#a37d4e').multiplyScalar((Math.abs(((y+.62)*6.2)%1-.5)>.45?.5:1)*(.86+.2*noise(x*6,y*31)))));
+ L.push(part(new T.BoxGeometry(W(0)*2+.10,.075,.17,6,1,1),brd,[0,tp(0)+.045,-Ln/2+.02]));for(const s of[-1,1])L.push(part(new T.BoxGeometry(.05,.20,.05),'#4c3a24',[s*.2,tp(0)+.10,-Ln/2-.05]));
+ for(const[t,w]of[[.24,.30],[.5,.28],[.76,.24]]){const h=pt(t,.62,.94);L.push(part(new T.BoxGeometry(h[0]*2,.05,w,6,1,1),brd,[0,h[1],h[2]]))}
+ {const q=[];for(let i=0;i<=8;i++){const t=.86+i*.0175;q.push(V(0,kl(t)-.02,(t-.5)*Ln+.01))}q.push(V(0,tp(1)+.10,.5*Ln+.03));L.push(part(new T.TubeGeometry(new T.CatmullRomCurve3(q),20,.045,7),brd))}
+ L.push(part(new T.CylinderGeometry(.028,.034,2.3,8),brd,[.98,-.35,.4],[1.5,.4,0]),part(new T.BoxGeometry(.17,.03,.55),brd,[1.45,-.40,1.5],[0,.4,.1]));
  const b=add(merge(L),M2);b.position.set(BOAT.x,ground(BOAT.x,BOAT.z)+.5,BOAT.z);b.rotation.set(.06,.7,.24);solid.push({x:BOAT.x,z:BOAT.z,r:.7,y0:-20,y1:b.position.y-.1})})();
 // сітка nu×nv за формулою: гладкі нормалі
 function grid(nu,nv,f){const P=[],I=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++)P.push(...f(i,j));for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;I.push(a,b,a+1,b,b+1,a+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g}
@@ -388,15 +445,17 @@ for(let i=0;i<783;i++)rnd();
  fragmentShader:COMMON+`varying vec2 q;varying float a;void main(){if(und()<.5)discard;float k=pow(max(0.,1.-abs(q.x)),1.8)*pow(1.-q.y,1.7)*smoothstep(0.,.04,q.y)*a*.42*uDim;gl_FragColor=vec4(mix(uHi,vec3(.9,1.,.75)*uLit,.45)*k*uShaft,0.);}`});
  const o=add(I,m,below);o.frustumCulled=false;o.renderOrder=3;
  const N=420,pg=new T.BufferGeometry(),pp=new Float32Array(N*3);for(let i=0;i<pp.length;i++)pp[i]=rnd();pg.setAttribute('position',new T.BufferAttribute(pp,3));
- const pm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,uniforms:{...U,uPx:{value:1}},vertexShader:`uniform float uT,uPx;varying float a,q;void main(){vec3 c=cameraPosition;float h=fract(position.x*57.3+position.y*31.7);q=h<.14?2.:h<.20?1.:0.;
- vec3 p=position*10.+vec3(sin(uT*.13+position.y*9.),(q>1.5?.05:-.05)*uT,uT*.07);p=mod(p-c+5.,10.)-5.+c;vec4 v=viewMatrix*vec4(p,1.);float d=-v.z;a=smoothstep(5.,2.,d)*smoothstep(q>.5&&q<1.5?.5:.25,.9,d)*step(p.y,-.05);
+ const pm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,uniforms:{...U,uPx:{value:1}},vertexShader:`uniform float uT,uPx;uniform vec3 uHp[2],uHv[2];varying float a,q;void main(){vec3 c=cameraPosition;float h=fract(position.x*57.3+position.y*31.7);q=h<.14?2.:h<.20?1.:0.;
+ vec3 p=position*10.+vec3(sin(uT*.13+position.y*9.),(q>1.5?.05:-.05)*uT,uT*.07);p=mod(p-c+5.,10.)-5.+c;for(int i=0;i<2;i++){vec3 hq=p-uHp[i];float hg=exp(-dot(hq,hq)*7.);p+=(uHv[i]*.13+cross(uHv[i],hq)*.8)*hg;}vec4 v=viewMatrix*vec4(p,1.);float d=-v.z;a=smoothstep(5.,2.,d)*smoothstep(q>.5&&q<1.5?.5:.25,.9,d)*step(p.y,-.05);
  float tw=pow(.5+.5*sin(uT*(1.1+position.x*1.7)+position.z*40.),3.);if(q>1.5)a*=tw;gl_PointSize=uPx*(q>1.5?26.+position.z*26.:q>.5?46.+position.z*60.:4.+position.x*9.)/max(d,.3);gl_Position=projectionMatrix*v;}`,
  // пил, розмиті кола світла і чотирипроменеві іскорки
  fragmentShader:COMMON+`varying float a,q;void main(){if(und()<.5)discard;vec2 p=gl_PointCoord*2.-1.;float r=length(p),k;vec3 c;if(q>1.5){k=max(0.,1.-r)*min(1.,.05/(abs(p.x*p.y)*7.+.035));k=min(1.,k*1.3);c=mix(mix(vec3(.95,1.,.55),vec3(.25,1.,.95),uGlow),vec3(1.),k*.6)*(.5+.5*uDim)*max(uLit,max(uGlow,.25*uTorch));}else if(q>.5){k=smoothstep(1.,.78,r)*(.10+.09*smoothstep(.55,.95,r));c=uHi*1.5*uDim;}else{k=smoothstep(1.,.2,r)*.42;c=mix(uHi*uDim*1.4,vec3(1.,.95,.75),min(.6,uTorch*.3));}gl_FragColor=vec4(c,k*a);
  #include <colorspace_fragment>
  }`});window.motes=pm;const pts=new T.Points(pg,pm);pts.frustumCulled=false;pts.renderOrder=4;below.add(pts)})();
-const bub=new T.InstancedMesh(sph(1,10,8),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,uniforms:U,vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.);n=normalize(mat3(modelViewMatrix)*mat3(instanceMatrix)*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec3 n,v;void main(){float f=1.-abs(dot(normalize(n),normalize(v)));float h=pow(max(0.,dot(normalize(n),normalize(vec3(-.4,.7,.6)))),18.);gl_FragColor=vec4(vec3(.85,1.,.95),f*f*.75+h);}'}),70);
-bub.frustumCulled=false;bub.renderOrder=5;scene.add(bub);const bubs=[...Array(70)].map(()=>({p:V(0,-99,0),r:0,h:0}));let bi=0;
-function bubble(p,n,spread=.08){for(let i=0;i<n;i++){const b=bubs[bi++%70];b.p.set(p.x+(Math.random()-.5)*spread,p.y+Math.random()*spread,p.z+(Math.random()-.5)*spread);b.r=.006+Math.random()**2*.028;b.h=Math.random()*9}}
+const bub=new T.InstancedMesh(sph(1,10,8),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,uniforms:U,vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.);n=normalize(mat3(modelViewMatrix)*mat3(instanceMatrix)*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec3 n,v;void main(){float f=1.-abs(dot(normalize(n),normalize(v)));float h=pow(max(0.,dot(normalize(n),normalize(vec3(-.4,.7,.6)))),18.);gl_FragColor=vec4(vec3(.85,1.,.95),f*f*.8+h+.14);}'}),140);
+bub.frustumCulled=false;bub.renderOrder=5;scene.add(bub);const bubs=[...Array(140)].map(()=>({p:V(0,-99,0),r:0,h:0}));let bi=0;
+// дрібні бульбашки з-під долоні під час гребка
+function fizz(p,n,s=.05,u){for(let i=0;i<n;i++){const b=bubs[bi++%140];b.p.set(p.x+(Math.random()-.5)*s,p.y+(Math.random()-.5)*s,p.z+(Math.random()-.5)*s);b.r=.0032+Math.random()**2*.0095;b.h=Math.random()*9;b.u=u?u.clone().multiplyScalar(.75+Math.random()*.25):null}}
+function bubble(p,n,spread=.08){for(let i=0;i<n;i++){const b=bubs[bi++%140];b.p.set(p.x+(Math.random()-.5)*spread,p.y+Math.random()*spread,p.z+(Math.random()-.5)*spread);b.u=null;b.r=.006+Math.random()**2*.028;b.h=Math.random()*9}}
 let seepT=0;function seep(dt,me){seepT-=dt;if(seepT>0||me.y>0)return;seepT=.5+Math.random()*.9;const a=Math.random()*6.283,r=1.6+Math.random()*4,x=me.x+Math.cos(a)*r,z=me.z+Math.sin(a)*r,y=ground(x,z);if(y<-.8)bubble(_t.set(x,y+.05,z),2+Math.random()*4|0,.16)}
-function updateBubbles(dt,t){bubs.forEach((b,i)=>{if(b.r&&b.p.y>-.02)b.r=0;b.p.y+=dt*(.7+b.r*14);b.p.x+=Math.sin(t*7+b.h)*dt*.16;b.p.z+=Math.cos(t*6+b.h)*dt*.16;_o.position.copy(b.p);_o.rotation.set(0,0,0);_o.scale.setScalar(b.r||1e-5);_o.updateMatrix();bub.setMatrixAt(i,_o.matrix)});bub.instanceMatrix.needsUpdate=true}
+function updateBubbles(dt,t){bubs.forEach((b,i)=>{if(b.r&&b.p.y>-.02)b.r=0;b.p.y+=dt*(b.u?.16+b.r*22:.7+b.r*14);if(b.u){b.p.addScaledVector(b.u,dt);b.u.multiplyScalar(1-Math.min(1,dt*1.1))}const wb=b.u?.05:.16;b.p.x+=Math.sin(t*7+b.h)*dt*wb;b.p.z+=Math.cos(t*6+b.h)*dt*wb;_o.position.copy(b.p);_o.rotation.set(0,0,0);_o.scale.setScalar(b.r||1e-5);_o.updateMatrix();bub.setMatrixAt(i,_o.matrix)});bub.instanceMatrix.needsUpdate=true}
