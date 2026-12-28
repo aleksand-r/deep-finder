@@ -69,3 +69,13 @@
 #ltO{width:100%;min-height:44px;margin-top:8px;--f:var(--win)}#ltO[aria-pressed=true]{--f:#1f5a46;--e:#6fe3a4}#ltN{margin-top:6px;font-size:14px;color:var(--dim)}#svS{margin:4px 0 0}#svS.bad{padding:10px 12px;border-left:3px solid var(--buoy);background:#3a1d22}
 .svB{display:inline-block;margin:8px 0 2px;min-height:38px;padding:6px 14px;pointer-events:auto}#set #inst{margin-top:14px}
 .svB{display:block}
+
+/* підпис того, що в кадрі, стоїть біля мапи; підказки на час зйомки поступаються йому місцем */
+.short #hud #vf{right:94px;top:8px;max-width:172px;padding:5px 10px 6px 11px}
+#hud.subm #vf{top:58px}.short #hud.subm #vf{top:53px}.narrow #hud.subm #vf{top:58px;max-width:min(150px,calc(100% - 226px))}
+.short #hud.rec #toast,.short #hud.rec #toast.on,.short #hud.rec #hint{right:272px;max-width:min(300px,calc(100% - 474px))}
+#hud.rec:not(.subm) #hint,#hud.rec:not(.subm) #toast{max-width:min(440px,calc(100% - 660px))}.narrow #hud.rec #hint,.narrow #hud.rec #toast{max-width:calc(100% - 24px)!important}
+
+/* унизу налаштувань: почати спочатку */
+#rs{margin-top:18px;padding-top:14px;border-top:1px solid var(--hl)}#rs p{margin:0 0 10px;font-size:15px;line-height:1.42;color:#cfdeeb}#rs p.n{margin:8px 0 0;font-size:14px;color:var(--dim)}#rs .act{display:flex;flex-wrap:wrap;gap:8px}#rs button{min-height:44px}#rs .act button{flex:1 1 130px}#rsO{width:100%;--f:var(--win)}#rsO:disabled{opacity:.5}#rsY{--f:#6b2530;--e:#e0808a;color:#ffe3e0}
+#mvF{display:none}#mov .n{font-size:14px;color:var(--dim);margin:10px 0 0}

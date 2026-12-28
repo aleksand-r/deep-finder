@@ -20,7 +20,7 @@ const JM=()=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.Doub
   float w=aJ.x<.5?aJ.w:aJ.x<1.5?.1:exp(-aJ.y*.9);p.xz*=1.-.27*q*w;p.y+=(aJ.x<.5?.07*q*aJ.w:.07*q*w);
   if(aJ.x>.5){float l=aJ.y,g=1.-exp(-l*.55);p.y+=(ql-.4)*.10*g*sqrt(l);float a=aJ.z*(aJ.x>1.5?1.:.5);p.x+=g*(sin(uT*.55-l*.85+iP.x+a*.7)*.20+sin(uT*1.3-l*2.3+a*3.)*.055)*(.5+l*.22);p.z+=g*(cos(uT*.47-l*.75+iP.x*1.7+a*.9)*.20+cos(uT*1.1-l*2.6+a*2.)*.055)*(.5+l*.22);if(aJ.x>1.5)p.xz*=1.-.45*(1.-exp(-l*.6));}
   vec3 W=pushOff((modelMatrix*instanceMatrix*vec4(p,1.)).xyz);vec4 v=viewMatrix*vec4(W,1.);n=normalMatrix*mat3(instanceMatrix)*normal;e=-v.xyz;d=length(v.xyz);c=instanceColor;gl_Position=projectionMatrix*v;}`,
- fragmentShader:`uniform float uDens,uT,uTorch;varying vec4 j;varying vec3 n,e,c;varying float d,ph;void main(){vec3 E=normalize(e);float f=1.-abs(dot(normalize(n),E)),g=exp(-pow(d*uDens*.72,1.3)),to=smoothstep(.72,.97,E.z)*uTorch*.09/(1.+d*d*.012),a;vec3 k;
+ fragmentShader:`uniform float uDens,uT,uTorch;varying vec4 j;varying vec3 n,e,c;varying float d,ph;void main(){vec3 E=normalize(e);float f=1.-abs(dot(normalize(n),E)),g=exp(-pow(d*uDens*.33,1.35))*smoothstep(62.,46.,d),to=smoothstep(.72,.97,E.z)*uTorch*.09/(1.+d*d*.012),a;vec3 k;
   if(j.x<.5){float cn=pow(abs(cos(j.z*8.)),26.)*smoothstep(.04,.2,j.y)*smoothstep(.56,.40,j.y),rm=smoothstep(.40,.54,j.y)*smoothstep(.72,.58,j.y),bd=rm*pow(abs(cos(j.z*10.)),8.),go=smoothstep(.62,.8,j.y)*(.5+.5*sin(j.z*4.));
    k=c*(.32+.9*pow(f,1.6)+.55*cn+.55*rm)+mix(c,vec3(1.),.55)*(bd*1.5*(.55+.45*sin(uT*2.4+j.z*3.))+go*.35);a=.13+.55*pow(f,1.7)+.30*cn+.34*rm+.2*go;}
   else if(j.x<1.5){k=mix(c,vec3(1.,.9,.95),.25)*(.5+.55*f+.4*j.w);a=(.30+.34*j.w)*smoothstep(-.1,.25,j.y);}
@@ -35,7 +35,7 @@ function jellies(root,L){MJ=MJ||JM();G1=G1||jellyGeo({arms:4,armL:1.1,armW:.10,t
  const pos=L.map(j=>V(j.x,j.y,j.z)),q=V(),S=[G1,G2].map((g,b)=>{const A=L.map((j,i)=>i).filter(i=>!!L[i].big==!!b),m=new T.InstancedMesh(g.clone(),MJ,A.length),P=new T.InstancedBufferAttribute(new Float32Array(A.length*2),2);m.geometry.setAttribute('iP',P);m.instanceColor=new T.InstancedBufferAttribute(new Float32Array(A.length*3),3);m.frustumCulled=false;m.renderOrder=4;root.add(m);return{A,m,P}});
  return{pos,tick(t){for(const{A,m,P}of S){let n=0;for(const i of A){const j=L[i],o=pos[i],w=j.big?.85:1.25,h=w*t+i*2.1,R=j.big?4:3;o.set(j.x+Math.sin(t*.05+i*1.3)*R,j.y+Math.sin(t*.13+i)*1.3-Math.cos(h)*.10*j.s,j.z+Math.cos(t*.043+i*2.1)*R);
    // біля скла медуза м'яко відпливає вбік
-   q.copy(o).sub(cam.position);const d=q.length(),k=1.7+j.s*.9;if(d<k)o.addScaledVector(q,(k-d)/Math.max(d,.05));if(d>40)continue;
+   q.copy(o).sub(cam.position);const d=q.length(),k=1.7+j.s*.9;if(d<k)o.addScaledVector(q,(k-d)/Math.max(d,.05));if(d>62)continue;
    _o.position.copy(o);_o.rotation.set(Math.sin(t*.21+i)*.20,i,Math.cos(t*.17+i)*.20);_o.scale.setScalar(j.s);_o.updateMatrix();m.setMatrixAt(n,_o.matrix);m.setColorAt(n,j.c);P.setXY(n,i*2.1,w);n++}
   m.count=n;m.visible=n>0;m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=P.needsUpdate=true}}}}
 // ---------- вудильник ----------

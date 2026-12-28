@@ -152,10 +152,10 @@ article{padding:12px 14px;margin:0 0 8px;--e:#3d5875;--f:var(--card)}article p{m
 .short #rec{bottom:130px;width:50px;height:50px}.sail #rec,.sail #vf{display:none!important}@media(pointer:fine){#rec,.short #rec{bottom:20px}}
 .rec:before{content:"";position:absolute;inset:4%;pointer-events:none;opacity:.8;--w:26px;background:linear-gradient(#fff,#fff) 0 0/var(--w) 2px,linear-gradient(#fff,#fff) 0 0/2px var(--w),linear-gradient(#fff,#fff) 100% 0/var(--w) 2px,linear-gradient(#fff,#fff) 100% 0/2px var(--w),linear-gradient(#fff,#fff) 0 100%/var(--w) 2px,linear-gradient(#fff,#fff) 0 100%/2px var(--w),linear-gradient(#fff,#fff) 100% 100%/var(--w) 2px,linear-gradient(#fff,#fff) 100% 100%/2px var(--w);background-repeat:no-repeat;inset:27% 12% 27%}
 .short .rec:before{inset:16% 26%}
-#vf{position:absolute;left:14px;bottom:20px;max-width:min(46%,220px);padding:6px 12px 7px 11px;background:#121b2bd0;border-left:3px solid #ff4a3a;pointer-events:none}#vf[hidden]{display:none}#vf b{display:block;font:700 14px/1.2 var(--num);color:#fff}#vf b:empty{display:none}#vf span{font-size:12.5px;line-height:1.25;color:#cfe4f4}#vf.ok{border-color:#7dffb0}#vf.ok span{color:#7dffb0}
+#vf{position:absolute;right:104px;top:8px;width:max-content;max-width:210px;box-sizing:border-box;padding:6px 11px 7px 12px;background:#121b2bd9;border-radius:8px;border-right:3px solid #ff4a3a;text-align:right;pointer-events:none}#vf[hidden]{display:none}#vf b{display:block;font:700 14px/1.2 var(--num);color:#fff}#vf b:empty{display:none}#vf span{font-size:12.5px;line-height:1.25;color:#cfe4f4}#vf.ok{border-color:#7dffb0}#vf.ok span{color:#7dffb0}
 .vid{position:relative;aspect-ratio:16/9;clip-path:var(--cut);background:linear-gradient(#3c86b4,#183453);margin:0 0 8px}.vid img{width:100%;height:100%;object-fit:cover;display:block}.vid i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#0b1422a0}.vid i:before{content:"";position:absolute;left:18px;top:13px;border:10px solid transparent;border-left:16px solid #fff;border-right:0}
 .cut{padding:10px 12px 12px;margin:0 0 6px;background:var(--card);border:1.5px solid #3d5875}.cut p{margin:4px 0;font-size:14px;color:var(--dim)}.cut .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.sc{display:inline-block;padding:2px 8px;margin:2px 4px 2px 0;background:#2a3b55;font-size:13px}.sc.ok{background:#1e5a4a}
-.narrow #vf{max-width:146px}
+.narrow #vf{top:102px;max-width:min(168px,calc(100% - 226px))}
 /* звук і керування */
 #setH{position:absolute;left:56px;top:104px;width:42px;height:42px;padding:9px;--e:var(--edge);--f:#1b283c;opacity:.86}.short #setH{top:95px}.sail #setH{left:auto;right:56px}
 .short #title .setB{padding-top:8px;padding-bottom:8px}
@@ -444,3 +444,7 @@ html:not(.phone) #gn{padding-bottom:20px}html:not(.phone) #gn:after{content:"";p
 .short.side #view{padding-right:max(2px,calc(14px - var(--sr)))}.short.side #pn header{padding-right:max(0px,calc(12px - var(--sr)))}.short.side #mdet{padding-right:max(12px,calc(4px + var(--sr)))}
 .app #setH{left:8px}.app .sail #setH{left:auto;right:8px}
 .narrow .shut #pn{padding-bottom:0}.narrow .shut #tabs{padding-bottom:calc(10px + var(--sb))}.narrow .shut #tabs button{font-size:10.8px;letter-spacing:-.035em}
+
+/* кадр під час зйомки: кутики видошукача, а коли кадр чудовий, зелена рамка */
+#vfr{position:absolute;inset:7px;pointer-events:none;border:3px solid transparent;border-radius:14px;color:#ffffff70;background:linear-gradient(currentColor,currentColor) 0 0/30px 3px,linear-gradient(currentColor,currentColor) 0 0/3px 30px,linear-gradient(currentColor,currentColor) 100% 0/30px 3px,linear-gradient(currentColor,currentColor) 100% 0/3px 30px,linear-gradient(currentColor,currentColor) 0 100%/30px 3px,linear-gradient(currentColor,currentColor) 0 100%/3px 30px,linear-gradient(currentColor,currentColor) 100% 100%/30px 3px,linear-gradient(currentColor,currentColor) 100% 100%/3px 30px;background-repeat:no-repeat;transition:border-color .25s,box-shadow .25s}#vfr[hidden]{display:none}.sail #vfr{display:none}
+#vfr.ok{border-color:#5dff9b;color:#5dff9b;box-shadow:0 0 18px #3cff8a99,inset 0 0 18px #3cff8a66}

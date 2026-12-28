@@ -30,7 +30,7 @@ const U={uT:{value:0},uUnder:{value:0},uDens:{value:.15},uHi:{value:lin('#a9d39a
 // текстури: доки картинка не готова, працює рівна сіра плитка
 const TEXR=[];
 // аркуш малюнків і рельєфів знахідок (items-tex.js)
-for(const[k,u]of[['c','uAtl'],['h','uAtb']]){const v=k=='c'?255:0,g=new T.DataTexture(new Uint8Array([v,v,v,255]),1,1);g.needsUpdate=true;U[u].value=g;TEXR.push(new Promise(r=>{const i=new Image();i.onload=()=>{const t=new T.Texture(i);t.flipY=false;t.anisotropy=8;if(k=='c')t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;U[u].value=t;r()};i.onerror=r;i.src=ITEX[k]}))}
+for(const[k,u]of[['c','uAtl'],['h','uAtb']]){const v=k=='c'?255:0,g=new T.DataTexture(new Uint8Array([v,v,v,255]),1,1);g.needsUpdate=true;U[u].value=g;TEXR.push(new Promise(r=>{const i=new Image();i.onload=()=>{const t=new T.Texture(i);t.flipY=false;t.anisotropy=8;if(k=='c')t.colorSpace=T.SRGBColorSpace;else t.format=T.RedFormat;t.needsUpdate=true;U[u].value=t;r()};i.onerror=r;i.src=ITEX[k]}))}
 for(const[k,u]of[['sand','uSand'],['peb','uPeb'],['rock','uRock'],['bark','uBark'],['caus','uCaus']]){const g=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);g.needsUpdate=true;U[u].value=g;TEXR.push(new Promise(r=>{const i=new Image();i.onload=()=>{const t=new T.Texture(i);t.flipY=false;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;t.needsUpdate=true;U[u].value=t;r()};i.onerror=r;i.src=TEXD[k]}))}
 // лінія води на склі маски: точка пікселя на склі нижче хвилі, отже дивимось крізь воду
 const LENS=`uniform float uUnder,uSplit,uWv;uniform vec3 uL0,uLx,uLy;
@@ -79,8 +79,10 @@ const OBJW=OBJT+`vec3 tc=(vO-uMn)*uIv,qq=vO*min(uIv.x,min(uIv.y,uIv.z))*1.1;
  diffuseColor.rgb=dc+vec3(1.,.8,.4)*(1.-smoothstep(0.,.05,abs(uFix*1.14-tc.y-.03)))*step(.001,uFix)*step(uFix,.999)*.6;`;
 // рельєф: нахил поверхні за висотою з аркуша; намул і відстань його згладжують
 const OBJB=`#include <normal_fragment_maps>
- {vec2 ux=dFdx(vT.xy),uy=dFdy(vT.xy);float h0=texture2D(uAtb,vT.xy).r,hx=texture2D(uAtb,vT.xy+ux).r,hy=texture2D(uAtb,vT.xy+uy).r;vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),ox=dFdx(vO),oy=dFdy(vO);
-  if(vT.w>0.){float k=vT.w*sqrt((dot(sx,sx)+dot(sy,sy))/max(1e-12,dot(ox,ox)+dot(oy,oy)));vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt_=dot(sx,r1);normal=normalize(abs(dt_)*normal-sign(dt_)*((hx-h0)*r1+(hy-h0)*r2)*k);}}`;
+ {vec2 ux=dFdx(vT.xy),uy=dFdy(vT.xy),tz=1./vec2(textureSize(uAtb,0)),ez=max(tz*2.,max(abs(ux),abs(uy)));
+  // схил рахується на самому малюнку з кроком не менше точки: зблизька метал не береться зерном
+  vec2 hd_=vec2(texture2D(uAtb,vT.xy+vec2(ez.x,0.)).r-texture2D(uAtb,vT.xy-vec2(ez.x,0.)).r,texture2D(uAtb,vT.xy+vec2(0.,ez.y)).r-texture2D(uAtb,vT.xy-vec2(0.,ez.y)).r)/(2.*ez);float dhx=dot(hd_,ux),dhy=dot(hd_,uy);vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),ox=dFdx(vO),oy=dFdy(vO);
+  if(vT.w>0.){float k=vT.w*sqrt((dot(sx,sx)+dot(sy,sy))/max(1e-12,dot(ox,ox)+dot(oy,oy)));vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt_=dot(sx,r1);normal=normalize(abs(dt_)*normal-sign(dt_)*(dhx*r1+dhy*r2)*k);}}`;
 const OBJS=`{vec3 N=inverseTransformDirection(normal,viewMatrix),R=reflect(rd,N);float fN=length(fwidth(N)),rg=clamp(gM.x*(.55+.8*gr),0.,1.),up=smoothstep(-.35,.95,R.y+(gr-.5)*.25),gl=gM.x*(.55+.8*gr)*(1.-.85*smoothstep(.25,1.1,fN)),lit=UN>.5?uDim*(.12+.88*uLit):uLit;
   vec3 en=mix(vec3(.03,.05,.05),UN>.5?uHi*1.25:vec3(1.),up*up)*lit+vec3(1.,.96,.82)*pow(max(0.,dot(R,uSun)),40.)*1.3*lit;
   if(UN<.5){// студія: темна підлога, смуга обрію, велике тепле вікно спереду ліворуч і вузьке холодне праворуч; матовий метал бачить їх розмито
