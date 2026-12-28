@@ -5,8 +5,7 @@ function build(){built=true;const w=(a,b)=>(x,y,z)=>lin(a).lerp(lin(b),.5+.5*noi
  for(let i=-16;i<17;i++)L.push(part(new T.BoxGeometry(.58,9,.1),w(i%2?'#5a3d28':'#4c3322','#6d4c31'),[i*.6,Y,-2.9+(i%3)*.012]));
  for(let i=0;i<5;i++)L.push(part(new T.BoxGeometry(21,.16,.86),w(i%2?'#8d6440':'#7c5636','#a47a4e'),[0,Y-1.62,-2.4+i*.9]));
  L.push(part(new T.BoxGeometry(21,.1,.62),w('#7c5636','#916945'),[0,Y+1.62,-2.55]),part(new T.BoxGeometry(21,.1,.62),w('#7c5636','#916945'),[0,Y+3.0,-2.55]));
- // викрутки й ключі на стіні
- for(let i=0;i<7;i++){const x=-2.7+i*.9+(i%2)*.1;L.push(part(cyl(.05,.045,.34,10),['#ff5b2e','#ffd447','#2a776d'][i%3],[x,Y+.95,-2.78]),part(cyl(.018,.018,.42,8),'#b9c0c0',[x,Y+.6,-2.78]))}
+ L.push(...TOOLS.wall(Y));
  s.add(new T.Mesh(merge(L),mat()));
  const put=(k,x,y,z,h,ry,rx=0)=>{const m=new T.Mesh(GEO[k],IM);GEO[k].computeBoundingBox();const b=GEO[k].boundingBox,q=h/(b.max.y-b.min.y);m.scale.setScalar(q);m.rotation.set(rx,ry,0);m.position.set(x,y-b.min.y*q,z);s.add(m)};
  const sh=Y+1.67;put('lamp',-1.05,sh,-2.5,.95,.4);put('jug',.05,sh,-2.5,.8,2.6);put('bottle',.75,sh,-2.5,.85,0);put('samovar',2.2,sh,-2.5,1.1,.5);put('clock',-2.6,sh,-2.5,1.15,.25);put('bottle',1.15,sh,-2.6,.7,2);

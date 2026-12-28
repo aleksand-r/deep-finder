@@ -26,12 +26,12 @@ function useLoc(l){CUR.root.visible=false;CUR=l;l.root.visible=true;above=l.abov
 // ---------- спільні шейдери ----------
 // край мапи тіней згасає поступово
 T.ShaderChunk.shadowmap_pars_fragment=T.ShaderChunk.shadowmap_pars_fragment.replace(/return shadow;/,'vec2 ed_=abs(shadowCoord.xy-.5)*2.;return mix(shadow,1.,smoothstep(.72,.98,max(ed_.x,ed_.y)));');
-const U={uT:{value:0},uUnder:{value:0},uDens:{value:.15},uHi:{value:lin('#a9d39a')},uLo:{value:lin('#12504a')},uDim:{value:1},uTorch:{value:0},uCn:{value:V(.80,.97,.05)},uAtt:{value:1},uCaus:{value:null},uNoi:{value:null},uSun:{value:V(.45,.8,-.4).normalize()},uZen:{value:V(.16,.42,.70)},uHor:{value:V(.80,.87,.80)},uSunC:{value:V(1,.8,.5)},uLit:{value:1},uNight:{value:0},uCloud:{value:.5},uFog:{value:.0042},uRain:{value:0},uShaft:{value:1},uTree:{value:V(.13,.24,.12)},uSand:{value:null},uRock:{value:null},uBark:{value:null},uSplit:{value:0},uWv:{value:1},uClr:{value:.55},uMoss:{value:1},uDeep:{value:0},uTd:{value:12},uOld:{value:1},uDw:{value:V(.14,.50,.70)},uDe:{value:V(2.,1.16,1.02)},uNear:{value:24},uMe:{value:V(0,99,0)},uMw:{value:V(0,0,0)},uHp:{value:[V(0,99,0),V(0,99,0)]},uHv:{value:[V(0,0,0),V(0,0,0)]},uL0:{value:V(0,0,0)},uLx:{value:V(0,0,0)},uLy:{value:V(0,0,0)},uGlow:{value:0},uDk:{value:[0,1].map(()=>new T.Vector4(0,-999,0,0))},uDs:{value:[0,1].map(()=>V(.01,.01,.01))},uShow:{value:0},uDirt:{value:null},uAmt:{value:0},uFix:{value:0},uAtl:{value:null},uAtb:{value:null},uMn:{value:V(0,0,0)},uIv:{value:V(1,1,1)}};
+const U={uT:{value:0},uUnder:{value:0},uDens:{value:.15},uHi:{value:lin('#a9d39a')},uLo:{value:lin('#12504a')},uDim:{value:1},uTorch:{value:0},uTp:{value:V(0,0,0)},uCn:{value:V(.80,.97,.05)},uAtt:{value:1},uCaus:{value:null},uNoi:{value:null},uSun:{value:V(.45,.8,-.4).normalize()},uZen:{value:V(.16,.42,.70)},uHor:{value:V(.80,.87,.80)},uSunC:{value:V(1,.8,.5)},uLit:{value:1},uNight:{value:0},uCloud:{value:.5},uFog:{value:.0042},uRain:{value:0},uShaft:{value:1},uTree:{value:V(.13,.24,.12)},uSand:{value:null},uPeb:{value:null},uRock:{value:null},uBark:{value:null},uSplit:{value:0},uWv:{value:1},uClr:{value:.55},uMoss:{value:1},uDeep:{value:0},uTd:{value:12},uOld:{value:1},uDw:{value:V(.14,.50,.70)},uDe:{value:V(2.,1.16,1.02)},uNear:{value:24},uMe:{value:V(0,99,0)},uMw:{value:V(0,0,0)},uHp:{value:[V(0,99,0),V(0,99,0)]},uHv:{value:[V(0,0,0),V(0,0,0)]},uL0:{value:V(0,0,0)},uLx:{value:V(0,0,0)},uLy:{value:V(0,0,0)},uGlow:{value:0},uDk:{value:[0,1].map(()=>new T.Vector4(0,-999,0,0))},uDs:{value:[0,1].map(()=>V(.01,.01,.01))},uShow:{value:0},uDirt:{value:null},uAmt:{value:0},uFix:{value:0},uAtl:{value:null},uAtb:{value:null},uMn:{value:V(0,0,0)},uIv:{value:V(1,1,1)}};
 // текстури: доки картинка не готова, працює рівна сіра плитка
 const TEXR=[];
 // аркуш малюнків і рельєфів знахідок (items-tex.js)
 for(const[k,u]of[['c','uAtl'],['h','uAtb']]){const v=k=='c'?255:0,g=new T.DataTexture(new Uint8Array([v,v,v,255]),1,1);g.needsUpdate=true;U[u].value=g;TEXR.push(new Promise(r=>{const i=new Image();i.onload=()=>{const t=new T.Texture(i);t.flipY=false;t.anisotropy=8;if(k=='c')t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;U[u].value=t;r()};i.onerror=r;i.src=ITEX[k]}))}
-for(const[k,u]of[['sand','uSand'],['rock','uRock'],['bark','uBark'],['caus','uCaus']]){const g=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);g.needsUpdate=true;U[u].value=g;TEXR.push(new Promise(r=>{const i=new Image();i.onload=()=>{const t=new T.Texture(i);t.flipY=false;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;t.needsUpdate=true;U[u].value=t;r()};i.onerror=r;i.src=TEXD[k]}))}
+for(const[k,u]of[['sand','uSand'],['peb','uPeb'],['rock','uRock'],['bark','uBark'],['caus','uCaus']]){const g=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);g.needsUpdate=true;U[u].value=g;TEXR.push(new Promise(r=>{const i=new Image();i.onload=()=>{const t=new T.Texture(i);t.flipY=false;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;t.needsUpdate=true;U[u].value=t;r()};i.onerror=r;i.src=TEXD[k]}))}
 // лінія води на склі маски: точка пікселя на склі нижче хвилі, отже дивимось крізь воду
 const LENS=`uniform float uUnder,uSplit,uWv;uniform vec3 uL0,uLx,uLy;
 float wave(vec2 p){return (.017*sin(p.x*4.3+uT*1.7)+.010*sin(p.y*7.1-uT*2.3+p.x*2.)+.024*sin(dot(p,vec2(1.3,1.7))+uT*1.1))*uWv;}
@@ -43,7 +43,7 @@ const DARKF=`uniform vec4 uDk[2];uniform vec3 uDs[2];
 // темні місця (печера, трюм, вир): 1 зовні, 0 усередині; туди світло не доходить, лише ліхтар
 float dark(vec3 p){float k=1.;for(int i=0;i<2;i++){vec3 q=p-uDk[i].xyz;float c=cos(uDk[i].w),s=sin(uDk[i].w);q=vec3(q.x*c-q.z*s,q.y,q.x*s+q.z*c)/uDs[i];q=min(q*q,vec3(9.));k*=smoothstep(.80,1.08,pow(dot(q,q),.25));}return k;}
 `;
-const COMMON=`uniform float uT;`+LENS+`uniform float uDens,uDim,uTorch,uAtt,uLit,uNight,uCloud,uFog,uRain,uShaft,uGlow,uClr,uMoss,uDeep,uTd;uniform vec3 uDw,uDe;uniform vec3 uCn,uTree,uHi,uLo,uSun,uZen,uHor,uSunC;uniform sampler2D uNoi;
+const COMMON=`uniform float uT;`+LENS+`uniform float uDens,uDim,uTorch,uAtt,uLit,uNight,uCloud,uFog,uRain,uShaft,uGlow,uClr,uMoss,uDeep,uTd;uniform vec3 uTp,uDw,uDe;uniform vec3 uCn,uTree,uHi,uLo,uSun,uZen,uHor,uSunC;uniform sampler2D uNoi;
 // імла: темно внизу, світла бірюзова смуга на рівні очей, м'яке сяйво згори
 vec3 waterDeep(vec3 d){vec2 h=normalize(d.xz+1e-4),sh=normalize(uSun.xz+1e-4);float s=pow(dot(h,sh)*.5+.5,2.),n=texture2D(uNoi,vec2(atan(d.z,d.x)*.4775,d.y*.55+uT*.004)).r;
  vec3 lo=uLo*vec3(.6,.72,.80),mid=mix(uLo*vec3(1.,.95,.95),uHi*uDw,.20+.46*s);vec3 c=mix(lo,mid,smoothstep(-.50,.10,d.y));c=mix(c,uHi*mix(vec3(1.),uDw*1.9,.55),smoothstep(-.04,.75,d.y)*(.50+.5*s));c*=.90+.2*n;
@@ -93,12 +93,35 @@ const OBJS=`{vec3 N=inverseTransformDirection(normal,viewMatrix),R=reflect(rd,N)
 // пісок, камінь, корч: світлота з текстури в колір, рельєф у нормаль
 const TEXF={
 bed:`#include <color_fragment>
- vec3 gN=normalize(vWN)*(gl_FrontFacing?1.:-1.);vec2 su=vW.xz;vec3 s1=texture2D(uSand,su*.37).rgb,s2=texture2D(uSand,mat2(.8,.6,-.6,.8)*su*.083+.4).rgb,s3=texture2D(uRock,su*.21).rgb;
- float stp=smoothstep(.80,.62,gN.y+(s3.r-.5)*.5);diffuseColor.rgb*=mix((s1.r/.59)*(.55+.45*s2.r/.59),pow(s3.r/.5,1.5)*.78,stp);
- float big=texture2D(uNoi,su*.031).r;diffuseColor.rgb*=.80+.42*big;vec2 nb=mix((s1.gb-.502)*1.5+(s2.gb-.502)*.7,(s3.gb-.502)*2.2,stp);vec3 tN=normalize(gN+vec3(nb.x,0.,nb.y));
- if(uDeep>.5&&vW.y<-1.){float n1=texture2D(uNoi,su*.043+.17).r,n2=texture2D(uNoi,su*.31).r,n3=texture2D(uNoi,su*1.3).r,rf=smoothstep(-uTd-3.,-uTd+3.,vW.y);
-  float tf=smoothstep(.52,.62,n1*.62+n2*.30+n3*.12)*rf;vec3 al=mix(vec3(.10,.15,.055),vec3(.23,.20,.09),n2)*(.55+.9*n3);al=mix(al,vec3(.27,.13,.14)*(.6+.8*n3),smoothstep(.58,.75,texture2D(uNoi,su*.12+.6).r)*.7);
-  diffuseColor.rgb=mix(diffuseColor.rgb*vec3(1.72,1.48,1.26)+vec3(.03,.022,.012),al,tf*.74);float rb=smoothstep(.56,.70,texture2D(uRock,su*.9).r)*smoothstep(.35,.6,n2)*(1.-tf);diffuseColor.rgb*=1.-rb*.45;tN=normalize(tN+vec3(n3-.5,0.,texture2D(uNoi,su*1.3+.5).r-.5)*tf*1.1);}`,
+ vec3 gN=normalize(vWN)*(gl_FrontFacing?1.:-1.);vec2 su=vW.xz;
+ // плитка без повтору: шум обирає, з якого місця картинки брати цю ділянку; у вузькій смузі між ділянками вони перетікають одна в одну
+ float dst=length(vViewPosition),n1,ix;vec2 nA=texture2D(uNoi,su*.045+.11).rg,nB=texture2D(uNoi,su*.022+.63).rg,nC=texture2D(uNoi,su*.18+.77).rg,nD=texture2D(uNoi,su*.115+.4).rg;n1=nA.g;ix=nA.r*.75+nC.g*.25;float il=ix*17.,ia=floor(il),iw=smoothstep(.26,.74,il-ia),eo=mod(ia,2.),wO=eo<.5?iw:1.-iw;
+ // парна й непарна ділянки мають кожна свій зсув: він міняється лише там, де її вага нуль, тож шва немає й похідні рахує сама відеокарта
+ vec2 oE=sin(vec2(3.1,7.3)*(ia+eo))*.5,oO=sin(vec2(3.1,7.3)*(ia+1.-eo))*.5;
+#define SA(r_,t,q) r_=vec3(0.);if(wO<.996)r_+=texture2D(t,(q)+oE).rgb*(1.-wO);if(wO>.004)r_+=texture2D(t,(q)+oO).rgb*wO;
+#define ST(r_,t,q) vec3 SA(r_,t,q)
+ vec2 q0=su*.31,qn=mat2(.86,.5,-.5,.86)*su*1.3,q1=su*.52,q2=mat2(.8,.6,-.6,.8)*su*.44,q3=su*.21;
+ float n0=nB.r;ST(n2_,uNoi,q0) ST(n3_,uNoi,qn) ST(s1,uSand,q1)
+ float n2=n2_.r,n3=n3_.r,nm=n1*.55+n2*.32+n3*.13,stp=0.,pb=0.,rp=0.,rA=0.,fr_=1.-smoothstep(17.,24.,dst);vec3 s2=vec3(.5,.502,.502),s3=s2;
+ // камінь потрібен лише на схилах, галька лише у своїх купках: решта дна їх не читає й малюється швидше
+ if(gN.y<.90){SA(s3,uRock,q3)stp=smoothstep(.80,.60,gN.y+(s3.r-.5)*.5);}
+ // камінці лежать купками в улоговинах, край купки рваний: більші камені виступають з піску далі
+ float pk=n0*.55+nD.r*.45-.55+(1.-gN.y)*.9+(n3-.5)*.16;
+ if(pk>-.17&&fr_>.0){SA(s2,uPeb,q2)pb=smoothstep(.0,.34,pk+(s2.r-.5)*.34)*(1.-stp)*fr_;}
+ // брижі: гребені тягнуться нескінченно й вигинаються шумом, тому не повторюються; є лише на рівному чистому піску
+ vec2 rd_=normalize(vec2(.34,1.)),nb=mix((s1.gb-.502)*1.9,(s2.gb-.502)*3.2,pb);float ph=dot(su,rd_)*21.+(n0-.5)*34.+(n1-.5)*22.+(nC.r-.5)*7.,fw=fwidth(ph);
+ if(gN.y>.86&&fw<2.2){float cr=sin(ph);rA=smoothstep(.46,.66,nB.g*.7+n1*.3)*(1.-pb)*smoothstep(.86,.97,gN.y)*(1.-smoothstep(.6,2.2,fw))*(.55+.45*n2);rp=(1.-abs(cr))*rA;nb+=rd_*cos(ph)*-sign(cr)*rA*.20;}
+ diffuseColor.rgb*=.93*mix(pow(s1.r/.60,1.5),pow(s2.r/.50,2.1),pb)*(1.+(rp-.35*rA)*.20);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.86,.88,.90),pb*.55);
+ if(stp>0.){diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*pow(s3.r/.5,1.5)*.78,stp);nb=mix(nb,(s3.gb-.502)*2.2,stp);}
+ diffuseColor.rgb*=.82+.20*n0+.18*n1;
+ // пологі горбики, які видно під ліхтарем
+ if(dst<14.){vec2 e=vec2(.35,0.);nb+=vec2(texture2D(uNoi,(su+e)*.115+.4).r-nD.r,texture2D(uNoi,(su+e.yx)*.115+.4).r-nD.r)*-1.1*(1.-stp)*smoothstep(14.,9.,dst);}
+ vec3 tN=normalize(gN+vec3(nb.x,0.,nb.y));
+ if(uDeep>.5&&vW.y<-1.){float rf=smoothstep(-uTd-3.,-uTd+3.,vW.y);
+  // мул і наліт водоростей: широкий м'який перехід, крізь нього видно зерно й камінці
+  float tf=smoothstep(.40,.72,nm)*rf*(1.-.55*pb);vec3 al=mix(vec3(.17,.19,.085),vec3(.27,.235,.125),n2)*(.62+.62*n3)*mix(1.,s1.r/.6,.7);
+  al=mix(al,vec3(.27,.19,.15)*(.7+.6*n3),smoothstep(.50,.85,nD.g)*.35);
+  diffuseColor.rgb=mix(diffuseColor.rgb*vec3(1.72,1.48,1.26)+vec3(.03,.022,.012),al,tf*.66);tN=normalize(tN+vec3(n3-.5,0.,n3_.g-.5)*tf*.7);}`,
 rock:`#include <color_fragment>
  vec3 gN=normalize(vWN)*(gl_FrontFacing?1.:-1.),tw=pow(abs(gN),vec3(5.));tw/=tw.x+tw.y+tw.z;vec3 rp=vW*TS;vec3 rx=texture2D(uRock,rp.zy+.31).rgb,ry=texture2D(uRock,rp.xz).rgb,rz=texture2D(uRock,rp.xy+.67).rgb;
  float rl=rx.r*tw.x+ry.r*tw.y+rz.r*tw.z;vec3 gn=vec3(0.,rx.b-.502,rx.g-.502)*tw.x+vec3(ry.g-.502,0.,ry.b-.502)*tw.y+vec3(rz.g-.502,rz.b-.502,0.)*tw.z;vec3 tN=normalize(gN+gn*2.4);
@@ -149,7 +172,7 @@ function mat(o={}){const{sway,fish,skin,clean,obj,tex,near,...p}=o,det=!(sway||f
    vW=(modelMatrix*wq).xyz;${tex?'vWN=inverseTransformDirection(transformedNormal,viewMatrix);':''}`);
   if(fish==2){s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>',BEASTN);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',BEASTB)}
   if(tex)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',TEXF[tex].replace('TS',o.scale_||'.36')).replace('#include <normal_fragment_maps>','normal=normalize((viewMatrix*vec4(gN+(tN-gN)*1.35,0.)).xyz);');
-  s.fragmentShader=(tex=='plank'?'varying vec4 vP;':'')+(tex?'varying vec3 vWN;uniform sampler2D uSand,uRock,uBark;':det?'uniform sampler2D uRock;':'')+(obj?'varying vec2 vG;varying vec4 vT;uniform float uShow;uniform sampler2D uAtl,uAtb;'+(obj>1?'varying vec4 vN;precision highp sampler3D;uniform sampler3D uDirt;uniform float uAmt,uFix;uniform vec3 uMn,uIv;':''):'')+(fish?'varying vec4 vB;float hash_(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+(fish==2?BEASTH:''):'')+'varying vec3 vW,vO;uniform sampler2D uCaus;\n'+COMMON+DARKF+(fish?s.fragmentShader.replace('#include <color_fragment>',fish==2?BEASTF:FISHF):obj?s.fragmentShader.replace('#include <color_fragment>',obj>1?OBJW:OBJF).replace('#include <normal_fragment_maps>',OBJB):skin?s.fragmentShader.replace('#include <color_fragment>',SKINF):sway?s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;'):s.fragmentShader).replace('#include <opaque_fragment>',`
+  s.fragmentShader=(tex=='plank'?'varying vec4 vP;':'')+(tex?'varying vec3 vWN;uniform sampler2D uSand,uPeb,uRock,uBark;':det?'uniform sampler2D uRock;':'')+(obj?'varying vec2 vG;varying vec4 vT;uniform float uShow;uniform sampler2D uAtl,uAtb;'+(obj>1?'varying vec4 vN;precision highp sampler3D;uniform sampler3D uDirt;uniform float uAmt,uFix;uniform vec3 uMn,uIv;':''):'')+(fish?'varying vec4 vB;float hash_(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+(fish==2?BEASTH:''):'')+'varying vec3 vW,vO;uniform sampler2D uCaus;\n'+COMMON+DARKF+(fish?s.fragmentShader.replace('#include <color_fragment>',fish==2?BEASTF:FISHF):obj?s.fragmentShader.replace('#include <color_fragment>',obj>1?OBJW:OBJF).replace('#include <normal_fragment_maps>',OBJB):skin?s.fragmentShader.replace('#include <color_fragment>',SKINF):sway?s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;'):s.fragmentShader).replace('#include <opaque_fragment>',`
    vec3 col=outgoingLight,rd=vW-cameraPosition;float dist=length(rd);rd/=dist;float SH=getShadowMask();
    float dep=max(0.,-vW.y);
    ${det?`vec3 dn=inverseTransformDirection(normal,viewMatrix);float g2=mix(texture2D(uNoi,(vW.xz+vW.yy)*.31).r,texture2D(uNoi,(vW.xy+vW.zz)*.31).r,.5-.5*dn.y),wet=smoothstep(.15,-.3,vW.y);
@@ -165,7 +188,7 @@ function mat(o={}){const{sway,fish,skin,clean,obj,tex,near,...p}=o,det=!(sway||f
     {float L=dot(col,vec3(.35,.55,.1)),x=max(0.,L-.8);if(UN>.5&&x>0.)col*=(.8+x/(1.+x*2.2))/L;}// сонце на мілині не вибілює світлий пісок
     vec3 vp=normalize(-vViewPosition);float cone=smoothstep(uCn.x,uCn.y,-vp.z)*UN,Lt=uTorch*mix(1.8,.16,uLit*uDim*sqrt(uLit))*smoothstep(.1,1.3,dist)/(1.9+step(uCn.z,.045)*uTorch*.35+dist*dist*uCn.z);
     Lt/=1.+Lt/(2.4+.05*uTorch)*(uCn.x<.5?.3:1.)*mix(${obj?'.8,2.':'1.,2.8'},smoothstep(.5,1.,dot(diffuseColor.rgb,vec3(.45,.5,.05))))+dot(col,vec3(.6,1.,.4))*1.2;// зблизька світло впирається в межу, як зіниця: що світліша поверхня, то нижча межа; дальність та сама; прожектори батискафа не вибілюють, їх майже не чіпаємо
-    col+=diffuseColor.rgb*vec3(1.,.95,.84)*cone*Lt*(.35+.65*max(0.,dot(normal,normalize(vViewPosition))));
+    col+=diffuseColor.rgb*vec3(1.,.95,.84)*cone*Lt*${tex=='bed'?'(.22+.95*max(0.,dot(normal,normalize(vViewPosition+uTp))))':'(.35+.65*max(0.,dot(normal,normalize(vViewPosition+uTp*.5))))'};
     if(UN>.5)col=col*vec3(1.04,1.12,1.16)/(1.+dot(col,vec3(.3,.5,.2))*.95);
     #if NUM_DIR_LIGHT_SHADOWS > 0
     col+=vec3(.75,.95,1.)*pow(max(0.,dot(reflect(rd,wn),uSun)),14.)*(.25+ca*1.6)*.28*SH*att*uLit;
@@ -320,17 +343,24 @@ function pile(L,R,x,z,top,r,rope){const y=ground(x,z),H_=top-y+.3,g=new T.Cylind
  if(rope)for(let i=0;i<4;i++)R.push(part(new T.TorusGeometry(r*1.06,.015,6,20),(a,b,c)=>lin('#cdb98c').multiplyScalar(.62+.38*Math.abs(Math.sin(Math.atan2(c-z,a-x)*13+b*60))),[x,top-.14-i*.029,z],[Math.PI/2+.05*(i%2-.5),0,0]))}
 // бухта каната на дошках
 function coil(R,x,y,z,r=.24){for(let k=0;k<3;k++)for(let i=0;i<5-k;i++)R.push(part(new T.TorusGeometry(r-i*.034-k*.012,.0165,6,26),(a,b,c)=>lin('#c9b483').multiplyScalar(.58+.42*Math.abs(Math.sin(Math.atan2(c-z,a-x)*15+i*2+k))),[x,y+.017+k*.029,z],[Math.PI/2+(hash(i,k)-.5)*.06,0,0]))}
-// стійка з кругом: стовпчик, перекладина, гак
-function ringStand(L,R,x,y,z,a){const c=Math.cos(a),s=Math.sin(a),k=lin('#9b7c55');timber(L,new T.BoxGeometry(.09,1.5,.09,1,3,1),()=>k,1,.75,.045,[x,y+.75,z],[0,a,0]);timber(L,new T.BoxGeometry(.5,.09,.04),()=>k,0,.25,.045,[x+s*.055,y+1.30,z+c*.055],[0,a,0]);R.push(part(new T.CylinderGeometry(.012,.012,.16,8),'#7d8488',[x+s*.13,y+1.21,z+c*.13],[Math.PI/2,0,0]));ringPut(R,[x+s*.155,y+.93,z+c*.155],[0,a,0])}
+// рятувальний круг висить на гаку просто на палі причалу; паля для нього вища за решту
+function ringPile(L,R,x,z,top,r,a){pile(L,R,x,z,top,r);const S=Math.sin(a),C=Math.cos(a),y=top-.17,at=(o,Y,q=0)=>[x+S*o+C*q,Y,z+C*o-S*q],st='#7d8488',tb=(p,k,c,n=12)=>R.push(part(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q=>V(...q))),n,k,7),c));
+ R.push(part(new T.CylinderGeometry(r*1.03,r*1.03,.035,16,1,true),st,[x,y,z]),part(new T.BoxGeometry(.07,.12,.02),st,at(r+.005,y),[0,a,0]));tb([at(r,y),at(r+.10,y-.01),at(r+.17,y+.005),at(r+.19,y+.05)],.012,st);
+ ringPut(R,at(r+.10,y-.31),[0,a,0]);for(const k of[-1,1])tb([at(r+.11,y+.012),at(r+.12,y-.10,k*.05),at(r+.11,y-.20,k*.13)],.009,'#d9cda6');
+ tb([at(-r-.02,y-.62),at(0,y-.62,-r-.02),at(r+.04,y-.61,-.09),at(r+.17,y-.58),at(r+.04,y-.61,.09),at(0,y-.62,r+.02),at(-r-.02,y-.62)],.011,'#d9cda6',40)}
+// сталева драбина: поручні вигнуті й прикручені до настилу, низ на гумових ніжках стоїть на дні або звисає нижче за руку плавця
+function ladder(R,x,z,a,top,back=.46){const S=Math.sin(a),C=Math.cos(a),gy=ground(x,z),b=Math.max(gy+.02,-2.6),at=(q,Y,o=0)=>[x+S*o+C*q,Y,z+C*o-S*q],c=(X,Y,Z)=>lin('#c3c9c8').lerp(lin(noise(X*9,Z*9+Y*5)>.1?'#6f8a58':'#93a59a'),Math.min(.75,Math.max(0,(-.05-Y)*1.1)));
+ for(const s of[-.25,.25]){R.push(part(new T.TubeGeometry(new T.CatmullRomCurve3([[b+.06,0],[(b+top)/2,0],[top,0],[top+.42,0],[top+.60,.05],[top+.66,.17],[top+.57,.31],[top+.34,back-.05],[top,back]].map(([Y,o])=>V(...at(s,Y,o)))),44,.022,9),c),part(new T.CylinderGeometry(.052,.056,.016,16),'#8b9292',at(s,top+.008,back)),part(new T.CylinderGeometry(.034,.040,.12,12),'#1c2122',at(s,b+.06)));for(const k of[-1,1])R.push(part(new T.CylinderGeometry(.009,.009,.012,6),'#4d5455',at(s+k*.036,top+.02,back)))}
+ for(let y=top-.24;y>b+.14;y-=.30)R.push(part(new T.BoxGeometry(.48,.028,.075),c,at(0,y),[0,a,0]))}
 
 // ---------- причал, човен, міст, авто ----------
 (function(){for(let i=0;i<114;i++)rnd();// стільки випадкових чисел брав старий причал: решта річки лишається на місцях
  const L=[],R=[],x0=PIER.x-1,z=PIER.z;PLANKM=PLANKM||mat({tex:'plank'});
  deck(L,x0,.728,z,38,2.14,2,.4,0);
- for(let i=0;i<5;i++)for(const s of[-.98,.98]){const x=x0+.1+i*2.6;pile(L,R,x,z+s,[1.22,1.08,1.14,1.05,1.17][(i*2+(s>0))%5],.112,s>0?i==1:i==0);solid.push({x,z:z+Math.sign(s)*.95,r:.16,y0:-20,y1:1})}
+ for(let i=0;i<5;i++)for(const s of[-.98,.98]){const x=x0+.1+i*2.6;if(i==1&&s>0)ringPile(L,R,x,z+s,2.02,.112,RINGA);else pile(L,R,x,z+s,[1.22,1.08,1.14,1.05,1.17][(i*2+(s>0))%5],.112,s>0?i==3:i==0);solid.push({x,z:z+Math.sign(s)*.95,r:.16,y0:-20,y1:1})}
  for(const s of[-.86,.86])timber(L,new T.BoxGeometry(15,.15,.09,6,1,1),lin2('#7a5d3b'),0,4.1,.075,[x0+7.3,.615,z+s]);for(let i=0;i<5;i++)timber(L,new T.BoxGeometry(.11,.13,2.0),lin2('#6d5234'),2,1,.065,[x0+.22+i*2.6,.49,z]);
- for(const s of[-.25,.25])R.push(part(new T.CylinderGeometry(.024,.024,2.5,10),'#c3c9c8',[x0-.27,.02,z+s]),part(new T.TorusGeometry(.12,.024,8,12,Math.PI/2),'#c3c9c8',[x0-.15,1.27,z+s],[0,0,Math.PI/2]));for(let i=0;i<5;i++)R.push(part(new T.CylinderGeometry(.02,.02,.5,8),'#c3c9c8',[x0-.27,-1.1+i*.42,z],[Math.PI/2,0,0]));
- ringStand(L,R,x0+3,.75,z+.80,RINGA);coil(R,x0+1.15,.757,z-.55);
+ ladder(R,x0-.27,z,Math.PI/2,.757);
+ coil(R,x0+1.15,.757,z-.55);
  planks(L);add(merge(R))})();
 // старий човен на дні: суцільний корпус внахлист, глуха корма, планшир, шпангоути, лави
 (function(){const Ln=3.9,W=t=>.76*(t<.4?.70+.30*Math.sin(t/.4*Math.PI/2):1-Math.pow((t-.4)/.6,2.5)*.985),kl=t=>-.62+.10*(1-t)**3+.62*Math.pow(Math.max(0,(t-.55)/.45),2.6),tp=t=>.02+.05*(1-t)**2+.30*Math.pow(t,2.4),
@@ -345,8 +375,13 @@ function ringStand(L,R,x,y,z,a){const c=Math.cos(a),s=Math.sin(a),k=lin('#9b7c55
  L.push(part(new T.BoxGeometry(W(0)*2+.10,.075,.17,6,1,1),brd,[0,tp(0)+.045,-Ln/2+.02]));for(const s of[-1,1])L.push(part(new T.BoxGeometry(.05,.20,.05),'#4c3a24',[s*.2,tp(0)+.10,-Ln/2-.05]));
  for(const[t,w]of[[.24,.30],[.5,.28],[.76,.24]]){const h=pt(t,.62,.94);L.push(part(new T.BoxGeometry(h[0]*2,.05,w,6,1,1),brd,[0,h[1],h[2]]))}
  {const q=[];for(let i=0;i<=8;i++){const t=.86+i*.0175;q.push(V(0,kl(t)-.02,(t-.5)*Ln+.01))}q.push(V(0,tp(1)+.10,.5*Ln+.03));L.push(part(new T.TubeGeometry(new T.CatmullRomCurve3(q),20,.045,7),brd))}
- L.push(part(new T.CylinderGeometry(.028,.034,2.3,8),brd,[.98,-.35,.4],[1.5,.4,0]),part(new T.BoxGeometry(.17,.03,.55),brd,[1.45,-.40,1.5],[0,.4,.1]));
- const b=add(merge(L),M2);b.position.set(BOAT.x,ground(BOAT.x,BOAT.z)+.5,BOAT.z);b.rotation.set(.06,.7,.24);solid.push({x:BOAT.x,z:BOAT.z,r:.7,y0:-20,y1:b.position.y-.1})})();
+ const b=add(merge(L),M2);b.rotation.set(.06,.7,.24);
+ // човен осів у пісок: кожен шпангоут хоч десь торкається дна
+ {const e=1.2,sx=Math.sin(.7),sz=Math.cos(.7);b.rotation.x=-Math.atan2(ground(BOAT.x+sx*e,BOAT.z+sz*e)-ground(BOAT.x-sx*e,BOAT.z-sz*e),2*e);b.rotation.order='YXZ';let d=-9;for(let i=1;i<9;i++){let m=9;for(const s of[-1,1])for(let j=0;j<=10;j++){const p=pt(i/10,j/10),v=V(p[0]*s,p[1],p[2]).applyEuler(b.rotation);m=Math.min(m,v.y-ground(BOAT.x+v.x,BOAT.z+v.z))}d=Math.max(d,m)}b.position.set(BOAT.x,-d-.05,BOAT.z)}
+ // весло й дошка від лави лежать на дні поруч
+ {const Q=[],lay=(x,z,a,n,h,parts)=>{const S=Math.sin(a),C=Math.cos(a),g=t=>ground(x+S*t,z+C*t),k=Math.atan2(g(n)-g(-n),2*n);let y=-99;for(let i=-4;i<=4;i++){const t=n*i/4;y=Math.max(y,g(t)-Math.tan(k)*t)}for(const q of parts){q.rotateX(-k);q.rotateY(a);q.translate(x,y+h,z);Q.push(q)}};
+  lay(BOAT.x+1.75,BOAT.z+.35,1.15,1.1,.012,[part(new T.CylinderGeometry(.026,.032,1.75,10),brd,[0,.02,-.25],[Math.PI/2,0,0]),part(new T.SphereGeometry(.036,10,8),brd,[0,.02,-1.13]),part(grid(8,18,(i,j)=>{const u=i/4-1,t=j/18,w=.028+.062*Math.sin(Math.min(1,t*1.5)*Math.PI/2);return[u*w*(t>.93?1-(t-.93)*3:1),.028-.010*u*u,.55+t*.62]}),brd),part(grid(8,18,(i,j)=>{const u=1-i/4,t=j/18,w=.028+.062*Math.sin(Math.min(1,t*1.5)*Math.PI/2);return[u*w*(t>.93?1-(t-.93)*3:1),.008+.010*u*u,.55+t*.62]}),brd)]);
+  const bd=new T.BoxGeometry(.19,.032,1.25,3,1,8),P=bd.attributes.position;for(let i=0;i<P.count;i++)if(Math.abs(P.getZ(i))>.6)P.setZ(i,P.getZ(i)*(1+.12*Math.sin(P.getX(i)*47+P.getZ(i))));bd.computeVertexNormals();lay(BOAT.x+1.15,BOAT.z-1.75,-.35,.62,.008,[part(bd,brd)]);add(merge(Q),M2)}solid.push({x:BOAT.x,z:BOAT.z,r:.7,y0:-20,y1:b.position.y-.1})})();
 // сітка nu×nv за формулою: гладкі нормалі
 function grid(nu,nv,f){const P=[],I=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++)P.push(...f(i,j));for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;I.push(a,b,a+1,b,b+1,a+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g}
 const tube=(pts,r,n=16,m=7)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>V(...p))),n,r,m);

@@ -62,5 +62,6 @@ const trend=S=>{const L=GTX.TREND.filter(t=>t[0]!='vid'||S.gear.camera);return L
  kind=e=>e.b?'brk':e.c>1?'fix':e.c?'cln':'raw',
  hot=(S,e)=>{const t=trend(S)[0];return t=='raw'?!e.c&&!e.b:t=='fix'?e.c>0&&!e.b:t=='art'?FINDS.cat(S,e)=='art'||FINDS.cat(S,e)=='val':false},HOT=1.4;
 const feed=S=>S.posts.concat(S.gr.w).sort((a,b)=>b.d-a.d||b.o-a.o),find=(S,o)=>S.posts.find(p=>p.o==o)||S.gr.w.find(p=>p.o==o),
- unread=S=>S.gr.n.filter(n=>n.u).length,unDM=S=>S.req.filter(q=>!q.v).length+(S.nw&&S.film.ord?1:0)+(S.bm.u?1:0);
+ // сповіщення про лист, який ще не відкрито, вдруге не рахуємо: одна новина, одна цифра
+ unread=S=>S.gr.n.filter(n=>n.u&&!(n.to&&(n.to.n&&S.bm.u||n.to.c&&S.req.some(q=>q.id==n.to.c&&!q.v)))).length,unDM=S=>S.req.filter(q=>!q.v).length+(S.nw&&S.film.ord?1:0)+(S.bm.u?1:0);
 return{fresh,world,trust,mult,STEP,LOW,TOP,shady,lateCost,note,days,left,taken,has,accept,refuse,close,thanks,owner,replyThx,risk,sold,leak,replyBad,day,adopt,trend,kind,hot,HOT,feed,find,unread,unDM,comms,fame,hash,any}})();

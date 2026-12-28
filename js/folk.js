@@ -16,7 +16,13 @@ const dense=A=>A.flatMap((q,i)=>{if(!i)return[q];const p=A[i-1],n=Math.max(1,Mat
 function build(o){const L=[],sk=SK[o.s],hr=HR[o.h],f=o.k=='f',kid=o.k=='kid',out=o.j||o.top,w=f?.90:1,cloth=c=>(x,y,z)=>lin(c).multiplyScalar(.90+.16*noise(x*13+3,y*9+z*13));
  // тулуб: таз, талія, груди, плечі
  L.push(part(loft(dense([E(.80,.155*w,.115),E(.90,.168*w,.122),E(1.00,.150*w*(f?.92:1),.108),E(1.12,(f?.142:.162),.108,.004),E(1.26,.178*w,.122,.012,.9),E(1.36,.192*w,.112,.004,.85),E(1.425,.150*w,.088,-.006,.9),E(1.46,.066,.060,-.008)]),44),(x,y,z)=>{const c=cloth(y<.93&&!o.dr&&!o.j?o.leg:out)(x,y,z);
-  if(o.j&&z>.02&&y>.98){const v=(y-.98)/.46*.062+.002;if(Math.abs(x)<v)return o.tie&&Math.abs(x)<.017?lin(o.tie):lin(o.top);if(Math.abs(x)<v+.018)return c.multiplyScalar(.62)}if(Math.abs(y-.925)<.013&&!o.dr&&!o.j)return lin('#2a1f18');return c}));
+  if(Math.abs(y-.925)<.013&&!o.dr&&!o.j)return lin('#2a1f18');return c}));
+ // виріз піджака, сорочка, краватка й лацкани окремими клаптями з рівним краєм: раніше край ішов зубцями
+ if(o.j){const TS=[[.90,.168*w,.122,0,1],[1.00,.150*w*(f?.92:1),.108,0,1],[1.12,(f?.142:.162),.108,.004,1],[1.26,.178*w,.122,.012,.9],[1.36,.192*w,.112,.004,.85],[1.425,.150*w,.088,-.006,.9],[1.46,.066,.060,-.008,1]],sz=(x,y)=>{let i=0;while(i<TS.length-2&&y>TS[i+1][0])i++;const A=TS[i],B=TS[i+1],t=clamp((y-A[0])/(B[0]-A[0]),0,1),m=j=>lerp(A[j],B[j],t);return m(3)+m(2)*Math.pow(Math.max(0,1-Math.pow(Math.min(1,Math.abs(x)/m(1)),2/m(4))),m(4)/2)},V0=.985,V1=1.448,vw=y=>.004+(y-V0)/(V1-V0)*.060,
+   strip=(n,m,fx,up,c)=>part(grid(n,m,(i,j)=>{const y=lerp(V0,V1,j/m),x=fx(i/n,y);return[x,y,sz(x,y)+up]}),c),clt=cloth(o.top),jk=cloth(o.j);
+  L.push(strip(8,22,(u,y)=>(u*2-1)*(vw(y)+.004),.0035,clt));
+  for(const s of[-1,1])L.push(strip(5,22,(u,y)=>s*(vw(y)+u*(.012+.030*sstep(1.06,1.30,y)*(1-.45*sstep(1.36,1.448,y)))),.0075,(x,y,z)=>jk(x,y,z).multiplyScalar(.74)),part(grid(4,5,(i,j)=>{const u=i/4,q=j/5,x=s*lerp(.008,.050,u),y=1.452-.040*q*(1.25-u*.5);return[x,y,Math.max(sz(x,y),.050-.25*Math.abs(x))+.010+.010*q]}),clt));
+  if(o.tie){const tc=lin(o.tie);L.push(strip(3,20,(u,y)=>(u*2-1)*lerp(.020,.011,sstep(V0+.03,1.40,y))*sstep(V0-.004,V0+.03,y),.0085,(x,y,z)=>tc.clone().multiplyScalar(.84+.18*Math.sin(y*150+x*90))),part(rbox(.024,.022,.014,.005,2),o.tie,[0,1.425,sz(0,1.425)+.012]))}else for(let i=0;i<4;i++)L.push(part(sph(.0042,8,6),'#cfc6b4',[0,1.10+i*.075,sz(0,1.10+i*.075)+.006]))}
  const SK_=o.dr&&part(loft([E(.42,.255,.215),E(.55,.235,.195),E(.72,.205,.165),E(.88,.170,.128)],24),(x,y,z)=>cloth(o.top)(x,y,z).multiplyScalar(.86+.16*Math.cos(Math.atan2(z,x)*9)));
  L.push(part(limb([[0,1.42,-.004,.052],[0,1.50,.002,.047],[0,1.55,.008,.050]],14),sk));
  // голова: череп, щелепа, ніс, вуха, очі, брови, рот

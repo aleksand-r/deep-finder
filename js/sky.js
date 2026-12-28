@@ -31,4 +31,4 @@ const BEAM=(()=>{const g=new T.CylinderGeometry(.05,1.5,6.5,28,1,true);g.transla
 function setDark(L){for(let i=0;i<2;i++){const d=L[i];if(d){U.uDk.value[i].set(d.x,d.y,d.z,d.a||0);U.uDs.value[i].set(d.hx,d.hy,d.hz)}else{U.uDk.value[i].set(0,-999,0,0);U.uDs.value[i].set(.01,.01,.01)}}}
 function inDark(p){let k=1;for(let i=0;i<2;i++){const d=U.uDk.value[i],h=U.uDs.value[i];if(d.y<-900)continue;const X=p.x-d.x,Z=p.z-d.z,c=Math.cos(d.w),s=Math.sin(d.w),q=[(X*c-Z*s)/h.x,(p.y-d.y)/h.y,(X*s+Z*c)/h.z].map(v=>Math.min(v*v,9));k*=sstep(.8,1.08,Math.hypot(...q)**.5)}return 1-k}
 const BUILD={lake:()=>buildLake(),sea:()=>buildSea()},DARK={river:[{x:PIT.x,y:-8.6,z:PIT.z,hx:7.5,hy:3.4,hz:7.5}],lake:[{x:CHURCH.x,y:groundLake(CHURCH.x,CHURCH.z)+3,z:CHURCH.z,a:.25,hx:2,hy:3.4,hz:2}]};
-function setLoc(k){if(!LOC[k])BUILD[k]();useLoc(LOC[k]);SKY.look=LOOK[k];U.uTree.value.set(...(k!='river'&&k!='lake'?[.12,.27,.36]:[.13,.24,.12]));setDark(DARK[k]||[])}
+function setLoc(k){if(!LOC[k])BUILD[k]();useLoc(LOC[k]);LITTER.add(k);SKY.look=LOOK[k];U.uTree.value.set(...(k!='river'&&k!='lake'?[.12,.27,.36]:[.13,.24,.12]));setDark(DARK[k]||[])}

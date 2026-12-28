@@ -91,11 +91,9 @@ function outside(g){const k=[g.hull,g.arm,g.lamp].join();if(k==xk)return;xk=k;xg
   body=(z0,z1,n,k)=>loft([...Array(n+1)].map((_,i)=>{const z=z0+(z1-z0)*i/n,[a,b,y]=sec(z);return[[0,CY+y,z],[Math.max(.01,a)*k,0,0],[0,Math.max(.01,b)*k,0]]}),52),
   paint=(x,y,z)=>{const d=Math.min(...[.02,.62,1.22,1.78].map(q=>Math.abs(z-q))),c=y<-.42?'#b8432c':y<-.35?'#eef0ea':z>.62&&z<1.22?'#eef0ea':'#f0ae24';return wear(c,x,y,z).multiplyScalar(d<.016?.55:1)};
  P_(body(ZR,2.30,96,1),[paint,.7,.05]);
- // скляна кабіна: верх світліший, низ темний, ребра йдуть від обода до обода
- P_(sph(1.0,44,30),[(x,y,z)=>lin('#0c3444').lerp(lin('#3c9fc0'),clamp(.30+.42*(y-CY)-.18*(z+.9),0,1)),1.4,.1],[0,CY,ZR]);
+ // скляна кабіна: суцільна напівсфера без ребер, як її видно й зсередини. Крізь скло темніють крісло й пульт, угорі відблиск неба
+ P_(sph(1.0,72,52),[(x,y,z)=>{const Y=y-CY,c=lin('#0a2f3f').lerp(lin('#48acc9'),clamp(.26+.44*Y-.18*(z+.9),0,1)),st=Math.exp(-(((x*.96+Y*.28+.40)/.075)**2))*sstep(-.15,.25,Y)*sstep(.86,.60,Y),s2=Math.exp(-(((x*.96+Y*.28+.23)/.028)**2))*sstep(0,.3,Y)*sstep(.80,.56,Y),seat=sstep(.40,.30,Math.hypot(x*1.05,(Y+.10)*.85))*.42+sstep(-.36,-.46,Y)*sstep(.86,.74,Math.abs(x))*.35;return c.multiplyScalar(1-Math.min(.7,seat)).lerp(lin('#d8f4ff'),Math.min(.62,st*.5+s2*.38))},1.4,.1],[0,CY,ZR]);
  P_(tor(1.045,.085,2*PI,56),RIM,[0,CY,ZR]);P_(tor(1.075,.035,2*PI,56),BLK,[0,CY,ZR+.10]);
- for(const a of[-.62,.62]){const r=tor(1.012,.042,PI,40);r.rotateZ(-H);r.rotateY(H);r.rotateZ(a);P_(r,RIM,[0,CY,ZR])}
- {const r=tor(1.012,.042,PI,40);r.rotateX(-H);r.rotateX(.42);P_(r,RIM,[0,CY,ZR])}
  for(let i=0;i<20;i++){const a=i/20*2*PI;P_(cyl(.026,.026,.05,8),['#cfd6d8',.9,.4],[Math.cos(a)*1.045,CY+Math.sin(a)*1.045,ZR-.085],[H,0,0])}
  // бічні ілюмінатори й поручні
  for(const s of[-1,1])for(const[z,r]of[[.32,.17],[.92,.14]]){const[a,b,y]=sec(z),Y=CY+y+.22,X=a*Math.sqrt(1-(.22/b)**2);P_(tor(r,.034,2*PI,28),RIM,[s*X,Y,z],[-.2,s*H,0]);P_(sph(r*.98,20,12),['#175066',1.4,.1],[s*(X-.01),Y,z],[0,0,0],[.28,1,1])}

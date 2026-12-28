@@ -74,7 +74,7 @@ let stopN=0;function deepScene(A,up,tod,ms,from){const P=PAL[tod],n=tod==3,W=A.c
  const D=Math.max(20,Math.round(from||84)),g=el('v-dp',`<b></b><small>м</small>`),t0=performance.now(),id=++stopN,num=g.firstChild,f2=()=>{if(id!=stopN||!g.isConnected)return;const t=Math.min(1,(performance.now()-t0)/(ms+300)),e=ez(t),v=up?1-e:e;num.textContent=Math.round(D*Math.max(0,(v-.10)/.90));if(t<1)requestAnimationFrame(f2)};A.append(g,el('v-sh'));f2();
  return{w}}
 let busy=false;const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const DTIPS=['Повітря в батискафі своє: стеж за ним, як за балоном.','Скло боїться не глибини, а удару на швидкості.','Клешня сама складає знахідки в кошик.','Міцніший корпус пускає глибше: до 210 метрів і аж до дна.','Світло прожекторів видно далі, ніж тебе самого.','Унизу все світиться само: медузи, рибки й навіть бактерії.'];
+const DTIPS=['Повітря в батискафі своє: стеж за ним, як за балоном.','Скло боїться не глибини, а удару на швидкості.','Клешня сама складає знахідки у вантажний відсік.','Міцніший корпус пускає глибше: до 210 метрів і аж до дна.','Світло прожекторів видно далі, ніж тебе самого.','Унизу все світиться само: медузи, рибки й навіть бактерії.'];
 // сцена: човен (типово), 'down' або 'up' для батискафа. from: з якої глибини спливаємо
 function art(k,tod,scene,ms=2600,from){const A=$('ldA');A.innerHTML='';A.className=scene?'deep':'sail_';try{scene?deepScene(A,scene=='up',tod,ms,from):seaScene(A,k,tod,ms)}catch(e){console.error(e)}}
 // jobs виконуються по одному, між ними екран встигає промалюватись; усі рухи на transform і opacity, тож вони не завмирають під час роботи

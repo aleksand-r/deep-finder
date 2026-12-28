@@ -1,0 +1,71 @@
+/* головний екран */
+#title{background:linear-gradient(90deg,#0b1a2c8c,#0b1a2c33 38%,transparent 58%),linear-gradient(transparent 66%,#0a1a2c5c)}
+#title h1{margin:0;line-height:0}#logo{width:min(330px,74vw);height:auto;display:block;filter:drop-shadow(0 6px 14px #0a162666)}
+#title p{font-size:16px;line-height:1.4;color:#fff;text-shadow:0 1px 8px #0a1626b0;font-weight:500}
+#start{min-width:250px;min-height:58px;font-size:20px;line-height:1.15}#start small{display:block;font:600 13px/1.25 Onest,sans-serif;color:#0b2c49;margin-top:2px}
+.short #title{justify-content:center;gap:10px;padding-top:12px;padding-bottom:12px;padding-left:calc(24px + max(var(--sl),20px))}
+.short #logo{width:296px}
+.short #title .full{position:absolute;top:calc(14px + var(--st));right:calc(14px + var(--sr));min-height:44px;padding:9px;background:none;--e:transparent;--f:#16233ad9}.short #title .full:not(.setB){right:calc(66px + var(--sr))}.short #title .full span{display:none}.short #title .full svg{display:block;margin:0}
+.short #how{margin:0;font-size:13px!important;color:#dbe7f1!important;text-shadow:0 1px 6px #0a1626}
+/* велика панель: крамниця й мандри */
+.short.side #shore.bigp #pn{width:calc(100% - 74px + var(--sl) + var(--sr) - max(0px,var(--sl) - 0px))}
+.short.side #shore.bigp #mgo,.short.side #shore.bigp #mtl{display:none}
+.bigp #view{padding-top:8px!important}
+.chips{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;font:600 14px/1 Onest,sans-serif;color:var(--dim);background:var(--plate);clip-path:none;border-radius:8px}.chips button:before{display:none}
+.chips button[aria-selected=true]{background:#2b4c6b;color:#fff}.chips svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}.chips .here{width:8px;height:8px;border-radius:50%;background:var(--water)}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0;padding:11px 9px 9px;background:var(--plate);clip-path:none;border-radius:10px}.pc:before{display:none}
+.pc h5{margin:0;font:700 14.5px/1.15 Onest,sans-serif;color:var(--foam);min-height:2.3em;display:grid;place-items:center}
+.pc .mi,.pc .mi img{width:88px;height:88px;display:block}.pc .mi{margin:3px 0 2px}
+.pc p{margin:0;font:500 13px/1.25 Onest,sans-serif;color:#d5e2ed}
+.pc>small{flex:1;font:400 12.5px/1.3 Onest,sans-serif;color:var(--dim);margin:4px 0 9px}.pc>small b{font-weight:600;color:#a9dcf8}.pc>small i{font-style:normal;color:#6c86a0}
+.pc button{width:100%;min-height:44px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#2f4d6b;clip-path:none;border-radius:8px;font:600 13px/1.15 Onest,sans-serif;color:#fff}.pc button:before{display:none}
+.pc button em{font:700 15px/1.1 var(--num);font-style:normal;color:var(--sun)}.pc button:disabled{background:#22324a;color:var(--dim);opacity:1}.pc button small{font:400 12px/1.2 Onest,sans-serif}
+.pc .ok{min-height:44px;display:grid;place-items:center;font:500 13px/1.2 Onest,sans-serif;color:#8fe6b8}.pc.mx .mi{opacity:.75}
+/* картка локації */
+.loc{display:grid;grid-template-columns:1.08fr 1fr;gap:14px}.loc figure{position:relative;margin:0;border-radius:10px;overflow:hidden;min-height:252px}
+.loc figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.loc figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 13px 12px;background:linear-gradient(transparent,#0a1626d9 55%)}
+.loc figcaption b{display:block;font:800 20px/1.15 var(--num);color:#fff}.loc figcaption span{display:block;margin-top:4px;font:400 13px/1.35 Onest,sans-serif;color:#dbe7f1}
+.lf{display:flex;flex-direction:column;min-width:0}.lf dl{margin:0}.lf dl>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5.5px 0;border-bottom:1px solid var(--hl);font:400 14px/1.3 Onest,sans-serif}.lf dt{color:var(--dim)}.lf dd{margin:0;font-weight:600;color:var(--foam);display:flex;align-items:center;gap:8px}
+.df{display:flex;gap:4px}.df i{width:9px;height:9px;border-radius:50%;background:#33475f}.df i.y{background:var(--water)}
+.lf h5{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 0 6px;font:600 14px/1.2 Onest,sans-serif;color:var(--foam)}.lf h5 span{font-weight:400;font-size:13px;color:var(--dim)}
+.fi{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.fi img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--plate);border-radius:8px;padding:3px}
+.lf>p{margin:8px 0 3px;font-size:13px;color:var(--dim)}.lga{display:flex;gap:8px;margin-top:auto;padding-top:11px}.lga button{flex:1;min-height:48px}.lga .go{font-size:18px}
+.note.end{display:flex;align-items:center;gap:10px;margin:14px 0 0}
+.narrow:not(.short) .loc{grid-template-columns:1fr}
+/* сцена ще будується */
+#title:before{content:"";position:fixed;inset:0;z-index:-1;background:#0e2033;opacity:0;pointer-events:none;transition:opacity .9s}.twait #title:before{opacity:1;transition:none}
+
+/* фіксація глибини */
+#lkI{display:none}#gauge.lk #lkI{display:block}#gauge.lk #rule{display:none}#gauge.lk #dep{fill:#ffd447}#lkI rect{fill:#ffd447}#lkI .ico{stroke:#ffd447!important;stroke-width:2!important}
+#lock.on{--f:#ffd447!important;--e:#fff0c0!important;opacity:1!important}#lock.on svg{stroke:#2a1d00}#lock svg{stroke-width:2.2}
+/* зйомка під мапою */
+#hud #rec,.short #hud #rec,.short #rec{top:102px;bottom:auto;right:8px;width:88px;height:38px;display:flex;align-items:center;justify-content:center;gap:7px;clip-path:none;border-radius:8px;background:#16233ad9;opacity:1}#rec:before{display:none}#rec[hidden]{display:none!important}#rec i{width:15px;height:15px;border-width:1.5px}#rec span{font-size:14px}#hud #rec.on{background:#7a2420}
+#hud.cam #ashore{top:147px}.short #hud #rec{top:93px;width:80px;height:36px}.short #hud.cam #ashore{top:134px}
+#hud.subm.cam #ashore{top:102px}#hud.subm #rec{top:8px;right:104px;width:64px;height:44px}.short #hud.subm.cam #ashore{top:93px}.short #hud.subm #rec{top:8px;right:94px;width:62px;height:40px;gap:5px}
+.narrow #hud.cam:not(.subm) #toast{top:192px}.narrow #hud.cam:not(.subm) #hint{top:192px}.narrow #hud.cam:not(.subm) #toast.on~#hint{top:250px}
+.short #hud.subm.cam #toast,.short #hud.subm.cam #toast.on,.short #hud.subm.cam #hint{right:166px;max-width:min(300px,calc(100% - 374px))}
+#hud.subm.cam #toast,#hud.subm.cam #hint{max-width:min(330px,calc(100% - 520px))}.narrow #hud.subm.cam #toast,.narrow #hud.subm.cam #hint{max-width:calc(100% - 24px)}
+/* немає місця: що викинути */
+#swap{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#0a1626c7;padding:calc(10px + var(--st)) calc(10px + var(--sr)) calc(10px + var(--sb)) calc(10px + var(--sl))}#swap[hidden]{display:none}
+#swap>div{width:min(100%,560px);max-height:100%;display:flex;flex-direction:column;background:var(--win);border-radius:12px;overflow:hidden}
+#swap header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--hl)}#swap h2{margin:0;font-size:19px}#swap header p{margin:3px 0 0;font-size:13.5px;line-height:1.3;color:var(--dim)}#swX{flex:none}
+#swN{display:flex;align-items:center;gap:12px;padding:9px 16px;background:#22405c}#swN img{width:52px;height:52px;object-fit:contain}#swN small{display:block;font-size:12.5px;color:#a9dcf8}#swN b{display:block;font-size:16px;line-height:1.2}#swN span{font:700 15px/1.3 var(--num);color:var(--sun)}
+#swL{overflow-y:auto;padding:8px;display:grid;gap:6px;min-height:0;touch-action:pan-y}
+#swL button{display:flex;align-items:center;gap:11px;width:100%;min-height:56px;padding:5px 12px 5px 8px;text-align:left;clip-path:none;border-radius:8px;background:var(--plate)}#swL button:before{display:none}#swL img{width:44px;height:44px;object-fit:contain;flex:none}#swL span{flex:1;min-width:0}#swL b{display:block;font:600 15px/1.2 Onest,sans-serif;color:var(--foam)}#swL em{font:700 14px/1.3 var(--num);font-style:normal;color:var(--sun)}#swL em.q{color:#8fe6b8;font-family:Onest,sans-serif;font-weight:500}#swL i{flex:none;font:600 13.5px/1 Onest,sans-serif;color:#dff1fb;background:#2f4d6b;border-radius:7px;padding:10px 12px}
+.short #swap>div{width:min(100%,700px);display:grid;grid-template:auto minmax(0,1fr)/200px minmax(0,1fr)}.short #swap header{grid-column:1/3;padding:8px 14px}.short #swN{flex-direction:column;justify-content:center;text-align:center}.short #swN img{width:84px;height:84px}
+
+/* майстерня: кнопка не вужча за свій напис, а ряд стоїть на одній лінії зі стрілкою «Назад» */
+#wkH{text-wrap:balance}.short #work .act button{flex:1 0 auto;padding-left:16px;padding-right:16px;text-align:center}
+.short.phone #work footer{padding-bottom:max(12px,var(--sb))}
+
+/* Аквалангістограм: сторіс і приватні, прочитане й непрочитане */
+.sts .ri:not(.new):not(.add){background:transparent}.sts .nw_ small{color:#fff;font-weight:700}
+.nr.dm_ b{font-weight:400;color:#cfdeeb}.nr.dm_ small{color:var(--dim)}.nr.dm_.u b{font-weight:800;color:#fff}.nr.dm_.u small{font-weight:700;color:#fff}.nr.dm_.u:after{width:11px;height:11px}
+.nr.dm_ em{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:9px;background:#ffc93c1f;color:var(--sun);font-size:12px;font-style:normal;font-weight:600;line-height:1.35}
+
+/* налаштування: легка графіка й збереження */
+#ltO{width:100%;min-height:44px;margin-top:8px;--f:var(--win)}#ltO[aria-pressed=true]{--f:#1f5a46;--e:#6fe3a4}#ltN{margin-top:6px;font-size:14px;color:var(--dim)}#svS{margin:4px 0 0}#svS.bad{padding:10px 12px;border-left:3px solid var(--buoy);background:#3a1d22}
+.svB{display:inline-block;margin:8px 0 2px;min-height:38px;padding:6px 14px;pointer-events:auto}#set #inst{margin-top:14px}
+.svB{display:block}

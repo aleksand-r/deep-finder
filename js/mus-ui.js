@@ -59,7 +59,7 @@ function place(o){const[x,y,f]=o.pos(),v=view();o.e.style.transform=`translate($
 const clear=()=>{for(const o of bubs)o.e.remove();bubs=[]},view=()=>({x:VW.offsetLeft,y:VW.offsetTop,w:VW.offsetWidth,h:VW.offsetHeight});
 const by=i=>{bubs=bubs.filter(o=>o.i!=i||(o.e.remove(),0))};
 function events(){for(const v of A.ev.splice(0)){const i=v.b?v.b.i:-1,say=(t,cls='',l=1.7)=>{by(i);bub(t,cls,()=>MUS3D.head(i),l).i=i};
- if(v.k=='think')say('Гм...','soft',1.4);if(v.k=='bid'){say(money(A.cur)+'!','bid',2);c.sfx.pop_()}if(v.k=='no')say('Ні, дорого','soft',1.5);if(v.k=='pass')say('Без мене','soft',1.8);if(v.k=='dare')say('А, була не була!','',1.8);if(v.k=='back'){say('Знімаю ставку','bad',2.2);c.sfx.crack()}
+ if(v.k=='think')say('Гм...','soft',1.4);if(v.k=='bid'){bubs=bubs.filter(o=>!o.e.classList.contains('bid')||(o.e.remove(),0));say(money(A.cur)+'!','bid',2);c.sfx.pop_()}if(v.k=='no')say('Ні, дорого','soft',1.5);if(v.k=='pass')say('Без мене','soft',1.8);if(v.k=='dare')say('А, була не була!','',1.8);if(v.k=='back'){say('Знімаю ставку','bad',2.2);c.sfx.crack()}
  if(v.k=='call'){MUS3D.strike();c.sfx.gavel(v.x)}if(v.k=='hush')c.sfx.hold();if(v.k=='tale')toast(`<b>Історія речі.</b> ${ITEMS[A.e.k].t}`);if(v.k=='drop')c.sfx.ping();if(v.k=='flat')toast('Пауза затягнулась, ніхто не наважився.',1);if(v.k=='end')finish()}}
 function finish(){const s=S(),o=A.end,e=A.e,v=A.v;if(o.ok){MUS3D.strike();c.sfx.gavel(3);res={ok:1,m:o.m,v,e,who:o.b.n};c.sold(e,o.m,v);A.over=1.6}else{res={ok:0,e,v};A.over=.8}c.save()}
 // ---------- дотики ----------

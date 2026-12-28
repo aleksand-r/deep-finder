@@ -3,6 +3,8 @@ const SHADE=(()=>{
 const KEY='aqualanger-gfx',DAY=864e5;let lv=3;
 // рівень, на якому телефон устигав минулого разу; за два дні пробуємо найкращий знову
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Date.now()-s.t<2*DAY&&[1,2,3].includes(s.l))lv=s.l}catch(e){}
+// «Легка графіка» з налаштувань: гравець сам лишає найнижчий рівень, доки не вимкне
+const LK='aqualanger-lite';let lite=false;try{lite=localStorage.getItem(LK)=='1'}catch(e){}if(lite)lv=1;
 const L=sun.shadow,x=V(),y=V(),z=V(),c=V(),f=V(),up=V(0,1,0);let n=0,loc=null,R0=0,R_=null,tick=0,last=V(0,-999,0),dir=V();
 L.bias=-.0006;L.normalBias=.05;scene.add(sun.target);
 // під водою берег і міст не малюються, але їхня тінь на дні має лишатися: показуємо їх лише мапі тіней
@@ -22,4 +24,4 @@ function update(R){if(!R_){R_=R;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFS
  z.copy(dir);x.crossVectors(up,z).normalize();y.crossVectors(z,x);const t=2*r/L.mapSize.x,a=Math.round(c.dot(x)/t)*t,b=Math.round(c.dot(y)/t)*t,d=c.dot(z);sc.copy(x).multiplyScalar(a).addScaledVector(y,b).addScaledVector(z,d);
  const k=L.camera;k.left=k.bottom=-r;k.right=k.top=r;k.near=1;k.far=150;k.updateProjectionMatrix();place()}
 const sc=V();function place(){sun.target.position.copy(sc);sun.position.copy(sc).addScaledVector(dir,75)}
-return{update,get level(){return lv},set level(v){lv=v;apply();try{localStorage.setItem(KEY,JSON.stringify({l:v,t:Date.now()}))}catch(e){}}}})();
+return{update,get lite(){return lite},set lite(v){lite=v;try{localStorage.setItem(LK,v?'1':'0');localStorage.removeItem(KEY)}catch(e){}lv=v?1:3;apply()},get level(){return lv},set level(v){lv=v;apply();try{localStorage.setItem(KEY,JSON.stringify({l:v,t:Date.now()}))}catch(e){}}}})();

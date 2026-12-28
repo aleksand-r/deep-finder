@@ -3,25 +3,23 @@
 <title>Deep Finder</title>
 <meta name="description" content="Пірнай по загублені скарби: від рідної річки до океанської безодні. Повертай їх власникам, збирай власний музей або веди справи з чорним ринком. Ким ти станеш, вирішувати тобі.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg" sizes="any"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/favicon.ico?v=33a2293d" sizes="32x32"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=31e29986" sizes="any"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Deep Finder">
 <meta name="theme-color" content="#101929"><meta name="format-detection" content="telephone=no">
 <!-- без apple-mobile-web-app-status-bar-style: black-translucent на iOS 26-27 лишає порожню смугу внизу (WebKit 313800) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts/fonts.css?v=70fff15e">
 <link rel="stylesheet" href="style.css?v=8b0df19c">
-</head><body>
+<link rel="stylesheet" href="new.css?v=7d51e3d8"></head><body>
 <canvas id="c" aria-label="Підводний світ річки"></canvas>
 <div id="mask"></div><div id="cold"></div><div id="dark"></div><div id="flash"></div>
 
 <section id="title">
-  <h1>Deep Finder</h1>
-  <p>Пірнай по загублені скарби: від рідної річки до океанської безодні. Повертай їх власникам, збирай власний музей або веди справи з чорним ринком. Ким ти станеш, вирішувати тобі.</p>
+  <h1><svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="65 6 470 262" role="img" aria-label="Deep Finder: Treasure Dive"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84f"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient><clipPath id="lgD"><path d="M159.4 100V22.9H186.1Q202.9 22.9 213.5 27.8Q224.1 32.6 229.1 41.1Q234.1 49.6 234.1 60.9Q234.1 79.4 221.9 89.7Q209.8 100 185 100ZM184.1 80.4H191.3Q200.2 80.4 204.6 75Q209 69.5 209 60.7Q209 52.5 204.8 47.5Q200.6 42.5 191.3 42.5H184.1ZM246.1 100V22.9H300.2V40H273.4V53.6H297.9V67.7H273.4V82.4H300.2V100ZM313.3 100V22.9H367.4V40H340.5V53.6H365.1V67.7H340.5V82.4H367.4V100ZM380.5 100V22.8H406.6Q425.6 22.8 435.3 29Q445 35.3 445 47.4Q445 55.8 440.8 61.6Q436.6 67.5 429 70.6Q421.4 73.7 411.1 73.7H405.2V100ZM410.1 58.1Q416 58.1 419.2 55.6Q422.5 53.2 422.5 48.3Q422.5 43.7 419.4 41.4Q416.2 39.1 410.3 39.1H405.2V58.1Z"/></clipPath></defs><path d="M159.4 100V22.9H186.1Q202.9 22.9 213.5 27.8Q224.1 32.6 229.1 41.1Q234.1 49.6 234.1 60.9Q234.1 79.4 221.9 89.7Q209.8 100 185 100ZM184.1 80.4H191.3Q200.2 80.4 204.6 75Q209 69.5 209 60.7Q209 52.5 204.8 47.5Q200.6 42.5 191.3 42.5H184.1ZM246.1 100V22.9H300.2V40H273.4V53.6H297.9V67.7H273.4V82.4H300.2V100ZM313.3 100V22.9H367.4V40H340.5V53.6H365.1V67.7H340.5V82.4H367.4V100ZM380.5 100V22.8H406.6Q425.6 22.8 435.3 29Q445 35.3 445 47.4Q445 55.8 440.8 61.6Q436.6 67.5 429 70.6Q421.4 73.7 411.1 73.7H405.2V100ZM410.1 58.1Q416 58.1 419.2 55.6Q422.5 53.2 422.5 48.3Q422.5 43.7 419.4 41.4Q416.2 39.1 410.3 39.1H405.2V58.1ZM83.5 205V123.8H139.4V141.8H108.8V158.2H137.2V174H108.8V205ZM152.1 205V123.8H178.7V205ZM194.7 205V123.8H218.3L250.2 166.9V123.8H271.9V205H248.3L216.4 163.7V205ZM287.9 205V123.8H316.1Q333.8 123.8 344.9 128.9Q356.1 134 361.3 142.9Q366.6 151.9 366.6 163.8Q366.6 183.3 353.8 194.1Q341 205 314.9 205ZM313.9 184.3H321.5Q330.9 184.3 335.5 178.6Q340.1 172.9 340.1 163.6Q340.1 155 335.7 149.7Q331.3 144.5 321.5 144.5H313.9ZM379.1 205V123.8H436.1V141.8H407.8V156.1H433.7V171H407.8V186.5H436.1V205ZM511.2 206.9Q502.7 206.9 497.2 204.4Q491.6 201.8 488.3 197.3Q485 192.8 483.4 186.8Q481.7 180.8 481.1 173.8H475.6V205H449.7V123.8H483.1Q502.5 123.8 511.1 130.6Q519.6 137.4 519.6 148.9Q519.6 155.9 515.8 161.4Q512.1 166.9 503.7 170.5Q504.1 173.1 504.5 174.8Q504.9 176.4 505.6 178.4Q507.1 182.7 509.4 184.4Q511.7 186 515.7 186Q518.3 186 520.9 185.3L522.3 204.6Q520 205.6 517.3 206.2Q514.6 206.9 511.2 206.9ZM475.6 157.7H480.1Q488.8 157.7 492.4 155.7Q496 153.8 496 149.1Q496 145.1 493.1 143.2Q490.1 141.4 483.7 141.4H475.6ZM122.4 254 126.1 231.2H119.4L120.5 224.4H143.8L142.7 231.2H136.1L132.4 254ZM167.6 254.7Q164.5 254.7 162.6 253.8Q160.8 252.8 159.8 251.2Q158.9 249.6 158.6 247.4Q158.4 245.2 158.6 242.6H156.5L154.7 254H145.3L150 224.4H162.2Q169.3 224.4 172 226.9Q174.7 229.4 174 233.6Q173.6 236.1 171.9 238.1Q170.2 240.1 167 241.4Q167 242.4 167 243Q167.1 243.6 167.2 244.3Q167.5 245.9 168.2 246.5Q169 247.1 170.5 247.1Q171.4 247.1 172.4 246.8L171.8 253.9Q170.9 254.2 169.9 254.5Q168.8 254.7 167.6 254.7ZM157.5 236.8H159.1Q162.3 236.8 163.7 236Q165.2 235.3 165.4 233.6Q165.7 232.2 164.7 231.5Q163.7 230.8 161.4 230.8H158.4ZM177.9 254 182.6 224.4H203.4L202.3 231H192L191.2 236.2H200.6L199.7 241.6H190.3L189.4 247.2H199.7L198.6 254ZM203.8 254 216.7 224.4H230.7L234.5 254H223.9L223.7 248.3H216.1L213.9 254ZM217.8 243H223.6L222.8 230.1ZM249.2 254.7Q246.5 254.7 243.8 254Q241.1 253.4 239.4 252.2L242.1 245.2Q244.3 246.6 246.4 247Q248.5 247.4 250.4 247.4Q252.1 247.4 253.1 246.8Q254.1 246.3 254.2 245.3Q254.3 244.5 253.4 244Q252.5 243.5 251 243Q249.5 242.6 247.9 242Q246.2 241.4 244.8 240.5Q243.4 239.5 242.6 237.9Q241.9 236.3 242.3 233.8Q242.8 230.7 244.6 228.5Q246.5 226.2 249.5 225Q252.5 223.8 256.3 223.8Q258.8 223.8 261.1 224.4Q263.5 225.1 264.7 226.2L262.3 232.5Q260.2 231.6 258.5 231.2Q256.9 230.8 255.3 230.8Q253.5 230.8 252.5 231.3Q251.5 231.9 251.3 232.7Q251.2 233.5 252.1 234Q253 234.6 254.5 235Q255.9 235.5 257.6 236.1Q259.3 236.7 260.7 237.7Q262.1 238.7 262.8 240.3Q263.5 241.9 263.1 244.3Q262.3 249.3 258.7 252Q255 254.7 249.2 254.7ZM281.7 254.7Q277.4 254.7 274.4 253.1Q271.4 251.6 270.1 248.7Q268.7 245.8 269.4 241.7L272.1 224.4H281.7L279 241.3Q278.5 244.2 279.7 245.6Q280.9 246.9 283.2 246.9Q285.6 246.9 287.1 245.5Q288.6 244.2 288.9 241.7L291.7 224.4H301.4L298.6 241.7Q298 245.6 295.6 248.5Q293.3 251.4 289.7 253.1Q286.1 254.7 281.7 254.7ZM326.6 254.7Q323.5 254.7 321.6 253.8Q319.7 252.8 318.8 251.2Q317.8 249.6 317.6 247.4Q317.3 245.2 317.5 242.6H315.5L313.7 254H304.3L309 224.4H321.2Q328.2 224.4 331 226.9Q333.7 229.4 333 233.6Q332.6 236.1 330.9 238.1Q329.2 240.1 325.9 241.4Q326 242.4 326 243Q326 243.6 326.2 244.3Q326.5 245.9 327.2 246.5Q328 247.1 329.4 247.1Q330.4 247.1 331.4 246.8L330.7 253.9Q329.8 254.2 328.8 254.5Q327.8 254.7 326.6 254.7ZM316.5 236.8H318.1Q321.3 236.8 322.7 236Q324.1 235.3 324.4 233.6Q324.6 232.2 323.7 231.5Q322.7 230.8 320.4 230.8H317.4ZM336.8 254 341.6 224.4H362.3L361.3 231H351L350.1 236.2H359.6L358.7 241.6H349.3L348.4 247.2H358.7L357.6 254ZM376.5 254 381.3 224.4H391.5Q398 224.4 401.8 226.3Q405.5 228.1 406.9 231.4Q408.3 234.7 407.6 239Q406.5 246.1 401.2 250Q395.9 254 386.4 254ZM387.2 246.5H390Q393.4 246.5 395.4 244.4Q397.4 242.3 398 238.9Q398.5 235.8 397.2 233.9Q395.9 231.9 392.3 231.9H389.6ZM412.2 254 416.9 224.4H426.6L421.9 254ZM436.5 254 432.5 224.4H442.6L444.2 242.9L451.7 224.4H461.4L447.5 254ZM462.3 254 467.1 224.4H487.8L486.8 231H476.5L475.6 236.2H485L484.2 241.6H474.7L473.8 247.2H484.2L483.1 254Z" stroke="#0b1a2c" stroke-width="20" stroke-linejoin="round" fill="#0b1a2c"/><path d="M159.4 100V22.9H186.1Q202.9 22.9 213.5 27.8Q224.1 32.6 229.1 41.1Q234.1 49.6 234.1 60.9Q234.1 79.4 221.9 89.7Q209.8 100 185 100ZM184.1 80.4H191.3Q200.2 80.4 204.6 75Q209 69.5 209 60.7Q209 52.5 204.8 47.5Q200.6 42.5 191.3 42.5H184.1ZM246.1 100V22.9H300.2V40H273.4V53.6H297.9V67.7H273.4V82.4H300.2V100ZM313.3 100V22.9H367.4V40H340.5V53.6H365.1V67.7H340.5V82.4H367.4V100ZM380.5 100V22.8H406.6Q425.6 22.8 435.3 29Q445 35.3 445 47.4Q445 55.8 440.8 61.6Q436.6 67.5 429 70.6Q421.4 73.7 411.1 73.7H405.2V100ZM410.1 58.1Q416 58.1 419.2 55.6Q422.5 53.2 422.5 48.3Q422.5 43.7 419.4 41.4Q416.2 39.1 410.3 39.1H405.2V58.1Z" fill="#f7fbff"/><g clip-path="url(#lgD)"><path d="M140 78q20-13 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V110H140Z" fill="#41b6ee"/></g><path d="M83.5 205V123.8H139.4V141.8H108.8V158.2H137.2V174H108.8V205ZM152.1 205V123.8H178.7V205ZM194.7 205V123.8H218.3L250.2 166.9V123.8H271.9V205H248.3L216.4 163.7V205ZM287.9 205V123.8H316.1Q333.8 123.8 344.9 128.9Q356.1 134 361.3 142.9Q366.6 151.9 366.6 163.8Q366.6 183.3 353.8 194.1Q341 205 314.9 205ZM313.9 184.3H321.5Q330.9 184.3 335.5 178.6Q340.1 172.9 340.1 163.6Q340.1 155 335.7 149.7Q331.3 144.5 321.5 144.5H313.9ZM379.1 205V123.8H436.1V141.8H407.8V156.1H433.7V171H407.8V186.5H436.1V205ZM511.2 206.9Q502.7 206.9 497.2 204.4Q491.6 201.8 488.3 197.3Q485 192.8 483.4 186.8Q481.7 180.8 481.1 173.8H475.6V205H449.7V123.8H483.1Q502.5 123.8 511.1 130.6Q519.6 137.4 519.6 148.9Q519.6 155.9 515.8 161.4Q512.1 166.9 503.7 170.5Q504.1 173.1 504.5 174.8Q504.9 176.4 505.6 178.4Q507.1 182.7 509.4 184.4Q511.7 186 515.7 186Q518.3 186 520.9 185.3L522.3 204.6Q520 205.6 517.3 206.2Q514.6 206.9 511.2 206.9ZM475.6 157.7H480.1Q488.8 157.7 492.4 155.7Q496 153.8 496 149.1Q496 145.1 493.1 143.2Q490.1 141.4 483.7 141.4H475.6Z" fill="url(#lgF)"/><path d="M122.4 254 126.1 231.2H119.4L120.5 224.4H143.8L142.7 231.2H136.1L132.4 254ZM167.6 254.7Q164.5 254.7 162.6 253.8Q160.8 252.8 159.8 251.2Q158.9 249.6 158.6 247.4Q158.4 245.2 158.6 242.6H156.5L154.7 254H145.3L150 224.4H162.2Q169.3 224.4 172 226.9Q174.7 229.4 174 233.6Q173.6 236.1 171.9 238.1Q170.2 240.1 167 241.4Q167 242.4 167 243Q167.1 243.6 167.2 244.3Q167.5 245.9 168.2 246.5Q169 247.1 170.5 247.1Q171.4 247.1 172.4 246.8L171.8 253.9Q170.9 254.2 169.9 254.5Q168.8 254.7 167.6 254.7ZM157.5 236.8H159.1Q162.3 236.8 163.7 236Q165.2 235.3 165.4 233.6Q165.7 232.2 164.7 231.5Q163.7 230.8 161.4 230.8H158.4ZM177.9 254 182.6 224.4H203.4L202.3 231H192L191.2 236.2H200.6L199.7 241.6H190.3L189.4 247.2H199.7L198.6 254ZM203.8 254 216.7 224.4H230.7L234.5 254H223.9L223.7 248.3H216.1L213.9 254ZM217.8 243H223.6L222.8 230.1ZM249.2 254.7Q246.5 254.7 243.8 254Q241.1 253.4 239.4 252.2L242.1 245.2Q244.3 246.6 246.4 247Q248.5 247.4 250.4 247.4Q252.1 247.4 253.1 246.8Q254.1 246.3 254.2 245.3Q254.3 244.5 253.4 244Q252.5 243.5 251 243Q249.5 242.6 247.9 242Q246.2 241.4 244.8 240.5Q243.4 239.5 242.6 237.9Q241.9 236.3 242.3 233.8Q242.8 230.7 244.6 228.5Q246.5 226.2 249.5 225Q252.5 223.8 256.3 223.8Q258.8 223.8 261.1 224.4Q263.5 225.1 264.7 226.2L262.3 232.5Q260.2 231.6 258.5 231.2Q256.9 230.8 255.3 230.8Q253.5 230.8 252.5 231.3Q251.5 231.9 251.3 232.7Q251.2 233.5 252.1 234Q253 234.6 254.5 235Q255.9 235.5 257.6 236.1Q259.3 236.7 260.7 237.7Q262.1 238.7 262.8 240.3Q263.5 241.9 263.1 244.3Q262.3 249.3 258.7 252Q255 254.7 249.2 254.7ZM281.7 254.7Q277.4 254.7 274.4 253.1Q271.4 251.6 270.1 248.7Q268.7 245.8 269.4 241.7L272.1 224.4H281.7L279 241.3Q278.5 244.2 279.7 245.6Q280.9 246.9 283.2 246.9Q285.6 246.9 287.1 245.5Q288.6 244.2 288.9 241.7L291.7 224.4H301.4L298.6 241.7Q298 245.6 295.6 248.5Q293.3 251.4 289.7 253.1Q286.1 254.7 281.7 254.7ZM326.6 254.7Q323.5 254.7 321.6 253.8Q319.7 252.8 318.8 251.2Q317.8 249.6 317.6 247.4Q317.3 245.2 317.5 242.6H315.5L313.7 254H304.3L309 224.4H321.2Q328.2 224.4 331 226.9Q333.7 229.4 333 233.6Q332.6 236.1 330.9 238.1Q329.2 240.1 325.9 241.4Q326 242.4 326 243Q326 243.6 326.2 244.3Q326.5 245.9 327.2 246.5Q328 247.1 329.4 247.1Q330.4 247.1 331.4 246.8L330.7 253.9Q329.8 254.2 328.8 254.5Q327.8 254.7 326.6 254.7ZM316.5 236.8H318.1Q321.3 236.8 322.7 236Q324.1 235.3 324.4 233.6Q324.6 232.2 323.7 231.5Q322.7 230.8 320.4 230.8H317.4ZM336.8 254 341.6 224.4H362.3L361.3 231H351L350.1 236.2H359.6L358.7 241.6H349.3L348.4 247.2H358.7L357.6 254ZM376.5 254 381.3 224.4H391.5Q398 224.4 401.8 226.3Q405.5 228.1 406.9 231.4Q408.3 234.7 407.6 239Q406.5 246.1 401.2 250Q395.9 254 386.4 254ZM387.2 246.5H390Q393.4 246.5 395.4 244.4Q397.4 242.3 398 238.9Q398.5 235.8 397.2 233.9Q395.9 231.9 392.3 231.9H389.6ZM412.2 254 416.9 224.4H426.6L421.9 254ZM436.5 254 432.5 224.4H442.6L444.2 242.9L451.7 224.4H461.4L447.5 254ZM462.3 254 467.1 224.4H487.8L486.8 231H476.5L475.6 236.2H485L484.2 241.6H474.7L473.8 247.2H484.2L483.1 254Z" fill="#f7fbff"/><circle cx="478" cy="84" r="10" fill="#41b6ee" stroke="#0b1a2c" stroke-width="5"/><circle cx="475.0" cy="80.5" r="2.8" fill="#e6f7ff"/><circle cx="500" cy="58" r="14" fill="#41b6ee" stroke="#0b1a2c" stroke-width="5"/><circle cx="495.8" cy="53.1" r="3.9" fill="#e6f7ff"/><circle cx="482" cy="32" r="7.5" fill="#41b6ee" stroke="#0b1a2c" stroke-width="5"/><circle cx="479.8" cy="29.4" r="2.1" fill="#e6f7ff"/></svg></h1>
+  <p>Пірнай по загублені скарби.<br>Ким ти станеш, вирішувати тобі.</p>
   <button id="start" class="go" disabled>Завантаження</button>
   <button class="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>На весь екран</span></button>
   <button class="setB full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.700a3.300 3.300 0 100 6.600 3.300 3.300 0 000-6.600z"/><path d="M19.200 13.300l1.900 1.500-1.900 3.300-2.300-.900a7.600 7.600 0 01-2.200 1.300l-.400 2.400h-3.800l-.400-2.400a7.600 7.600 0 01-2.200-1.300l-2.300.900-1.900-3.300 1.900-1.500a7.600 7.600 0 010-2.600L3.700 9.200l1.900-3.300 2.300.900a7.600 7.600 0 012.200-1.300l.400-2.400h3.800l.400 2.400a7.600 7.600 0 012.200 1.300l2.300-.900 1.900 3.300-1.900 1.500a7.600 7.600 0 010 2.600z"/></svg><span>Налаштування</span></button>
-  <div id="inst" hidden></div>
-  <button id="movN" hidden>Перенести прогрес із Claude</button>
   <small id="how"></small>
 </section>
 
@@ -31,7 +29,7 @@
     <path class="fill" d="M70 9H220L236 25V95L228 103H70Z"/><path class="strip" d="M70 9H220L236 25V32H70Z"/><path class="lowr" d="M70 68H236V95L228 103H70Z"/><path class="edge" d="M70 9H220L236 25V95L228 103H70"/>
     <g id="air"><circle class="rim" cx="56" cy="56" r="52"/><path class="tick" d="M105.5 56.0L97.0 56.0M104.7 64.6L100.8 63.9M102.5 72.9L98.8 71.6M98.9 80.8L91.5 76.5M93.9 87.8L90.9 85.2M87.8 93.9L85.2 90.9M80.8 98.9L76.5 91.5M72.9 102.5L71.6 98.8M64.6 104.7L63.9 100.8M56.0 105.5L56.0 97.0M47.4 104.7L48.1 100.8M39.1 102.5L40.4 98.8M31.3 98.9L35.5 91.5M24.2 93.9L26.8 90.9M18.1 87.8L21.1 85.2M13.1 80.8L20.5 76.5M9.5 72.9L13.2 71.6M7.3 64.6L11.2 63.9M6.5 56.0L15.0 56.0M7.3 47.4L11.2 48.1M9.5 39.1L13.2 40.4M13.1 31.2L20.5 35.5M18.1 24.2L21.1 26.8M24.2 18.1L26.8 21.1M31.2 13.1L35.5 20.5M39.1 9.5L40.4 13.2M47.4 7.3L48.1 11.2M56.0 6.5L56.0 15.0M64.6 7.3L63.9 11.2M72.9 9.5L71.6 13.2M80.7 13.1L76.5 20.5M87.8 18.1L85.2 21.1M93.9 24.2L90.9 26.8M98.9 31.3L91.5 35.5M102.5 39.1L98.8 40.4M104.7 47.4L100.8 48.1"/><circle class="well" cx="56" cy="56" r="39"/><g clip-path="url(#cp)"><g id="wat"><path class="w2" d="M-60 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0V100H-60Z"/><path class="w1" d="M-60 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0q7.5 -5 15 0t15 0V100H-60Z"/></g></g><circle class="lip" cx="56" cy="56" r="39"/><text class="o2" x="56" y="42">O<tspan dy="3">2</tspan></text><text id="airN" x="56" y="71"></text></g>
     <text id="zone" x="119" y="26"></text>
-    <path class="ptr" d="M118 46.500l6 4.500-6 4.500z"/><g clip-path="url(#cr)"><path id="rule" class="ico" d="M129 32H140M133 36H140M129 40H140M133 44H140M129 48H140M133 52H140M129 56H140M133 60H140M129 64H140M133 68H140"/></g><text id="dep" x="150" y="58"></text>
+    <path class="ptr" d="M118 46.500l6 4.500-6 4.500z"/><g clip-path="url(#cr)"><path id="rule" class="ico" d="M129 32H140M133 36H140M129 40H140M133 44H140M129 48H140M133 52H140M129 56H140M133 60H140M129 64H140M133 68H140"/></g><text id="dep" x="150" y="58"></text><g id="lkI"><path class="ico" d="M130 50v-4a4 4 0 018 0v4"/><rect x="127" y="50" width="14" height="10.500" rx="2"/></g>
     <g id="net"><path class="ico" d="M120 77h20M122 77c-3 12 0 19 8 19s11-7 8-19M126 77l9 18M134 77l-9 18M122 85h16M131 71a4 4 0 00-6 6M129 71a4 4 0 016 6"/><text id="bagN" x="150" y="93"></text></g></svg></div>
   <button id="miniB" aria-label="Відкрити мапу"><canvas id="mini"></canvas></button>
   <button id="ashore">На берег</button>
@@ -41,7 +39,7 @@
   <div id="toast" role="status"></div>
   <div id="hint"></div>
   <div id="stick" hidden><i></i></div>
-  <div id="pad"><button id="up" aria-label="Спливати"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button id="dn" aria-label="Пірнати"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+  <div id="pad"><button id="lock" aria-label="Зафіксувати глибину" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="a" d="M12 2.500v5M9.200 5.200L12 8l2.800-2.800M12 21.500v-5M9.200 18.800L12 16l2.800 2.800"/><path d="M3.500 12h17"/></svg></button><button id="up" aria-label="Спливати"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button id="dn" aria-label="Пірнати"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
   <button id="take" hidden></button>
   <div id="vf" hidden><b></b><span></span></div>
   <button id="rec" aria-label="Знімати відео" hidden><i></i><span></span></button>
@@ -57,11 +55,13 @@
 
 <section id="map" role="dialog" aria-modal="true" aria-labelledby="mapT" hidden><div><header><div><h2 id="mapT"></h2><p id="mapP"></p></div><button id="mapX">Закрити</button></header><canvas id="mapC"></canvas></div></section>
 
+<section id="swap" role="dialog" aria-modal="true" aria-labelledby="swT" hidden><div><header><div><h2 id="swT"></h2><p id="swP"></p></div><button id="swX">Лишити як є</button></header><div id="swN"></div><div id="swL"></div></div></section>
+
 <section id="turn" role="dialog" aria-modal="true" aria-labelledby="turnT" hidden><div><h2 id="turnT">Вимкни автоповорот</h2><p id="turnP"></p><ol><li>Проведи пальцем униз від правого верхнього кута екрана.</li><li>Натисни замок із круглою стрілкою, щоб він засвітився.</li><li>Повернися в гру й поверни телефон верхом уліво.</li></ol><button id="turnX" class="go">Зрозуміло</button></div></section>
 
-<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div><header><h2 id="setT">Налаштування</h2><button id="setX">Закрити</button></header><div class="sb"><h3>Гучність: <span id="volT" role="status"></span></h3><div class="vol"><button id="volM" aria-label="Тихіше">−</button><div id="volB" class="vb" role="slider" tabindex="0" aria-label="Гучність" aria-valuemin="0" aria-valuemax="10"></div><button id="volP" aria-label="Гучніше">+</button></div><p id="volN"></p><h3 id="senH" class="s2">Чутливість: <span id="senT" role="status"></span></h3><div class="vol"><button id="senM" aria-label="Повільніше">−</button><div id="senB" class="vb" role="slider" tabindex="0" aria-label="Чутливість" aria-valuemin="1" aria-valuemax="10"></div><button id="senP" aria-label="Швидше">+</button></div><button id="tipO">Показати підказки знову</button><button id="movO">Перенести прогрес</button><div id="keysL"></div></div></div></section>
+<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div><header><h2 id="setT">Налаштування</h2><button id="setX">Закрити</button></header><div class="sb"><h3>Гучність: <span id="volT" role="status"></span></h3><div class="vol"><button id="volM" aria-label="Тихіше">−</button><div id="volB" class="vb" role="slider" tabindex="0" aria-label="Гучність" aria-valuemin="0" aria-valuemax="10"></div><button id="volP" aria-label="Гучніше">+</button></div><p id="volN"></p><h3 id="senH" class="s2">Чутливість: <span id="senT" role="status"></span></h3><div class="vol"><button id="senM" aria-label="Повільніше">−</button><div id="senB" class="vb" role="slider" tabindex="0" aria-label="Чутливість" aria-valuemin="1" aria-valuemax="10"></div><button id="senP" aria-label="Швидше">+</button></div><button id="tipO">Показати підказки знову</button><button id="ltO" aria-pressed="false">Легка графіка: <span>вимкнено</span></button><p id="ltN">Менше тіней і простіша картинка. Увімкни, якщо гра смикається або телефон гріється.</p><h3 class="s2">Збереження</h3><p id="svS" role="status"></p><button id="movO">Код збереження</button><div id="inst" hidden></div><div id="keysL"></div></div></div></section>
 
-<section id="mov" role="dialog" aria-modal="true" aria-labelledby="movT" hidden><div><header><h2 id="movT">Перенести прогрес</h2><button id="movX">Закрити</button></header><div class="sb" id="movB"></div></div></section>
+<section id="mov" role="dialog" aria-modal="true" aria-labelledby="movT" hidden><div><header><h2 id="movT">Код збереження</h2><button id="movX">Закрити</button></header><div class="sb" id="movB"></div></div></section>
 
 <section id="work" hidden>
   <header><div><h2 id="wkN"></h2><p id="wkS"></p></div><button id="wkX">До списку</button></header>
@@ -85,10 +85,10 @@
 <script src="js/screen.js?v=4c536911"></script>
 <script src="vendor/three.min.js?v=7b1c5d75"></script>
 <script src="js/data.js?v=2b8077bf"></script>
-<script src="js/data2.js?v=1dd2670b"></script>
-<script src="js/tex.js?v=0b789be8"></script>
+<script src="js/data2.js?v=48bc924a"></script>
+<script src="js/tex.js?v=b5de4614"></script>
 <script src="js/items-tex.js?v=7384274e"></script>
-<script src="js/world.js?v=e4204acf"></script>
+<script src="js/world.js?v=f77f8afa"></script>
 <script src="js/flora.js?v=d7901522"></script>
 <script src="js/items.js?v=8c2bcfbc"></script>
 <script src="js/items2.js?v=48fb2402"></script>
@@ -101,35 +101,38 @@
 <script src="js/props.js?v=056d50cc"></script>
 <script src="js/fish.js?v=961ee26e"></script>
 <script src="js/giants.js?v=f9200cab"></script>
-<script src="js/lake.js?v=d2399360"></script>
-<script src="js/sea.js?v=6098524c"></script>
-<script src="js/sky.js?v=3bc37464"></script>
+<script src="js/lake.js?v=08d2c3fe"></script>
+<script src="js/sea.js?v=adc001a1"></script>
+<script src="js/bed.js?v=578c46d2"></script>
+<script src="js/sky.js?v=cbf6b37d"></script>
 <script src="js/boat.js?v=7597c188"></script>
 <script src="js/sites.js?v=1802a4aa"></script>
 <script src="js/deep.js?v=2dc96697"></script>
-<script src="js/ocean.js?v=c904cb8b"></script>
+<script src="js/ocean.js?v=bfbf3a69"></script>
 <script src="js/hand-data.js?v=a43fa12b"></script>
 <script src="js/hands.js?v=a0dbd30d"></script>
 <script src="js/map.js?v=c30fc4bc"></script>
-<script src="js/shade.js?v=29819d89"></script>
-<script src="js/post.js?v=457f2285"></script>
+<script src="js/shade.js?v=25dab7cd"></script>
+<script src="js/post.js?v=ce67244f"></script>
 <script src="js/gram-data.js?v=52c8e9d5"></script>
-<script src="js/gram.js?v=f1f3bf2d"></script>
-<script src="js/feed.js?v=6fa31276"></script>
-<script src="js/trip.js?v=c47d4401"></script>
+<script src="js/gram.js?v=5da5f42f"></script>
+<script src="js/feed.js?v=74a586c4"></script>
+<script src="js/trip.js?v=044a90b3"></script>
 <script src="js/film.js?v=3dd05adb"></script>
-<script src="js/work.js?v=52f950f7"></script>
+<script src="js/tools.js?v=fb6227aa"></script><script src="js/work.js?v=aaf55fb8"></script>
 <script src="js/frail.js?v=217e64bf"></script>
 <script src="js/finds.js?v=1dc9379c"></script>
 <script src="js/crew.js?v=2dfc3c5d"></script>
 <script src="js/mus.js?v=65cd0ac3"></script>
 <script src="js/market.js?v=1e2e7048"></script>
-<script src="js/folk.js?v=0f1d4e72"></script>
-<script src="js/mus3d.js?v=22bd896b"></script>
-<script src="js/sub.js?v=60cfda4f"></script>
-<script src="js/gram-ui.js?v=e305a63d"></script>
-<script src="js/mus-ui.js?v=ec90e7af"></script>
+<script src="js/folk.js?v=0d1c10bf"></script>
+<script src="js/mus3d.js?v=7ff18ba8"></script>
+<script src="js/sub.js?v=53a9a08a"></script>
+<script src="js/gram-ui.js?v=a2a68dda"></script>
+<script src="js/mus-ui.js?v=f7638ed5"></script>
 <script src="js/sound.js?v=d6bcc252"></script>
-<script src="js/game.js?v=4137ed0b"></script>
-<script src="js/move.js?v=e5313f17"></script>
+<script src="js/cards.js?v=0666e7bf"></script>
+<script src="js/game.js?v=994ec4d2"></script>
+<script src="js/title.js?v=080514a3"></script>
+<script src="js/move.js?v=281603c4"></script>
 </body></html>
