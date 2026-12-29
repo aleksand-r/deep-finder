@@ -429,11 +429,11 @@ function titleBtn(){$('start').disabled=false;$('start').innerHTML=S.seen?`Пр�
 // ---------- фіксація глибини ----------
 // Пірнальник тримає вибрану глибину, а джойстик веде лише вперед і вбік. Дно й скелі обходяться зверху, потім глибина повертається.
 // До речі гравець опускається сам, стрілкою вниз: сама гра його ні до чого не підводить.
-const LOCK={y:null,need:-999,t:0,ut:0,br:null,bs:0,bt:0,past:null,
+const LOCK={y:null,need:-999,t:0,ut:0,br:null,bs:0,bt:0,past:new Set(),
  get on(){return this.y!=null},
  lim(){return subm()?[-HULL[S.gear.hull]+1.2,-70.3]:[-400,-.45]},
  ui(){const b=$('lock');b.classList.toggle('on',this.on);b.setAttribute('aria-pressed',this.on);b.setAttribute('aria-label',this.on?'Відпустити глибину':'Зафіксувати глибину');$('gauge').classList.toggle('lk',this.on)},
- off(){this.y=null;this.need=-999;this.br=this.past=null;this.bs=0;this.ui()},
+ off(){this.y=null;this.need=-999;this.br=null;this.past.clear();this.bs=this.bt=0;this.ui()},
  press(){if(mode!='dive'||paused||hold||out)return;if(this.on){this.off();sfx.tick();return}if(!subm()&&me.p.y>-.5){say('Спершу пірни, а тоді зафіксуєш глибину.',3);return}const[a,b]=this.lim();this.y=clamp(me.p.y,a,b);this.need=-999;this.t=0;this.ui();sfx.tick();
   if(!S.hl.lock){S.hl.lock=1;save();say(touch?'Глибину зафіксовано. Джойстик веде рівно, стрілки змінюють глибину.':'Глибину зафіксовано. Пробіл і Shift змінюють її, F відпускає.',5)}},
  // чи вільно довкола точки: дно з запасом і тверді предмети
@@ -453,15 +453,19 @@ const LOCK={y:null,need:-999,t:0,ut:0,br:null,bs:0,bt:0,past:null,
  // перед високою скелею пірнальник пригальмовує, поки не підніметься
  // на якій відстані вбік від речі зупинятись: на довжину руки чи клешні
  near(o){const dy=Math.max(0,me.p.y-o.p.y),R=this.R();return Math.max(Math.sqrt(Math.max(0,R*R-dy*dy)),subm()?1.6:.5)},R:()=>subm()?3.5:1.5,
- // річ просто на шляху й на цій глибині її можна дістати: швидкість до неї спадає рівно настільки, щоб зупинитись поруч. Набік не тягне; відпустив і знову натиснув або потримав джойстик ще мить, і пливеш далі
- brake(dt,act){this.bs=0;if(!this.on){this.br=null;return}const v=me.v,p=me.p,sub=subm();let x=v.x,z=v.z,l=Math.hypot(x,z);if(act>.1&&Math.hypot(wish.x,wish.z)>.05){x=wish.x;z=wish.z;l=Math.hypot(x,z)}if(l<.03){if(act<.1&&this.br&&this.bt>0)this.past=this.br;return}x/=l;z/=l;
-  if(this.past){const o=this.past;if(!items.includes(o)||Math.hypot(o.p.x-p.x,o.p.z-p.z)>this.near(o)+(sub?5:2.6))this.past=null}
-  let b=null,bh=1e9;for(const o of items){if(o==this.past||o.buried&&!S.gear.detector)continue;const X=o.p.x-p.x,Z=o.p.z-p.z,h=X*x+Z*z,w=Math.abs(X*z-Z*x),dy=p.y-o.p.y;if(h<.2||h>(sub?16:8)||w>(sub?1.5:.75)||dy>this.R()-.1||dy<-1)continue;if(h<bh){bh=h;b=o}}
-  if(b!=this.br){this.br=b;this.bt=0}if(!b)return;const rest=bh-this.near(b),top=Math.max(0,rest)*(sub?.95:1.45),c=v.x*x+v.z*z;
+ // річ просто на шляху й на цій глибині її можна дістати: швидкість до неї спадає рівно настільки, щоб зупинитись поруч. Набік не тягне; потримав джойстик ще мить, і пливеш далі
+ brake(dt,act){this.bs=0;if(!this.on){this.br=null;return}const v=me.v,p=me.p,sub=subm();let x=v.x,z=v.z,l=Math.hypot(x,z);if(act>.1&&Math.hypot(wish.x,wish.z)>.05){x=wish.x;z=wish.z;l=Math.hypot(x,z)}const N=this.past;for(const o of N)if(!items.includes(o)||Math.hypot(o.p.x-p.x,o.p.z-p.z)>this.near(o)+(sub?5:2.6))N.delete(o);
+  // пропускає всі речі довкола разом: якщо по одній, то дві сусідні гальмують по черзі й гравець стоїть, ніби вперся
+  const pass=()=>{for(const o of items)if(Math.hypot(o.p.x-p.x,o.p.z-p.z)<this.near(o)+(sub?2.5:1.2))N.add(o);this.br=null;this.bt=0};
+  if(l<.03){if(act<.1&&this.br&&this.bt>0)pass();return}x/=l;z/=l;
+  let b=null,bh=1e9;for(const o of items){if(N.has(o)||o.buried&&!S.gear.detector)continue;const X=o.p.x-p.x,Z=o.p.z-p.z,h=X*x+Z*z,w=Math.abs(X*z-Z*x),dy=p.y-o.p.y;if(h<.2||h>(sub?16:8)||w>(sub?1.5:.75)||dy>this.R()-.1||dy<-1)continue;if(h<bh){bh=h;b=o}}
+  this.br=b;if(!b){this.bt=0;return}
+  // поки джойстик натиснуто, швидкість ніколи не падає до нуля: річ сповільнює, але не спиняє. Відпустив, і завис поруч
+  const rest=bh-this.near(b),top=Math.max(act>.1?sub?.7:.4:0,rest*(sub?.95:1.45)),c=v.x*x+v.z*z;
   if(c>top){const k=c-Math.max(top,c-dt*(sub?10:15));v.x-=x*k;v.z-=z*k}
   // погляд ледь опускається слідом за річчю, щоб вона не сховалась за нижній край екрана
   if(rest<(sub?5:2.4)&&!lk&&c>=0){const w=-Math.atan2(p.y-b.p.y,Math.max(.4,bh))+.30;if(me.pitch>w)me.pitch+=(Math.max(w,-1.1)-me.pitch)*(1-Math.exp(-dt*2.2))}
-  if(rest<.12){this.bs=1;if(act>.1&&(this.bt+=dt)>1.6){this.past=b;this.br=null;this.bs=0}}},
+  if(rest<(sub?.8:.35)){this.bs=1;if(act>.1&&(this.bt+=dt)>1){pass();this.bs=0}}},
  slow(){return this.on&&this.need>me.p.y+.25?Math.max(.22,1-(this.need-me.p.y)*(subm()?.32:.6)):1}};
 const _lk=V();
 function aimAt(p,dt){const x=p.x-me.p.x,y=p.y+.1-me.p.y,z=p.z-me.p.z,k=1-Math.exp(-dt*3.2),h=Math.hypot(x,z);if(lk)return;me.pitch+=(clamp(Math.atan2(y,h),-1.2,1)-me.pitch)*k;if(h>.4){let a=Math.atan2(-x,-z)-me.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));me.yaw+=a*k}}
