@@ -17,19 +17,21 @@ function make(){const k=cam.aspect.toFixed(3)+cam.fov.toFixed(1)+S_.lamp+S_.arm+
  // кронштейни прожекторів угорі
  const n=[1,2,3][S_.lamp];for(const s of[-1,1])for(let i=0;i<n;i++){const x=s*Math.min(HW*.62,.8)*(1-i*.3),Y=HH*1.0-.0;L.push(Q(cyl(.05,.036,.085,16),YEL,[x,Y,-1.22],[H-.25,0,0]),Q(cyl(.043,.043,.012,16),LIT('#fff3cf'),[x,Y-.012,-1.265],[H-.25,0,0]))}
  shell=new T.Mesh(merge(L),M);shell.frustumCulled=false;room.add(shell);glass();
- // клешня: плече й передпліччя сталої довжини, рухаються лише суглоби; лікоть лишається праворуч унизу за рамою
+ // клешня: плече й передпліччя сталої довжини, рухаються лише суглоби; тримається за верх рами й бере речі згори
  const g=new T.Group(),seg=(r,m,l)=>{const o=new T.Mesh(merge([Q(cyl(r*.82,r*1.12,l,18),m,[0,0,-l/2],[-H,0,0]),Q(cyl(r*1.22,r*1.22,.05,18),GR,[0,0,-.12],[H,0,0]),Q(cyl(r*1.05,r*1.05,.035,18),GR,[0,0,-l+.10],[H,0,0]),Q(cyl(r*.40,r*.40,l*.46,10),DK,[0,r*1.45,-l*.36],[H,0,0]),Q(cyl(r*.22,r*.22,l*.36,8),['#c9d0d1',1,0],[0,r*1.45,-l*.70],[H,0,0]),Q(rbox(r*.5,r*.9,.04,.006),GR,[0,r*1.2,-l*.88])]),M);g.add(o);return o},up=seg(.050,YEL,L1),fo=seg(.036,ORG,L2),jn=new T.Mesh(merge([Q(cyl(.068,.068,.13,20),GR,[0,0,0],[0,0,H]),Q(cyl(.030,.030,.15,14),['#c9d0d1',.9,0],[0,0,0],[0,0,H])]),M),wr=new T.Group();
  wr.add(new T.Mesh(merge([Q(cyl(.030,.034,.07,14),GR,[0,0,0],[H,0,0]),Q(tor(.032,.006,2*PI,16),YEL,[0,0,-.03])]),M));const fg=[];for(let i=0;i<3;i++){const f=new T.Group();f.rotation.z=i*2.094;const m=new T.Mesh(merge([Q(tubeP([[0,.02,-.03],[0,.055,-.07],[0,.05,-.12],[0,.018,-.165]],.0095,14,7),['#b9c2c4',.9,0]),Q(sph(.012,8,6),['#20282d',.2,0],[0,.018,-.165])]),M);f.add(m);wr.add(f);fg.push(m)}wr.scale.setScalar(1.25);
  g.add(jn,wr);g.traverse(o=>o.frustumCulled=false);cab.add(g);arm={g,up,fo,jn,wr,fg}}
-const S_={lamp:0,arm:0,hull:0},A=V(),B=V(),C=V(),D=V(),tip=V(),rest=V(),goal=V(),tuck=V(),fwd=V(),pw=V(),jl=V(),jv=V();const L1=1.85,L2=1.95;let job=null,open=.3,t_=0,press=0,near_=[];
+const S_={lamp:0,arm:0,hull:0},A=V(),B=V(),C=V(),D=V(),tip=V(),rest=V(),goal=V(),tuck=V(),fwd=V(),pw=V(),jl=V(),jv=V();const L1=2.05,L2=2.15;let job=null,open=.3,t_=0,press=0,near_=[];
 const stick=(o,a,b)=>{o.position.copy(a);D.copy(b).sub(a);o.quaternion.setFromUnitVectors(Z_,D.normalize())},Z_=V(0,0,-1);
-// плече закріплене за нижнім правим краєм рами; лікоть шукаємо за довжинами частин, тож нічого не розтягується
-const LR=L1+L2-.06,base=()=>A.set(HW*.80+.14,-HH*1.02-.12,-.60);
-function pose(){base();D.copy(tip).sub(A);let d=D.length()||.01;D.divideScalar(d);if(d>LR){d=LR;tip.copy(A).addScaledVector(D,d)}else if(d<.35){d=.35;tip.copy(A).addScaledVector(D,d)}const a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a));C.set(.72,-.80,.40);C.addScaledVector(D,-C.dot(D)).normalize();B.copy(A).addScaledVector(D,a).addScaledVector(C,h);stick(arm.up,A,B);stick(arm.fo,B,tip);arm.jn.position.copy(B);arm.wr.position.copy(tip);arm.wr.quaternion.copy(arm.fo.quaternion);for(const f of arm.fg)f.rotation.x=open}
+// плече закріплене над верхнім краєм рами, лікоть завжди вгорі, тож передпліччя звисає й не торкається дна. Довжини частин сталі
+const LR=L1+L2-.06,base=()=>A.set(HW*.40,HH*1.02+.24,-.55);
+function pose(){base();D.copy(tip).sub(A);let d=D.length()||.01;D.divideScalar(d);if(d>LR){d=LR;tip.copy(A).addScaledVector(D,d)}else if(d<.35){d=.35;tip.copy(A).addScaledVector(D,d)}const a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a));C.set(.10,1,-.12);C.addScaledVector(D,-C.dot(D)).normalize();B.copy(A).addScaledVector(D,a).addScaledVector(C,h);stick(arm.up,A,B);stick(arm.fo,B,tip);arm.jn.position.copy(B);arm.wr.position.copy(tip);arm.wr.quaternion.copy(arm.fo.quaternion);for(const f of arm.fg)f.rotation.x=open}
 // чи дістане клешня до точки світу
-function can(p){base();cam.updateMatrixWorld();D.copy(p);D.y+=.1;cam.worldToLocal(D);return D.z<-.8&&D.distanceTo(A)<LR-.05}
+function can(p){base();cam.updateMatrixWorld();D.copy(p);D.y+=.25;cam.worldToLocal(D);return D.z<-.8&&D.distanceTo(A)<LR-.05}
 // o: {m,from}: клешня тягнеться до речі, стискається й несе її в кошик
-function grab(m,from,end){if(job)drop();job={m,from:from.clone(),t:0,end,a:tip.clone(),T:0};scene.add(m)}
+function grab(m,from,end){if(job)drop();scene.add(m);BX.setFromObject(m);const g=ground(from.x,from.z);job={m,from:from.clone(),t:0,end,a:tip.clone(),T:0,at:m.position.clone(),gy:Math.max(BX.max.y-.09,g+.05)+GRIP}}
+// GRIP: на скільки пальці довші за зап'ясток
+const GRIP=.21,BX=new T.Box3(),up1=V(),off_=V();
 function drop(){if(!job)return;scene.remove(job.m);job.m.scale.setScalar(1);const e=job.end;job=null;e&&e()}
 // живий пульт. Кожна стрілка, лампочка й важіль показує справжній стан батискафа
 const P={},LIT_=c=>new T.ShaderMaterial({uniforms:{c:{value:new T.Color(c)},k:{value:1}},vertexShader:'varying vec3 n;void main(){n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;uniform float k;varying vec3 n;void main(){float f=max(0.,normalize(n).z);gl_FragColor=vec4(c*(.06+k*(.55+.75*f*f))+vec3(.10)*pow(f,6.),0.);\n#include <colorspace_fragment>\n}'});
@@ -76,10 +78,10 @@ function hit(d,k){shake=Math.max(shake,k);imp.copy(d).multiplyScalar(k);jv.addSc
 // клешня не проходить крізь камінь: шукаємо, наскільки її треба скласти, щоб пальці лишились перед поверхнею
 function blocked(k){goal.copy(rest).lerp(tuck,k);for(const e of[.19,0]){pw.copy(goal);fwd.copy(goal).sub(B).normalize();pw.addScaledVector(fwd,e);cam.localToWorld(pw);if(ground(pw.x,pw.z)+.07>pw.y)return true;const p=cam.position,x=(pw.x-p.x)*1.05,y=(pw.y-p.y)*1.05,z=(pw.z-p.z)*1.05,t=CUR.tri&&CUR.tri.T;for(const q of near_)if(crossTri(t,q,p.x,p.y,p.z,x,y,z))return true}return false}
 function squeeze(){near_.length=0;if(CUR.tri){pw.copy(rest).multiplyScalar(.75);cam.localToWorld(pw);around3(pw,.95,q=>{near_.push(q)})}if(!blocked(0))return 0;let a=0,b=1;for(let i=0;i<5;i++){const m=(a+b)/2;blocked(m)?a=m:b=m}return b}
-function tick(dt,t,v,info){make();t_+=dt;const w=Math.min(HW*.52,.5);rest.set(w+Math.sin(t*.7)*.012,-HH*.50+Math.sin(t*.9)*.012,-1.68);tuck.set(w*1.02,-HH*.42,-.98);let k=1-Math.exp(-dt*6);
- if(job){job.t+=dt;const q=job.t;goal.copy(job.from);cam.worldToLocal(goal);goal.y+=.10;if(!job.T)job.T=clamp(.45+job.a.distanceTo(goal)*.22,.55,1.3);const T0=job.T,T1=T0+.28,T2=T1+1.0;
-  // кисть іде плавною дугою: рушає й спиняється без ривка, спершу вперед, а тоді вбік
-  if(q<T0){const u=q/T0,e=u*u*u*(u*(u*6-15)+10),e2=Math.pow(e,1.35);tip.set(lerp(job.a.x,goal.x,e2),lerp(job.a.y,goal.y,e)+Math.sin(e*PI)*.10,lerp(job.a.z,goal.z,e));open=lerp(.3,.6,sstep(.2,.7,u))}else if(q<T1){tip.copy(goal);open=lerp(open,-.12,1-Math.exp(-dt*16))}else{const e=sstep(T1,T2,q);C.set(w*.4,-HH*.95,-1.25);tip.copy(goal).lerp(C,e);job.m.position.copy(tip);job.m.position.z-=.12;cam.localToWorld(job.m.position);job.m.scale.setScalar(1-.72*e);job.m.rotation.y+=dt*1.5}if(q>=T2){open=.3;drop()}}
+function tick(dt,t,v,info){make();t_+=dt;rest.set(HW*.50+Math.sin(t*.7)*.014,HH*1.0+Math.sin(t*.9)*.012,-1.80);tuck.set(HW*.40,HH*.86,-.98);let k=1-Math.exp(-dt*6);
+ if(job){job.t+=dt;const q=job.t;goal.copy(job.from);goal.y=job.gy;up1.copy(goal);up1.y+=1.1;cam.worldToLocal(goal);cam.worldToLocal(up1);if(!job.T)job.T=clamp(.45+job.a.distanceTo(goal)*.22,.55,1.3);const T0=job.T,T1=T0+.28,T2=T1+1.0;
+  // кисть іде плавною дугою: спершу над річ, а тоді згори вниз; рушає й спиняється без ривка
+  if(q<T0){const u=q/T0,e=u*u*u*(u*(u*6-15)+10),n=1-e;tip.copy(job.a).multiplyScalar(n*n).addScaledVector(up1,2*n*e).addScaledVector(goal,e*e);open=lerp(.3,.6,sstep(.2,.7,u))}else if(q<T1){tip.copy(goal);open=lerp(open,-.12,1-Math.exp(-dt*16))}else{const e=sstep(T1,T2,q);C.set(HW*.36,HH*1.9,-1.35);{const n=1-e;tip.copy(goal).multiplyScalar(n*n).addScaledVector(up1,2*n*e).addScaledVector(C,e*e)}const z=1-.6*e;off_.copy(job.at).sub(job.from);off_.y=job.at.y-job.gy;job.m.position.copy(tip);cam.localToWorld(job.m.position);job.m.position.addScaledVector(off_,z);job.m.scale.setScalar(z);job.m.rotation.y+=dt*.8*e}if(q>=T2){open=.3;drop()}}
  else{const s=squeeze();press=lerp(press,s,1-Math.exp(-dt*(s>press?50:4)));
   // пружина: після удару клешня ще трохи гойдається
   jv.addScaledVector(jl,-70*dt).multiplyScalar(Math.exp(-dt*5));jl.addScaledVector(jv,dt).clampLength(0,.10);goal.copy(rest).lerp(tuck,press);if(press<.05)goal.add(jl);tip.lerp(goal,1-Math.exp(-dt*(press>.02?50:6)));open=lerp(open,.3+press*.75+Math.sin(t*.6)*.05,k)}pose();
@@ -123,22 +125,20 @@ function outside(g){const k=[g.hull,g.arm,g.lamp].join();if(k==xk)return;xk=k;xg
   for(let i=0;i<3;i++){const z=-.28+i*.72,a=(i-1)*.20,q=[[s*.62,-.88,z],[s*1.02,-.70,z+a*.5],[s*1.36,-.86,z+a]],w=[[s*1.36,-.86,z+a],[s*1.56,-1.18,z+a*1.3],[s*1.60,-1.56,z+a*1.5]];P_(sph(.12,16,12),BLK,q[0]);P_(tubeP(q,.080,18,12),OR);P_(sph(.105,16,12),BLK,q[2]);P_(tubeP(w,.066,18,12),OR);P_(sph(.10,16,12),BLK,w[2],[0,0,0],[1.15,.8,1.15])}}
  // рама з баластом притиснута до дна корпусу
  P_(rbox(1.24,.30,2.10,.08,3),GY,[0,-.88,.42]);for(const s of[-1,1])P_(rbox(.12,.44,1.7,.04),BLK,[s*.50,-.72,.42]);
- // клешня складена під кабіною: опора на передку рами, поворотний стіл, плече вперед, передпліччя впоперек, пальці лежать у ложі
- {const m=1+g.arm*.10,S=[.50,-1.02,-.86],E=[.66,-1.06,-1.60],W=[-.16,-1.08,-1.46],dir=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
-  P_(rbox(1.16,.16,.46,.05),BLK,[0,-.92,-.72]);for(const s of[-1,1]){P_(rbox(.10,.34,.30,.03),GY,[s*.50,-.80,-.62]);for(const y of[-.10,.02])P_(cyl(.022,.022,.03,8),['#cfd6d8',.9,.4],[s*.42,-.92+y,-.955],[H,0,0])}
-  P_(cyl(.19,.22,.12,28),GY,[S[0],-.98,S[2]+.02]);P_(tor(.195,.022,2*PI,28),RIM,[S[0],-1.03,S[2]+.02],[H,0,0]);for(const s of[-1,1])P_(rbox(.045,.24,.20,.02),BLK,[S[0]+s*.115*m,S[1]-.03,S[2]]);P_(cyl(.052,.052,.30*m,16),['#cfd6d8',.9,.4],S,[0,0,H]);
-  P_(sph(.095*m,18,12),GY,S);P_(tubeP([S,E],.075*m,8,16),OR);P_(tubeP([dir(S,E,.10),dir(S,E,.55)].map(p=>[p[0]+.02,p[1]-.115*m,p[2]]),.034,6,12),BLK);P_(tubeP([dir(S,E,.5),dir(S,E,.88)].map(p=>[p[0]+.02,p[1]-.115*m,p[2]]),.018,6,10),STEEL);
-  P_(cyl(.115*m,.115*m,.21*m,24),GY,E);P_(cyl(.05,.05,.25*m,14),['#cfd6d8',.9,.4],E);P_(tubeP([E,W],.060*m,8,16),YL);P_(tubeP([dir(E,W,.12),dir(E,W,.62)].map(p=>[p[0],p[1]+.095*m,p[2]]),.026,6,10),BLK);
-  const D_=[W[0]-E[0],W[1]-E[1],W[2]-E[2]],l=Math.hypot(...D_),u=D_.map(v=>v/l),n=[-u[2],0,u[0]],at=(a,b,c)=>[W[0]+u[0]*a+n[0]*b,W[1]+u[1]*a+c,W[2]+u[2]*a+n[2]*b];
+ // клешня тримається зверху: колона на даху одразу за ободом, плече йде вперед над кабіною, передпліччя звисає перед склом
+ {const m=1+g.arm*.10,S=[.52,1.80,-.20],E=[.50,2.06,-1.36],W=[.40,1.22,-1.80],dir=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+  P_(cyl(.20,.27,.34,28),BLK,[S[0],1.10,S[2]]);for(let i=0;i<8;i++){const a=i*PI/4;P_(cyl(.020,.020,.04,8),['#cfd6d8',.9,.4],[S[0]+Math.cos(a)*.225,1.27,S[2]+Math.sin(a)*.225])}P_(cyl(.125,.145,.42,24),YL,[S[0],1.42,S[2]]);P_(cyl(.18,.18,.09,28),GY,[S[0],1.64,S[2]]);P_(tor(.18,.022,2*PI,28),RIM,[S[0],1.68,S[2]],[H,0,0]);for(const s of[-1,1])P_(rbox(.045,.26,.20,.02),BLK,[S[0]+s*.115*m,S[1]-.03,S[2]]);P_(cyl(.052,.052,.30*m,16),['#cfd6d8',.9,.4],S,[0,0,H]);
+  P_(sph(.095*m,18,12),GY,S);P_(tubeP([S,E],.075*m,8,16),OR);P_(tubeP([dir(S,E,.10),dir(S,E,.55)].map(p=>[p[0],p[1]+.115*m,p[2]]),.034,6,12),BLK);P_(tubeP([dir(S,E,.5),dir(S,E,.88)].map(p=>[p[0],p[1]+.115*m,p[2]]),.018,6,10),STEEL);
+  P_(cyl(.115*m,.115*m,.21*m,24),GY,E);P_(cyl(.05,.05,.25*m,14),['#cfd6d8',.9,.4],E);P_(tubeP([E,W],.060*m,8,16),YL);P_(tubeP([dir(E,W,.12),dir(E,W,.62)].map(p=>[p[0],p[1]+.04*m,p[2]-.085*m]),.026,6,10),BLK);
+  const D_=[W[0]-E[0],W[1]-E[1],W[2]-E[2]],l=Math.hypot(...D_),u=D_.map(v=>v/l),h_=Math.hypot(u[0],u[2]),n=[-u[2]/h_,0,u[0]/h_],q=[u[1]*n[2],u[2]*n[0]-u[0]*n[2],-u[1]*n[0]],at=(a,b,c)=>[0,1,2].map(i=>W[i]+u[i]*a+n[i]*b+q[i]*c);
   P_(tubeP([at(-.05,0,0),at(.07,0,0)],.088*m,4,18),GY);P_(tubeP([at(.05,0,0),at(.075,0,0)],.100*m,4,18),RIM);
-  for(const[b,c]of[[0,.06],[.055,-.035],[-.055,-.035]])P_(tubeP([at(.06,b,c),at(.17*m,b*2.3,c*2.3),at(.29*m,b*2.0,c*2.0),at(.38*m,b*.5,c*.5)],.026*m,16,10),STEEL);
-  // ложе ліворуч: скоба від балки тримає складену клешню
-  P_(tubeP([[-.42,-.94,-.90],[-.44,-1.14,-1.16],[-.40,-1.22,-1.36]],.035,14,10),BLK);P_(rbox(.10,.05,.26,.02),BLK,[-.40,-1.215,-1.42])}
+  for(const[b,c]of[[0,.06],[.055,-.035],[-.055,-.035]])P_(tubeP([at(.06,b,c),at(.17*m,b*2.3,c*2.3),at(.29*m,b*2.0,c*2.0),at(.38*m,b*.5,c*.5)],.026*m,16,10),STEEL);}
  // хвостове перо й стабілізатори
  P_(ext([[1.30,.60],[1.62,1.02],[2.18,1.10],[2.22,.40],[1.9,.30]].map(([z,y])=>[z,y]),.055,.012),OR,[0,0,0],[0,-H,0]);for(const s of[-1,1])P_(rbox(.46,.045,.36,.02),OR,[s*.42,.32,2.05]);
  const M_=new T.Mesh(merge(L),IM2_);M_.castShadow=true;xg.add(M_)}
 const IM2_=mat({obj:1,side:T.DoubleSide});
-return{can,get aim(){return job&&job.T&&job.t<job.T?job.from:null},outside,tips:()=>[.19,0].map(e=>cam.localToWorld(V(0,0,-e).applyQuaternion(arm.wr.quaternion).add(tip))),cab,ext:xg,grab,tick,drop,hit,cracks,SAFE,get shake(){return shake},get press(){return press},get busy(){return!!job},fit(g){S_.lamp=g.lamp;S_.arm=g.arm;S_.hull=g.hull;outside(g)},moor(on,g,y=0){xg.visible=on;if(on){outside(g);xg.position.set(4.3,-.25,51);xg.rotation.set(0,.5,0)}},bob(t){if(xg.visible){xg.position.y=-.25+Math.sin(t*.9)*.05;xg.rotation.z=Math.sin(t*.7)*.02}}}})();
+// pts: точки клешні у світі для перевірки просвіту (tests: claw44.js)
+return{pts:()=>[A,B,tip,V(0,0,-GRIP).applyQuaternion(arm.wr.quaternion).add(tip),B.clone().lerp(tip,.5)].map(q=>cam.localToWorld(q.clone())),can,get aim(){return job&&job.T&&job.t<job.T?job.from:null},outside,tips:()=>[.19,0].map(e=>cam.localToWorld(V(0,0,-e).applyQuaternion(arm.wr.quaternion).add(tip))),cab,ext:xg,grab,tick,drop,hit,cracks,SAFE,get shake(){return shake},get press(){return press},get busy(){return!!job},fit(g){S_.lamp=g.lamp;S_.arm=g.arm;S_.hull=g.hull;outside(g)},moor(on,g,y=0){xg.visible=on;if(on){outside(g);xg.position.set(4.3,-.25,51);xg.rotation.set(0,.5,0)}},bob(t){if(xg.visible){xg.position.y=-.25+Math.sin(t*.9)*.05;xg.rotation.z=Math.sin(t*.7)*.02}}}})();
 // мапа, стрічка, зйомка: місця, прохання й мешканці океану
 MAPS.MARK.ocean=[[OPIER.x,OPIER.z+3,'Причал',1],[0,20,'Лагуна'],[-14,-6,'Синя стіна'],[OARCH.x,OARCH.z-9,'Велика арка'],[STONE.x,STONE.z,'Кам\'яні обличчя'],[SKAT.x,SKAT.z,'«Скат»'],[ANCH.x,ANCH.z,'Якірне поле']];
 MAPS.MARK.abyss=[[FALL.x,FALL.z,'Кістяк кита'],[VENT.x,VENT.z,'Чорні курці'],[GAL.x,GAL.z,'«Санта-Лючія»']];

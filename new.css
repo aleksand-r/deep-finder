@@ -63,7 +63,7 @@
 /* Аквалангістограм: сторіс і приватні, прочитане й непрочитане */
 .sts .ri:not(.new):not(.add){background:transparent}.sts .nw_ small{color:#fff;font-weight:700}
 .nr.dm_ b{font-weight:400;color:#cfdeeb}.nr.dm_ small{color:var(--dim)}.nr.dm_.u b{font-weight:800;color:#fff}.nr.dm_.u small{font-weight:700;color:#fff}.nr.dm_.u:after{width:11px;height:11px}
-.nr.dm_ em{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:9px;background:#ffc93c1f;color:var(--sun);font-size:12px;font-style:normal;font-weight:600;line-height:1.35}
+.nr em.did,.rpd em.did{background:#4fd18b1f;color:#7fe0ad}.nr em svg,.rpd em svg{display:inline-block;width:14px;height:14px;margin-right:4px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.rpd{margin:10px 14px 0!important}.nr em,.rpd em{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:9px;background:#ffc93c1f;color:var(--sun);font-size:12px;font-style:normal;font-weight:600;line-height:1.35}
 
 /* налаштування: легка графіка й збереження */
 #ltO{width:100%;min-height:44px;margin-top:8px;--f:var(--win)}#ltO[aria-pressed=true]{--f:#1f5a46;--e:#6fe3a4}#ltN{margin-top:6px;font-size:14px;color:var(--dim)}#svS{margin:4px 0 0}#svS.bad{padding:10px 12px;border-left:3px solid var(--buoy);background:#3a1d22}

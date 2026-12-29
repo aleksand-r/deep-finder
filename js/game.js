@@ -186,15 +186,12 @@ const winch=()=>trip&&S.gear.winch>0;
 // чому річ не взяти: такий напис стоїть угорі разом з іншими сповіщеннями, а не кнопкою посеред екрана
 let noFor=null;function cant(o){if(o.buried)return'';const i=ITEMS[o.k],s=' «Крамниці».';if(subm()){if(i.big&&S.gear.arm<2)return'Клешня не втримає. Потрібна найбільша, вона є в'+s;if(i.heavy&&S.gear.arm<1)return'Клешня не втримає. Потрібна сильніша, вона є в'+s}else if(i.big&&!winch())return'Таке підніме лише лебідка на човні. Вона є в'+s;else if(i.heavy&&!winch()&&!S.gear.lift)return'Руками не підняти. Потрібен підйомний мішок із'+s;return''}
 function verb(o){if(o.buried)return'Розкопати';if(subm()){if(ITEMS[o.k].big&&S.gear.arm<2)return'Заважке, потрібна найбільша клешня';if(ITEMS[o.k].heavy&&S.gear.arm<1)return'Заважке, потрібна сильніша клешня'}else if(ITEMS[o.k].big&&!winch())return'Заважке, потрібна лебідка човна';if(ITEMS[o.k].heavy&&winch())return'Підняти лебідкою: '+low(nm(o));if(ITEMS[o.k].heavy&&!S.gear.lift&&!subm())return'Заважке, потрібен підйомний мішок';return(S.bag.length>=cap()?'Замінити на: ':ITEMS[o.k].heavy?'Підняти: ':'Взяти: ')+low(nm(o))}
-function take(){const o=target;if(!o||mode!='dive'||hold||LOCK.go)return;if(!o.buried){const c=cant(o);if(c){if(!(subm()&&SUB.busy))say(c);return}if(S.bag.length>=cap()&&!(ITEMS[o.k].heavy&&winch())){o.sw=null;SWAP.open(o);return}}reachFor(o)}
+function take(){const o=target;if(!o||mode!='dive'||hold)return;if(!o.buried){const c=cant(o);if(c){if(!(subm()&&SUB.busy))say(c);return}if(S.bag.length>=cap()&&!(ITEMS[o.k].heavy&&winch())){o.sw=null;SWAP.open(o);return}}grab(o)}
 // руки беруть річ на відстані витягнутої руки, клешня на відстані своєї довжини
 const REACH=()=>subm()?4.3:1.75;
-// із зафіксованої глибини річ під собою видно й дістати можна, коли вже завис поруч: пірнальник опуститься до неї сам
-function beneath(o){const dy=me.p.y-o.p.y,h=Math.hypot(o.p.x-me.p.x,o.p.z-me.p.z);return LOCK.on&&dy<(subm()?13:8)&&dy>-.5&&h<LOCK.near(o)+(subm()?1.3:.6)}
-const inReach=(o,d)=>d<=REACH()&&(!subm()||SUB.can(o.p));
-function reachFor(o){if(!inReach(o,o.p.distanceTo(me.p))){LOCK.go=o;LOCK.gt=0;return}grab(o)}
-function grab(o){if(mode!='dive'||!items.includes(o))return;if(o.buried){o.buried=false;itemsG.remove(o.m);o.m.geometry.dispose();const g=o.m=new T.Mesh(GEO[o.k],IM);settle(g,o.k,o.p.x,o.p.z,Math.random()*6.3);itemsG.add(g);bubble(o.p,14,.5);sfx.dig();syncGlint();if(LOCK.on)LOCK.rest=4;return}
- if(subm()&&SUB.busy)return;if(cant(o))return;const wn=ITEMS[o.k].heavy&&winch();let old=null;if(!wn&&S.bag.length>=cap()){old=o.sw;if(!old||!S.bag.includes(old))return;S.bag.splice(S.bag.indexOf(old),1)}LOCK.rest=0;
+// Гра ніколи не підводить гравця до речі: він підпливає сам, а кнопка з'являється, коли річ уже можна дістати.
+function grab(o){if(mode!='dive'||!items.includes(o))return;if(o.buried){o.buried=false;itemsG.remove(o.m);o.m.geometry.dispose();const g=o.m=new T.Mesh(GEO[o.k],IM);settle(g,o.k,o.p.x,o.p.z,Math.random()*6.3);itemsG.add(g);bubble(o.p,14,.5);sfx.dig();syncGlint();return}
+ if(subm()&&SUB.busy)return;if(cant(o))return;const wn=ITEMS[o.k].heavy&&winch();let old=null;if(!wn&&S.bag.length>=cap()){old=o.sw;if(!old||!S.bag.includes(old))return;S.bag.splice(S.bag.indexOf(old),1)}
  itemsG.remove(o.m);(wn?S.home:S.bag).push(o.b||(o.r?{k:o.k,c:0,r:o.r}:ITEMS[o.k].box?CRATE.make(o.k):{k:o.k,c:0}));if(ITEMS[o.k].box)S.bx=0;if(wn)trip.n++;if(o.rare)trip.rare=o.k;if(FILM.moment(o)){$('vf').classList.add('ok');$('vfr').classList.add('ok')}
  const it=ITEMS[o.k],first=!S.found[o.k];if(!o.b)S.found[o.k]=(S.found[o.k]||0)+1;items.splice(items.indexOf(o),1);if(old)drop(old,o.p);
  if(subm()){SUB.grab(o.m,o.p);bubble(o.p,10,.5)}else if(it.heavy){lifts.push({m:o.m,v:.2});const b=new T.Mesh(wn?ROPEG:LIFTG,IM);GEO[o.k].computeBoundingBox();b.position.y=GEO[o.k].boundingBox.max.y+.5;o.m.rotation.set(0,Math.random()*6,0);o.m.add(b);scene.add(o.m);bubble(o.p,26,.9)}else{fly={m:o.m,t:0,from:o.p.clone()};scene.add(o.m)}target=null;syncGlint();sfx.take();bubble(o.p,6,.3);
@@ -217,7 +214,7 @@ function crewMenu(dt){if(CREW.menu(S,dt,(k,e)=>{if(e.b){sfx.crack();if(shut||!S.
  if(mUp>0)mUp-=dt;if((mT-=dt)>0||mode!='shore')return;mT=.4;const k=jobK();if(k!=mK){if(!finger&&mUp<=0)drawShore();return}
  if(shut)return;for(const q of['w','r']){const e=CREW.Q(S,q)[0];if(!e||!e.pr)continue;const v=CREW.part(S,q)*100+'%';for(const id of['c'+q,'h'+S.home.indexOf(e)]){const b=document.querySelector(`#view [data-sel="${id}"] u i`);if(b)b.style.width=v}}}
 function crewSays(){const t=S.team,o=[];for(const k of['w','r']){const w=CREW.W[k],l=t.log[k];if(l.length)o.push(`<b>${w.n}</b> за день ${w.did} ${l.length>2?l.length+' '+plu(l.length,'річ','речі','речей'):l.map(i=>low(ITEMS[i].n)).join(' і ')}: «${w.say[(S.day+l.length)%3]}»`);else if((t.wait||'').includes(k))o.push(`<b>${w.n}</b> чекає: на платню бракує грошей. Речі лежать у черзі.`)}if(t.log.b)o.push(`<b>Не вберегли:</b> ${t.log.b.map(i=>low(ITEMS[i].n)).join(', ')}. Уламки в майстерні.`);t.log={w:[],r:[]};t.wait='';return o.join('<br>')}
-function enter(){LOCK.off();STK.reset();CREW.pay(S);mode='dive';$('hud').className='dive';me.max=subm()?SUBAIR[S.gear.hull]:AIR[S.gear.breath]+TANK[S.gear.tank]+MIX[S.gear.mix];ME_R=subm()?SUBR:.3;$('hud').classList.toggle('deep',subm());$('hud').classList.toggle('subm',subm());$('hud').classList.toggle('cam',!!S.gear.camera);SUB.cab.visible=subm();if(subm()){SUB.fit(S.gear);SUB.cracks(S.crk)}$('ashore').classList.toggle('on',subm());me.air=me.max;out=0;full=false;U.uDens.value=MURK[S.gear.mask]*LOOK[S.loc].murk;U.uTorch.value=light_();buildArms();
+function enter(){unsoft();LOCK.off();STK.reset();CREW.pay(S);mode='dive';$('hud').className='dive';me.max=subm()?SUBAIR[S.gear.hull]:AIR[S.gear.breath]+TANK[S.gear.tank]+MIX[S.gear.mix];ME_R=subm()?SUBR:.3;$('hud').classList.toggle('deep',subm());$('hud').classList.toggle('subm',subm());$('hud').classList.toggle('cam',!!S.gear.camera);SUB.cab.visible=subm();if(subm()){SUB.fit(S.gear);SUB.cracks(S.crk)}$('ashore').classList.toggle('on',subm());me.air=me.max;out=0;full=false;U.uDens.value=MURK[S.gear.mask]*LOOK[S.loc].murk;U.uTorch.value=light_();buildArms();
  $('title').hidden=$('shore').hidden=true;$('hud').hidden=false;$('dark').style.opacity=0;$('det').hidden=!S.gear.detector;recUI();$('toast').classList.remove('on');document.activeElement&&document.activeElement.blur()}
 // світло: ліхтар у руці, глибинне світло на плечах або прожектори батискафа
 const light_=()=>subm()?LAMP[S.gear.lamp]:Math.max(TORCH[S.gear.torch],FLOOD[S.gear.flood]);
@@ -431,12 +428,12 @@ function titleBtn(){$('start').disabled=false;$('start').innerHTML=S.seen?`Пр�
 
 // ---------- фіксація глибини ----------
 // Пірнальник тримає вибрану глибину, а джойстик веде лише вперед і вбік. Дно й скелі обходяться зверху, потім глибина повертається.
-// До речі пірнальник опускається сам і так само сам повертається.
-const LOCK={y:null,need:-999,t:0,go:null,gt:0,rem:0,rest:0,at:null,soft:0,ut:0,br:null,bs:0,bt:0,past:null,
+// До речі гравець опускається сам, стрілкою вниз: сама гра його ні до чого не підводить.
+const LOCK={y:null,need:-999,t:0,ut:0,br:null,bs:0,bt:0,past:null,
  get on(){return this.y!=null},
  lim(){return subm()?[-HULL[S.gear.hull]+1.2,-70.3]:[-400,-.45]},
  ui(){const b=$('lock');b.classList.toggle('on',this.on);b.setAttribute('aria-pressed',this.on);b.setAttribute('aria-label',this.on?'Відпустити глибину':'Зафіксувати глибину');$('gauge').classList.toggle('lk',this.on)},
- off(){this.y=null;this.go=this.at=null;this.rest=this.soft=0;this.need=-999;this.br=this.past=null;this.bs=0;this.ui()},
+ off(){this.y=null;this.need=-999;this.br=this.past=null;this.bs=0;this.ui()},
  press(){if(mode!='dive'||paused||hold||out)return;if(this.on){this.off();sfx.tick();return}if(!subm()&&me.p.y>-.5){say('Спершу пірни, а тоді зафіксуєш глибину.',3);return}const[a,b]=this.lim();this.y=clamp(me.p.y,a,b);this.need=-999;this.t=0;this.ui();sfx.tick();
   if(!S.hl.lock){S.hl.lock=1;save();say(touch?'Глибину зафіксовано. Джойстик веде рівно, стрілки змінюють глибину.':'Глибину зафіксовано. Пробіл і Shift змінюють її, F відпускає.',5)}},
  // чи вільно довкола точки: дно з запасом і тверді предмети
@@ -448,26 +445,18 @@ const LOCK={y:null,need:-999,t:0,go:null,gt:0,rem:0,rest:0,at:null,soft:0,ut:0,b
   if(need>p.y+.3&&CUR.tri){const t=CUR.tri.T,H=need-p.y;for(let y=p.y+(sub?SUBR:.35);y<need;y+=.5){_lk.set(p.x,y,p.z);if(around3(_lk,.5,q=>crossTri(t,q,p.x,y,p.z,0,Math.min(.5,need-y),0))){let g=-999;for(const d of D)g=Math.max(g,ground(p.x+dx*d,p.z+dz*d));return Math.min(top,y-(sub?.3:.1),g+(sub?2.3:.95))}}}
   return Math.min(need,top)},
  // виклик із moveMe: змінює бажану швидкість; повертає true, коли глибиною керує фіксація
- steer(dt,ix,iy,iu){if(this.rest>0){this.rest-=dt;if(Math.hypot(ix,iy)>.35||iu)this.rest=0;else{wish.set(0,0,0);if(this.at&&items.includes(this.at))aimAt(this.at.p,dt);return true}}
-  if(this.go){const o=this.go;this.gt+=dt;if(Math.hypot(ix,iy)>.45||iu||this.gt>8||!items.includes(o)){this.go=null}else{const sub=subm();const a=me.p.x-o.p.x,b=me.p.z-o.p.z,h=Math.hypot(a,b)||1,q=Math.min(h,sub?2:.95);
-   // зависає не просто над річчю, а трохи осторонь і вище дна, щоб річ і кнопка лишались перед очима
-   _lk.set(o.p.x+a/h*q,0,o.p.z+b/h*q);_lk.y=sub?o.p.y+1.9:Math.max(o.p.y+.85,ground(_lk.x,_lk.z)+.8);_lk.sub(me.p);const d=this.rem=_lk.length(),D=o.p.distanceTo(me.p),R=sub?3.6:1.5;if(D<R&&(!sub||SUB.can(o.p))&&me.v.length()<.6||d<.18){this.go=null;this.at=o;this.soft=1;grab(o);this.rest=Math.max(this.rest,.9);return true}
-   // швидкість спадає з наближенням, тож біля речі він уже майже стоїть
-   wish.copy(_lk).divideScalar(d).multiplyScalar(clamp(d*(sub?.42:.6)+.06,.08,1));aimAt(o.p,dt);return true}}
+ steer(dt,ix,iy,iu){
   if(!this.on)return false;const[a,b]=this.lim(),r=(subm()?3.2:1.9)*(1+Math.min(subm()?.6:1.1,Math.max(0,this.ut-.35)*1.2));this.ut=iu?this.ut+dt:0;if(iu){if(iu>0&&this.y>=b&&!subm()){this.off();return false}this.y+=iu*r*dt;if(iu<0)this.y=Math.max(this.y,Math.min(this.y-iu*r*dt,ground(me.p.x,me.p.z)+(subm()?2.4:1)));const q=subm()?2.4:1.3;this.y=iu>0?Math.min(this.y,Math.max(me.p.y+q,this.need)):Math.max(this.y,me.p.y-q);this.y=clamp(this.y,a,b)}
   if((this.t-=dt)<0){this.t=.1;this.need=this.scan()}return true},
- vert(dt){if(!this.on||this.go||this.rest>0)return;const ty=Math.max(this.y,this.need),d=ty-me.p.y;
-  // після підбору вертається на глибину м'яко, без ривка
-  if(this.soft&&(Math.abs(d)<.12||me.in[2]))this.soft=0;const m=this.soft?subm()?1.6:.9:subm()?4.4:3.6,v=clamp(d*(this.soft?1.4:2.6),-m,m);me.v.y=lerp(me.v.y,v,1-Math.exp(-dt*(this.soft?3:7)))},
+ vert(dt){if(!this.on)return;const ty=Math.max(this.y,this.need),d=ty-me.p.y;
+  const m=subm()?4.4:3.6,v=clamp(d*2.6,-m,m);me.v.y=lerp(me.v.y,v,1-Math.exp(-dt*7))},
  // перед високою скелею пірнальник пригальмовує, поки не підніметься
- // на якій відстані вбік від речі зупинятись: на довжину руки чи клешні, а з висоти так, щоб річ лишалась у полі зору
- near(o){const dy=Math.max(0,me.p.y-o.p.y),R=subm()?3.5:1.35;return Math.max(dy<R?Math.sqrt(R*R-dy*dy):0,dy*.75,subm()?1.5:.5)},
- // річ просто на шляху: швидкість до неї спадає рівно настільки, щоб зупинитись поруч. Набік не тягне; відпустив і знову натиснув або потримав джойстик ще мить, і пливеш далі
- brake(dt,act){this.bs=0;if(this.go||this.rest>0){this.br=null;
-   // розгін гаситься, інакше пірнальник пролітає над річчю і впирається в дно
-   const l=me.v.length(),m=this.go?this.rem*(subm()?.9:1.6)+.12:0;if(l>m)me.v.multiplyScalar(Math.max(m/l,1-dt*(subm()?6:11)));return}if(!this.on){this.br=null;return}const v=me.v,p=me.p,sub=subm();let x=v.x,z=v.z,l=Math.hypot(x,z);if(act>.1&&Math.hypot(wish.x,wish.z)>.05){x=wish.x;z=wish.z;l=Math.hypot(x,z)}if(l<.03){if(act<.1&&this.br&&this.bt>0)this.past=this.br;return}x/=l;z/=l;
+ // на якій відстані вбік від речі зупинятись: на довжину руки чи клешні
+ near(o){const dy=Math.max(0,me.p.y-o.p.y),R=this.R();return Math.max(Math.sqrt(Math.max(0,R*R-dy*dy)),subm()?1.6:.5)},R:()=>subm()?3.5:1.5,
+ // річ просто на шляху й на цій глибині її можна дістати: швидкість до неї спадає рівно настільки, щоб зупинитись поруч. Набік не тягне; відпустив і знову натиснув або потримав джойстик ще мить, і пливеш далі
+ brake(dt,act){this.bs=0;if(!this.on){this.br=null;return}const v=me.v,p=me.p,sub=subm();let x=v.x,z=v.z,l=Math.hypot(x,z);if(act>.1&&Math.hypot(wish.x,wish.z)>.05){x=wish.x;z=wish.z;l=Math.hypot(x,z)}if(l<.03){if(act<.1&&this.br&&this.bt>0)this.past=this.br;return}x/=l;z/=l;
   if(this.past){const o=this.past;if(!items.includes(o)||Math.hypot(o.p.x-p.x,o.p.z-p.z)>this.near(o)+(sub?5:2.6))this.past=null}
-  let b=null,bh=1e9;for(const o of items){if(o==this.past||o.buried&&!S.gear.detector)continue;const X=o.p.x-p.x,Z=o.p.z-p.z,h=X*x+Z*z,w=Math.abs(X*z-Z*x),dy=p.y-o.p.y;if(h<.2||h>(sub?16:8)||w>(sub?1.5:.75)||dy>(sub?11:6)||dy<-1)continue;if(h<bh){bh=h;b=o}}
+  let b=null,bh=1e9;for(const o of items){if(o==this.past||o.buried&&!S.gear.detector)continue;const X=o.p.x-p.x,Z=o.p.z-p.z,h=X*x+Z*z,w=Math.abs(X*z-Z*x),dy=p.y-o.p.y;if(h<.2||h>(sub?16:8)||w>(sub?1.5:.75)||dy>this.R()-.1||dy<-1)continue;if(h<bh){bh=h;b=o}}
   if(b!=this.br){this.br=b;this.bt=0}if(!b)return;const rest=bh-this.near(b),top=Math.max(0,rest)*(sub?.95:1.45),c=v.x*x+v.z*z;
   if(c>top){const k=c-Math.max(top,c-dt*(sub?10:15));v.x-=x*k;v.z-=z*k}
   // погляд ледь опускається слідом за річчю, щоб вона не сховалась за нижній край екрана
@@ -485,7 +474,7 @@ const SWAP={o:null,
   $('swL').innerHTML=L.map(e=>`<button data-i="${S.bag.indexOf(e)}"><img alt="" src="${ICON[e.k]}"><span><b>${nm(e)}</b><em class="${q(e)?'q':''}">${pr(e)}</em></span><i>Викинути</i></button>`).join('');
   $('swap').hidden=false;$('swL').scrollTop=0;$('swX').focus()},
  close(){$('swap').hidden=true;hold=false;this.o=null},
- pick(i){const o=this.o,e=S.bag[i];this.close();if(!o||!e||!items.includes(o))return;o.sw=e;reachFor(o)}};
+ pick(i){const o=this.o,e=S.bag[i];this.close();if(!o||!e||!items.includes(o))return;o.sw=e;grab(o)}};
 $('swX').onclick=()=>SWAP.close();$('swap').onclick=e=>{if(e.target==$('swap')){SWAP.close();return}const b=e.target.closest('[data-i]');if(b)SWAP.pick(+b.dataset.i)};
 addEventListener('keydown',e=>{if(e.code=='Escape'&&!$('swap').hidden){e.preventDefault();e.stopImmediatePropagation();SWAP.close()}},true);
 // ---------- човен: мапа, шлях, місце, якір ----------
@@ -522,7 +511,7 @@ $('chI').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.d
 $('chX').onclick=()=>$('chart').hidden=true;$('boatB').onclick=()=>openChart();$('subB').onclick=openDock;SCR.sub(()=>{if(!$('chart').hidden)drawChart()});
 function helm(){mode='sail';$('hud').className='sail';$('hud').hidden=false;$('title').hidden=$('shore').hidden=true;$('dark').style.opacity=$('cold').style.opacity=0;$('toast').classList.remove('on');release();const o=trip.leg=='out';$('hmA').hidden=o&&!S.vis[trip.to];$('hmA').className=o?'':'go';$('hmA').textContent=o?'Одразу на місце':'Пірнати';$('hmB').textContent=o?'До берега':'Додому';$('nvN').textContent=SITES[trip.to].n;$('echo').hidden=o||!S.gear.sonar;document.activeElement&&document.activeElement.blur()}
 const clearItems=()=>{for(const m of itemsG.children)if(m.own)m.geometry.dispose();itemsG.clear();items=[];MAPS.rings.length=0;syncGlint()};
-function sailOut(k,skip){if(reach(k)||VOYAGE.busy)return;initSound();stash();CREW.pay(S);const oc=S.loc=='ocean';trip={to:k,from:oc?'ocean':'sea',leg:'out',n:0,ly:0,lp:-.10,dots:[],hist:[],tE:0};diveT=0;if(skip){arrive();return}S.loc=trip.from;setLoc(S.loc);clearItems();BO.fit(S.gear);BO.show(true);BO.put(...(oc?[-4.5,38,0]:[3.4,33,0]));const[x,z]=SITES[k].out;BO.mk.position.set(x,0,z);BO.mk.visible=true;skySnap=true;helm();
+function sailOut(k,skip){if(reach(k)||VOYAGE.busy)return;unsoft();initSound();stash();CREW.pay(S);const oc=S.loc=='ocean';trip={to:k,from:oc?'ocean':'sea',leg:'out',n:0,ly:0,lp:-.10,dots:[],hist:[],tE:0};diveT=0;if(skip){arrive();return}S.loc=trip.from;setLoc(S.loc);clearItems();BO.fit(S.gear);BO.show(true);BO.put(...(oc?[-4.5,38,0]:[3.4,33,0]));const[x,z]=SITES[k].out;BO.mk.position.set(x,0,z);BO.mk.visible=true;skySnap=true;helm();
  say(touch?'Лівий палець: угору газ, убік кермо. Пливи до сяйної позначки.':'W газ, A і D кермо, миша озиратися. Пливи до сяйної позначки.',8);sfx.splash()}
 function arrive(){const k=trip.to;mode='load';release();engine(0);S.money-=SITES[k].fuel;
  VOYAGE.go(k,S.tod,k=='exp'?expName(S.exp):SITES[k].n,'Прямуємо до місця',[()=>{S.loc=k;if(k=='exp'){const e=S.exp,p=expSpots().find(q=>q[2]);if(!LOC.exp||LOC.exp.s!=e.s){EXP={t:e.t,s:e.s,x:p[0],z:p[1],d:17+e.s%6};BUILD.exp();LOC.exp.s=e.s}}setLoc(k)},()=>{if(!CUR.tri)triGrid(CUR)},()=>newDay(),()=>{BO.fit(S.gear);BO.show(true);BO.put(...({shoal:[0,48,0],ship:[6,46,.1],exp:[0,58,0]})[k]);trip.leg='site';BO.mk.visible=false;skySnap=true;save();helm();draw(.016);mode='load'}]).then(()=>{mode='sail';const w=waiting();
@@ -601,12 +590,15 @@ function subHit(v){const safe=SUB.SAFE[S.gear.hull],k=clamp(v/4.4,0,1);_q.copy(_
 let digT=2,farT=2;const _old=V();function moveMe(dt){let ix=inp.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),iy=inp.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),iu=inp.up+(keys.Space?1:0)-(keys.ShiftLeft||keys.ShiftRight||keys.KeyC?1:0);
  const cp=Math.cos(me.pitch),sp=Math.sin(me.pitch),top=me.p.y>-.05;f.set(-Math.sin(me.yaw)*cp,sp,-Math.cos(me.yaw)*cp);r.set(Math.cos(me.yaw),0,-Math.sin(me.yaw));if(LOCK.on||top&&me.pitch>-.38){f.y=0;f.normalize()}
  wish.set(0,0,0).addScaledVector(f,iy).addScaledVector(r,ix);wish.y+=LOCK.on?0:iu*.9;if(wish.length()>1)wish.normalize();LOCK.steer(dt,ix,iy,iu);wish.multiplyScalar(LOCK.slow());const act=wish.length();me.in=[ix,iy,iu];wish.multiplyScalar(subm()?4.4:SPEED[S.gear.fins]*(top?1.15:1));
- if(!subm()&&!calm&&act>.1){const ph=(stroke%6.283)/6.283;wish.multiplyScalar(.90+.42*bump(ph,.38,.62,.98))}me.v.lerp(wish,1-Math.exp(-dt*(subm()?1.7:act<.1?2.1:3.2)));LOCK.brake(dt,act);LOCK.vert(dt);const p=me.p;_old.copy(p);const nx=clamp(p.x+me.v.x*dt,...lc().x),[Z0,Z1]=lc().z,nz=clamp(p.z+me.v.z*dt,Z0,Z1);p.y+=me.v.y*dt;
+ if(!subm()&&!calm&&act>.1){const ph=(stroke%6.283)/6.283;wish.multiplyScalar(.90+.42*bump(ph,.38,.62,.98))}// біля речі, яку вже можна взяти, розгін гасне швидше: відпустив джойстик і завис, а не пролетів повз неї в дно
+ {const st=act<.1&&(target||subm()&&SUB.busy);me.v.lerp(wish,1-Math.exp(-dt*(st?subm()?4.5:9:subm()?1.7:act<.1?2.1:3.2)))}LOCK.brake(dt,act);LOCK.vert(dt);const p=me.p;
+ // над самим дном спуск плавно сходить нанівець, без удару й відскоку; батискаф м'якшає лише біля речі, яку вже дістає клешня
+ if(me.v.y<0&&(!subm()||target||SUB.busy))me.v.y=Math.max(me.v.y,-Math.max(0,p.y-ground(p.x,p.z)-(subm()?SUBR+.1:.44))*(subm()?1.6:4)-.03);_old.copy(p);const nx=clamp(p.x+me.v.x*dt,...lc().x),[Z0,Z1]=lc().z,nz=clamp(p.z+me.v.z*dt,Z0,Z1);p.y+=me.v.y*dt;
  if((nz==Z0&&me.v.z<-.5||nz==Z1&&me.v.z>.5)&&hintT<=0)say('Далі течія зносить. Повертай до берега.',3);
  if(ground(nx,p.z)<-.75)p.x=nx;else me.v.x*=.5;if(ground(p.x,nz)<-.75)p.z=nz;else me.v.z*=.5;
  if(subm()){const lim=-HULL[S.gear.hull]+1;if(p.y<lim){p.y=lerp(p.y,lim,.4);if(me.v.y<0)me.v.y=0;if(hintT<=0){say(S.gear.hull<2?'Корпус рипить! Глибше потрібен міцніший корпус.':'Глибше нема куди.',3);tone(70,.5,.16,'sawtooth',46)}}if(p.y>-70){p.y=-70;if(hintT<=0)say('Щоб піднятися на поверхню, натисни «Спливати».',3)}}
  const g=subm()?-999:ground(p.x,p.z)+.42;if(p.y<g){p.y=lerp(p.y,g,.5);if(me.v.y<0)me.v.y=0}
- const lvl=.05+(calm?0:Math.sin(clock*1.3)*.02);if(p.y>lvl||(top&&iu>=0&&f.y>=0&&p.y>-.3&&!LOCK.on&&!LOCK.go)){p.y=lerp(p.y,lvl,1-Math.exp(-dt*7));if(me.v.y>0)me.v.y=0}
+ const lvl=.05+(calm?0:Math.sin(clock*1.3)*.02);if(p.y>lvl||(top&&iu>=0&&f.y>=0&&p.y>-.3&&!LOCK.on)){p.y=lerp(p.y,lvl,1-Math.exp(-dt*7));if(me.v.y>0)me.v.y=0}
  // удар об тверде гасить швидкість: пірнальник упирається, а не ковзає далі на повному ходу
  if(subm()){subMove(_old,p);return act}
  _want.copy(p).sub(_old);bumpItems(p);solidMove(_old,p);
@@ -622,7 +614,7 @@ const STK={ok:null,okT:0,a:V(),t:0,b:V(),bt:0,mode:'',reset(){this.ok=null;this.
  open(p){const h=subm()?.8:.36,far=subm()?6:4,seen=new Set(['0,0,0']),Q=[[0,0,0]],t=CUR.tri&&CUR.tri.T,D=[[0,-1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],[0,1,0]];let n=0;while(Q.length&&n++<700){const[i,j,k]=Q.pop();if(Math.hypot(i,j,k)*h>far||p.y+j*h>-.1)return true;const x=p.x+i*h,y=p.y+j*h,z=p.z+k*h;for(const[a,b,c]of D){const I=i+a,J=j+b,K=k+c,q=I+','+J+','+K;if(seen.has(q))continue;seen.add(q);if(!this.fits(x+a*h,y+b*h,z+c*h))continue;if(t){_lk.set(x,y,z);if(around3(_lk,h+.05,o=>crossTri(t,o,x,y,z,a*h,b*h,c*h)))continue}Q.push([I,J,K])}}return Q.length>0},
  // чи може він зрушити хоч кудись
  free(){let m=0;for(let i=0;i<10;i++){const a=i*.785,o=me.p.clone(),q=o.clone();if(i<8){q.x+=Math.cos(a)*.6;q.z+=Math.sin(a)*.6}else q.y+=i==8?.6:-.6;if(q.y<ground(q.x,q.z)+.42)q.y=ground(q.x,q.z)+.42;solidMove(o,q);m=Math.max(m,q.distanceTo(me.p))}return m>.3},
- tick(dt,act,iu){if(out||me.p.y>-.4||LOCK.go||LOCK.rest>0||SUB.busy){this.t=this.bt=0;return}const p=me.p;if(this.ok&&this.ok.distanceToSquared(p)>2500)this.ok=null;
+ tick(dt,act,iu){if(out||me.p.y>-.4||SUB.busy){this.t=this.bt=0;return}const p=me.p;if(this.ok&&this.ok.distanceToSquared(p)>2500)this.ok=null;
   if((this.okT-=dt)<0){this.okT=.7;if((!this.ok||this.ok.distanceTo(p)>.5)&&this.fits(p.x,p.y,p.z)&&this.open(p))(this.ok=this.ok||V()).copy(p)}
   if(act<.3&&!iu||LOCK.bs){this.t=0;return}this.t+=dt;this.bt+=dt;if(p.distanceTo(this.a)>.3){this.a.copy(p);this.t=0}if(p.distanceTo(this.b)>2.4){this.b.copy(p);this.bt=0}
   if(this.t>4||this.bt>8){const shut=!this.open(p)||this.t>4&&!this.free();this.t=this.bt=0;if(shut&&this.ok&&this.ok.distanceTo(p)>.25)this.back()}},
@@ -637,9 +629,9 @@ function step(dt){CREW.tick(S,dt,crewDone);clock+=dt;diveT+=dt;const act=out?0:m
  if(out){out+=dt;p.y=Math.min(.17,p.y+dt*(dep>2?dep*1.1:2.2));$('dark').style.opacity=Math.min(1,out*1.4)*(out>1.7?Math.max(0,1-(out-1.7)):1);if(out>1.7)p.y=.17;if(out>2.7){out=0;me.air=me.max*.5;$('dark').style.opacity=0;const l=S.bag.length&&!isQ(S.bag[S.bag.length-1])&&!S.bag[S.bag.length-1].r&&!ITEMS[S.bag[S.bag.length-1].k].heavy?S.bag.pop():null;save();if(l)toast(l.k,'Не вистачило повітря',nm(l)+': довелося випустити з рук.');else say('Ледь устиг. Стеж за повітрям.')}}
  else $('dark').style.opacity=low?(1-me.air/Math.min(9,me.max*.36))*.75:0;
  // ціль
- let best=null,bs=99,far_=0;f.set(0,0,-1).applyEuler(cam.rotation);for(const o of items){_t.copy(o.p).sub(p);_t.y+=.1;const d=_t.length();const sb_=subm(),R0=REACH(),c=_t.dot(f)/d;if(d>(sb_?14:8.6))continue;const nr=d<=R0,rch=nr&&(!sb_||c>.8&&SUB.can(o.p));if(!rch&&!(beneath(o)&&c>(nr?.7:.8))){if(sb_&&d<6.2&&c>.7&&!SUB.busy&&(!far_||d<far_))far_=d;continue}if(o.buried&&subm()&&!S.gear.detector)continue;if(c<.62)continue;const s=d+(1-c)*(d>R0?12:5);if(s<bs){bs=s;best=o}}
- if(out||LOCK.go)best=null;target=best;const b=$('take'),no=best&&cant(best);b.hidden=!best||!!no;if(best&&!no){const v=verb(best);if(b.textContent!=v)b.textContent=v}if(no&&!low&&(best!=noFor||hintT<=0||hintT<.6&&$('hint').textContent==no)){noFor=best;say(no,2.5)}if(!best)noFor=null;
- if(far_&&!best&&!LOCK.go&&act<.2&&hintT<=0&&(farT-=dt)<0){farT=9;say(far_>REACH()?'Клешня не дістає. Підпливи ближче.':'Клешня не дістає збоку. Поверни до речі.',3)}
+ let best=null,bs=99,far_=0,low_=0;f.set(0,0,-1).applyEuler(cam.rotation);for(const o of items){_t.copy(o.p).sub(p);_t.y+=.1;const d=_t.length();const sb_=subm(),R0=REACH(),c=_t.dot(f)/d;if(d>(sb_?14:8.6))continue;const nr=d<=R0,rch=nr&&(!sb_||c>.8&&SUB.can(o.p));if(!rch){if(LOCK.on&&!o.buried&&d<(sb_?9:6)&&c>.5&&p.y-o.p.y>LOCK.R()&&Math.hypot(_t.x,_t.z)<(sb_?4.5:2.2))low_=1;if(sb_&&d<6.2&&c>.7&&!SUB.busy&&(!far_||d<far_))far_=d;continue}if(o.buried&&subm()&&!S.gear.detector)continue;if(c<.62)continue;const s=d+(1-c)*5;if(s<bs){bs=s;best=o}}
+ if(out)best=null;target=best;const b=$('take'),no=best&&cant(best);b.hidden=!best||!!no;if(best&&!no){const v=verb(best);if(b.textContent!=v)b.textContent=v}if(no&&!low&&(best!=noFor||hintT<=0||hintT<.6&&$('hint').textContent==no)){noFor=best;say(no,2.5)}if(!best)noFor=null;
+ if(low_&&!best&&!SUB.busy&&act<.2&&hintT<=0&&(farT-=dt)<0){farT=9;say(touch?'Річ під тобою. Опустись до неї стрілкою вниз.':'Річ під тобою. Опустись до неї, клавіша Shift.',3)}else if(far_&&!best&&act<.2&&hintT<=0&&(farT-=dt)<0){farT=9;say(far_>REACH()?'Клешня не дістає. Підпливи ближче.':'Клешня не дістає збоку. Поверни до речі.',3)}
  tips(dt,under_,best&&!no?best:null);
  // над місцем розкопок зрідка підіймаються бульбашки
  if((digT-=dt)<0){digT=1.1+Math.random()*1.6;const L=items.filter(o=>o.buried&&o.p.distanceToSquared(p)<440);if(L.length){const o=L[Math.random()*L.length|0];_t.copy(o.p);_t.y+=.2;bubble(_t,4+Math.random()*5|0,.22)}}
@@ -680,8 +672,10 @@ function idle(dt){clock+=dt;const t=calm?0:clock;arms.visible=false;
  else if(S.loc=='ocean'){const wide=SCR.w>=760||SCR.h<=480;cam.position.set(4.6,3.3+Math.sin(t*.45)*.03,61);SH.set(wide?3:-6,wide?1.4:-15,20);cam.lookAt(SH)}
  else if(S.loc=='lake'){const wide=SCR.w>=760||SCR.h<=480;cam.position.set(3.4,2.9+Math.sin(t*.5)*.02,69);SH.set(wide?6:-6,wide?-.5:-21,20);cam.lookAt(SH)}
  else{const x=PIER.x+5.2,wide=SCR.w>=760||SCR.h<=480;cam.position.set(x,2.5+Math.sin(t*.5)*.02,PIER.z+3.4);SH.set(cx(-32)+(wide?7:1),wide?1.4:-19,-32);cam.lookAt(SH)}}
-// коли гра підлаштовує якість під телефон, новий кадр проступає крізь старий: раніше картинка в меню смикалась, ніби почалась спочатку
-let softC=null;function soften(){if(!live||calm)return;try{if(!softC){softC=document.createElement('canvas');softC.id='soft';canvas.after(softC)}softC.width=canvas.width>>1;softC.height=canvas.height>>1;softC.getContext('2d').drawImage(canvas,0,0,softC.width,softC.height);softC.style.transition='none';softC.style.opacity=1;softC.offsetWidth;softC.style.transition='opacity 1.1s ease-in-out';softC.style.opacity=0}catch(e){}}
+// Коли гра підлаштовує якість під телефон, у меню новий кадр проступає крізь старий, щоб картинка не смикалась.
+// Під час плавання так не можна: старий кадр секунду висить поверх руху, ніби гра завмерла. Там якість міняється одразу.
+const unsoft=()=>{if(softC){softC.style.transition='none';softC.style.opacity=0}};
+let softC=null;function soften(){if(!live||calm||ctl())return;try{if(!softC){softC=document.createElement('canvas');softC.id='soft';canvas.after(softC)}softC.width=canvas.width>>1;softC.height=canvas.height>>1;softC.getContext('2d').drawImage(canvas,0,0,softC.width,softC.height);softC.style.transition='none';softC.style.opacity=1;softC.offsetWidth;softC.style.transition='opacity 1.1s ease-in-out';softC.style.opacity=0}catch(e){}}
 let last=0,acc=0,fr=0,slow=0;
 let mapT=0,paused=false;
 function showMap(on){if(on==paused||on&&!ctl())return;paused=on;release();$('map').hidden=!on;if(on){try{document.exitPointerLock()}catch(e){}$('mapT').textContent=PLACES[lc().i].n;$('mapP').textContent='Досліджено '+MAPS.share(S.loc,S.map)+'%. '+(mode=='sail'?'':'Поки мапа відкрита, повітря не витрачається.');mapFull();$('mapX').focus()}}

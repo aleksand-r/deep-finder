@@ -47,7 +47,7 @@ function replyBad(S,p,i){if(p.r!=null)return null;const r=GTX.RBAD[i];if(r.id=='
  if(o.n>0)FEED.gain(S,o.n);for(const x of GTX.RBADC[r.id])p.m.push([any(GTX.FAN),x]);return o}
 // ---------- новий ігровий день ----------
 function day(S){const G=S.gr;
- for(const q of[...S.req])if(taken(q)){const l=left(S,q),h=has(S,q.id),w=FEED.by(q.id).who;if(l<=(h?-2:0))late(S,q);else if(l<=1&&!q.w){q.w=1;q.v=0;note(S,'rem',w,h?'чекає на свою річ, вона вже в тебе.':'нагадує: лишився один день.',{c:q.id})}}
+ for(const q of[...S.req])if(taken(q)){const l=left(S,q),h=has(S,q.id),w=FEED.by(q.id).who;if(l<=(h?-2:0))late(S,q);else if(l<=1&&!q.w){q.w=1;q.v=q.sn=0;note(S,'rem',w,h?'чекає на свою річ, вона вже в тебе.':'нагадує: лишився один день.',{c:q.id})}}
  // за день спливає щонайбільше одна історія, решта чекає черги (не більше трьох), щоб стрічка не складалася з самих скарг
  const hit=G.sold.filter(s=>s.at<=S.day&&s.hit);if(hit[0])scandal(S,hit[0]);for(const s of hit.slice(1,4))s.at=S.day+1;G.sold=G.sold.filter(s=>s.at>S.day);
  for(const e of G.ev.filter(e=>e.at<=S.day))if(e.t=='thx')thxPost(S,e);G.ev=G.ev.filter(e=>e.at>S.day);
@@ -63,5 +63,9 @@ const trend=S=>{const L=GTX.TREND.filter(t=>t[0]!='vid'||S.gear.camera);return L
  hot=(S,e)=>{const t=trend(S)[0];return t=='raw'?!e.c&&!e.b:t=='fix'?e.c>0&&!e.b:t=='art'?FINDS.cat(S,e)=='art'||FINDS.cat(S,e)=='val':false},HOT=1.4;
 const feed=S=>S.posts.concat(S.gr.w).sort((a,b)=>b.d-a.d||b.o-a.o),find=(S,o)=>S.posts.find(p=>p.o==o)||S.gr.w.find(p=>p.o==o),
  // сповіщення про лист, який ще не відкрито, вдруге не рахуємо: одна новина, одна цифра
- unread=S=>S.gr.n.filter(n=>n.u&&!(n.to&&(n.to.n&&S.bm.u||n.to.c&&S.req.some(q=>q.id==n.to.c&&!q.v)))).length,unDM=S=>S.req.filter(q=>!q.v).length+(S.nw&&S.film.ord?1:0)+(S.bm.u?1:0);
-return{fresh,world,trust,mult,STEP,LOW,TOP,shady,lateCost,note,days,left,taken,has,accept,refuse,close,thanks,owner,replyThx,risk,sold,leak,replyBad,day,adopt,trend,kind,hot,HOT,feed,find,unread,unDM,comms,fame,hash,any}})();
+ unread=S=>S.gr.n.filter(n=>n.u&&!(n.to&&(n.to.n&&S.bm.u||n.to.c&&S.req.some(q=>q.id==n.to.c&&!q.v)))).length,
+ // цифра на «Повідомленнях»: лише ті, що прийшли після останнього погляду на список. Рамки сторіс цифри не мають
+ unDM=S=>S.req.filter(q=>!q.v&&!q.sn).length+(S.nw==1&&S.film.ord?1:0)+(S.bm.u==1?1:0),seenDM=S=>{for(const q of S.req)q.sn=1;if(S.nw)S.nw=2;if(S.bm.u)S.bm.u=2},
+ // чи відповів гравець: 0 ще ні, 1 так, undefined коли відповідати нема на що
+ said=(S,n)=>{if(!n.to)return;if(n.to.p!=null){const p=find(S,n.to.p);return p&&(p.t=='thx'||p.t=='bad')?p.r==null?0:1:undefined}if(n.to.c){const q=S.req.find(q=>q.id==n.to.c);return q?taken(q)?1:0:undefined}};
+return{fresh,world,trust,mult,STEP,LOW,TOP,shady,lateCost,note,days,left,taken,has,accept,refuse,close,thanks,owner,replyThx,risk,sold,leak,replyBad,day,adopt,trend,kind,hot,HOT,feed,find,unread,unDM,seenDM,said,comms,fame,hash,any}})();
