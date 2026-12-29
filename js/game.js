@@ -432,11 +432,11 @@ function titleBtn(){$('start').disabled=false;$('start').innerHTML=S.seen?`Пр�
 // ---------- фіксація глибини ----------
 // Пірнальник тримає вибрану глибину, а джойстик веде лише вперед і вбік. Дно й скелі обходяться зверху, потім глибина повертається.
 // До речі пірнальник опускається сам і так само сам повертається.
-const LOCK={y:null,need:-999,t:0,go:null,gt:0,rest:0,ut:0,br:null,bs:0,bt:0,past:null,
+const LOCK={y:null,need:-999,t:0,go:null,gt:0,rem:0,rest:0,at:null,soft:0,ut:0,br:null,bs:0,bt:0,past:null,
  get on(){return this.y!=null},
  lim(){return subm()?[-HULL[S.gear.hull]+1.2,-70.3]:[-400,-.45]},
  ui(){const b=$('lock');b.classList.toggle('on',this.on);b.setAttribute('aria-pressed',this.on);b.setAttribute('aria-label',this.on?'Відпустити глибину':'Зафіксувати глибину');$('gauge').classList.toggle('lk',this.on)},
- off(){this.y=null;this.go=null;this.rest=0;this.need=-999;this.br=this.past=null;this.bs=0;this.ui()},
+ off(){this.y=null;this.go=this.at=null;this.rest=this.soft=0;this.need=-999;this.br=this.past=null;this.bs=0;this.ui()},
  press(){if(mode!='dive'||paused||hold||out)return;if(this.on){this.off();sfx.tick();return}if(!subm()&&me.p.y>-.5){say('Спершу пірни, а тоді зафіксуєш глибину.',3);return}const[a,b]=this.lim();this.y=clamp(me.p.y,a,b);this.need=-999;this.t=0;this.ui();sfx.tick();
   if(!S.hl.lock){S.hl.lock=1;save();say(touch?'Глибину зафіксовано. Джойстик веде рівно, стрілки змінюють глибину.':'Глибину зафіксовано. Пробіл і Shift змінюють її, F відпускає.',5)}},
  // чи вільно довкола точки: дно з запасом і тверді предмети
@@ -448,18 +448,24 @@ const LOCK={y:null,need:-999,t:0,go:null,gt:0,rest:0,ut:0,br:null,bs:0,bt:0,past
   if(need>p.y+.3&&CUR.tri){const t=CUR.tri.T,H=need-p.y;for(let y=p.y+(sub?SUBR:.35);y<need;y+=.5){_lk.set(p.x,y,p.z);if(around3(_lk,.5,q=>crossTri(t,q,p.x,y,p.z,0,Math.min(.5,need-y),0))){let g=-999;for(const d of D)g=Math.max(g,ground(p.x+dx*d,p.z+dz*d));return Math.min(top,y-(sub?.3:.1),g+(sub?2.3:.95))}}}
   return Math.min(need,top)},
  // виклик із moveMe: змінює бажану швидкість; повертає true, коли глибиною керує фіксація
- steer(dt,ix,iy,iu){if(this.rest>0){this.rest-=dt;if(Math.hypot(ix,iy)>.35||iu)this.rest=0;else{wish.set(0,0,0);return true}}
-  if(this.go){const o=this.go;this.gt+=dt;if(Math.hypot(ix,iy)>.45||iu||this.gt>8||!items.includes(o)){this.go=null}else{const sub=subm();_lk.copy(o.p);if(sub){const a=me.p.x-o.p.x,b=me.p.z-o.p.z,h=Math.hypot(a,b)||1,q=Math.min(h,2);_lk.x+=a/h*q;_lk.z+=b/h*q}_lk.y+=sub?1.9:.75;_lk.sub(me.p);const d=_lk.length();const D=o.p.distanceTo(me.p),R=sub?3.6:1.35;if(D<R&&(!sub||SUB.can(o.p))||d<.25){this.go=null;grab(o);this.rest=Math.max(this.rest,.9);return true}
+ steer(dt,ix,iy,iu){if(this.rest>0){this.rest-=dt;if(Math.hypot(ix,iy)>.35||iu)this.rest=0;else{wish.set(0,0,0);if(this.at&&items.includes(this.at))aimAt(this.at.p,dt);return true}}
+  if(this.go){const o=this.go;this.gt+=dt;if(Math.hypot(ix,iy)>.45||iu||this.gt>8||!items.includes(o)){this.go=null}else{const sub=subm();const a=me.p.x-o.p.x,b=me.p.z-o.p.z,h=Math.hypot(a,b)||1,q=Math.min(h,sub?2:.95);
+   // зависає не просто над річчю, а трохи осторонь і вище дна, щоб річ і кнопка лишались перед очима
+   _lk.set(o.p.x+a/h*q,0,o.p.z+b/h*q);_lk.y=sub?o.p.y+1.9:Math.max(o.p.y+.85,ground(_lk.x,_lk.z)+.8);_lk.sub(me.p);const d=this.rem=_lk.length(),D=o.p.distanceTo(me.p),R=sub?3.6:1.5;if(D<R&&(!sub||SUB.can(o.p))&&me.v.length()<.6||d<.18){this.go=null;this.at=o;this.soft=1;grab(o);this.rest=Math.max(this.rest,.9);return true}
    // швидкість спадає з наближенням, тож біля речі він уже майже стоїть
-   wish.copy(_lk).divideScalar(d).multiplyScalar(clamp((Math.max(D-R,d*.5))*(sub?.42:.75)+.10,.10,1));aimAt(o.p,dt);return true}}
+   wish.copy(_lk).divideScalar(d).multiplyScalar(clamp(d*(sub?.42:.6)+.06,.08,1));aimAt(o.p,dt);return true}}
   if(!this.on)return false;const[a,b]=this.lim(),r=(subm()?3.2:1.9)*(1+Math.min(subm()?.6:1.1,Math.max(0,this.ut-.35)*1.2));this.ut=iu?this.ut+dt:0;if(iu){if(iu>0&&this.y>=b&&!subm()){this.off();return false}this.y+=iu*r*dt;if(iu<0)this.y=Math.max(this.y,Math.min(this.y-iu*r*dt,ground(me.p.x,me.p.z)+(subm()?2.4:1)));const q=subm()?2.4:1.3;this.y=iu>0?Math.min(this.y,Math.max(me.p.y+q,this.need)):Math.max(this.y,me.p.y-q);this.y=clamp(this.y,a,b)}
   if((this.t-=dt)<0){this.t=.1;this.need=this.scan()}return true},
- vert(dt){if(!this.on||this.go||this.rest>0)return;const ty=Math.max(this.y,this.need),d=ty-me.p.y,v=clamp(d*2.6,subm()?-4.4:-3.6,subm()?4.4:3.6);me.v.y=lerp(me.v.y,v,1-Math.exp(-dt*7))},
+ vert(dt){if(!this.on||this.go||this.rest>0)return;const ty=Math.max(this.y,this.need),d=ty-me.p.y;
+  // після підбору вертається на глибину м'яко, без ривка
+  if(this.soft&&(Math.abs(d)<.12||me.in[2]))this.soft=0;const m=this.soft?subm()?1.6:.9:subm()?4.4:3.6,v=clamp(d*(this.soft?1.4:2.6),-m,m);me.v.y=lerp(me.v.y,v,1-Math.exp(-dt*(this.soft?3:7)))},
  // перед високою скелею пірнальник пригальмовує, поки не підніметься
  // на якій відстані вбік від речі зупинятись: на довжину руки чи клешні, а з висоти так, щоб річ лишалась у полі зору
  near(o){const dy=Math.max(0,me.p.y-o.p.y),R=subm()?3.5:1.35;return Math.max(dy<R?Math.sqrt(R*R-dy*dy):0,dy*.75,subm()?1.5:.5)},
  // річ просто на шляху: швидкість до неї спадає рівно настільки, щоб зупинитись поруч. Набік не тягне; відпустив і знову натиснув або потримав джойстик ще мить, і пливеш далі
- brake(dt,act){this.bs=0;if(!this.on||this.go||this.rest>0){this.br=null;return}const v=me.v,p=me.p,sub=subm();let x=v.x,z=v.z,l=Math.hypot(x,z);if(act>.1&&Math.hypot(wish.x,wish.z)>.05){x=wish.x;z=wish.z;l=Math.hypot(x,z)}if(l<.03){if(act<.1&&this.br&&this.bt>0)this.past=this.br;return}x/=l;z/=l;
+ brake(dt,act){this.bs=0;if(this.go||this.rest>0){this.br=null;
+   // розгін гаситься, інакше пірнальник пролітає над річчю і впирається в дно
+   const l=me.v.length(),m=this.go?this.rem*(subm()?.9:1.6)+.12:0;if(l>m)me.v.multiplyScalar(Math.max(m/l,1-dt*(subm()?6:11)));return}if(!this.on){this.br=null;return}const v=me.v,p=me.p,sub=subm();let x=v.x,z=v.z,l=Math.hypot(x,z);if(act>.1&&Math.hypot(wish.x,wish.z)>.05){x=wish.x;z=wish.z;l=Math.hypot(x,z)}if(l<.03){if(act<.1&&this.br&&this.bt>0)this.past=this.br;return}x/=l;z/=l;
   if(this.past){const o=this.past;if(!items.includes(o)||Math.hypot(o.p.x-p.x,o.p.z-p.z)>this.near(o)+(sub?5:2.6))this.past=null}
   let b=null,bh=1e9;for(const o of items){if(o==this.past||o.buried&&!S.gear.detector)continue;const X=o.p.x-p.x,Z=o.p.z-p.z,h=X*x+Z*z,w=Math.abs(X*z-Z*x),dy=p.y-o.p.y;if(h<.2||h>(sub?16:8)||w>(sub?1.5:.75)||dy>(sub?11:6)||dy<-1)continue;if(h<bh){bh=h;b=o}}
   if(b!=this.br){this.br=b;this.bt=0}if(!b)return;const rest=bh-this.near(b),top=Math.max(0,rest)*(sub?.95:1.45),c=v.x*x+v.z*z;
