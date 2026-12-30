@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts/fonts.css?v=70fff15e">
 <link rel="stylesheet" href="style.css?v=5f33f811">
-<link rel="stylesheet" href="new.css?v=b00242ed"></head><body>
+<link rel="stylesheet" href="new.css?v=0338e24d"></head><body>
 <canvas id="c" aria-label="Підводний світ річки"></canvas>
 <div id="mask"></div><div id="cold"></div><div id="dark"></div><div id="flash"></div>
 
@@ -21,6 +21,7 @@
   <button class="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>На весь екран</span></button>
   <button class="setB full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.700a3.300 3.300 0 100 6.600 3.300 3.300 0 000-6.600z"/><path d="M19.200 13.300l1.900 1.500-1.900 3.300-2.300-.900a7.600 7.600 0 01-2.200 1.300l-.400 2.400h-3.800l-.400-2.400a7.600 7.600 0 01-2.200-1.300l-2.300.900-1.900-3.300 1.900-1.500a7.600 7.600 0 010-2.600L3.700 9.200l1.900-3.300 2.300.900a7.600 7.600 0 012.200-1.300l.400-2.400h3.800l.400 2.400a7.600 7.600 0 012.200 1.300l2.300-.900 1.900 3.300-1.900 1.500a7.600 7.600 0 010 2.600z"/></svg><span>Налаштування</span></button>
   <small id="how"></small>
+  <small class="cr_">© 2026 Deep Finder. Усі права захищено</small>
 </section>
 
 <section id="hud" hidden>
@@ -60,9 +61,10 @@
 
 <section id="turn" role="dialog" aria-modal="true" aria-labelledby="turnT" hidden><div><h2 id="turnT">Вимкни автоповорот</h2><p id="turnP"></p><ol><li>Проведи пальцем униз від правого верхнього кута екрана.</li><li>Натисни замок із круглою стрілкою, щоб він засвітився.</li><li>Повернися в гру й поверни телефон верхом уліво.</li></ol><button id="turnX" class="go">Зрозуміло</button></div></section>
 
-<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div><header><h2 id="setT">Налаштування</h2><button id="setX">Закрити</button></header><div class="sb"><h3>Гучність: <span id="volT" role="status"></span></h3><div class="vol"><button id="volM" aria-label="Тихіше">−</button><div id="volB" class="vb" role="slider" tabindex="0" aria-label="Гучність" aria-valuemin="0" aria-valuemax="10"></div><button id="volP" aria-label="Гучніше">+</button></div><p id="volN"></p><h3 id="senH" class="s2">Чутливість: <span id="senT" role="status"></span></h3><div class="vol"><button id="senM" aria-label="Повільніше">−</button><div id="senB" class="vb" role="slider" tabindex="0" aria-label="Чутливість" aria-valuemin="1" aria-valuemax="10"></div><button id="senP" aria-label="Швидше">+</button></div><button id="tipO">Показати підказки знову</button><button id="ltO" aria-pressed="false">Легка графіка: <span>вимкнено</span></button><p id="ltN">Менше тіней і простіша картинка. Увімкни, якщо гра смикається або телефон гріється.</p><h3 class="s2">Збереження</h3><p id="svS" role="status"></p><button id="movO">Код збереження</button><button id="repO" hidden>Повідомити про помилку</button><div id="inst" hidden></div><div id="how2"></div><div id="keysL"></div><div id="rs" hidden></div></div></div></section>
+<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div><header><h2 id="setT">Налаштування</h2><button id="setX">Закрити</button></header><div class="sb"><h3>Гучність: <span id="volT" role="status"></span></h3><div class="vol"><button id="volM" aria-label="Тихіше">−</button><div id="volB" class="vb" role="slider" tabindex="0" aria-label="Гучність" aria-valuemin="0" aria-valuemax="10"></div><button id="volP" aria-label="Гучніше">+</button></div><p id="volN"></p><h3 id="senH" class="s2">Чутливість: <span id="senT" role="status"></span></h3><div class="vol"><button id="senM" aria-label="Повільніше">−</button><div id="senB" class="vb" role="slider" tabindex="0" aria-label="Чутливість" aria-valuemin="1" aria-valuemax="10"></div><button id="senP" aria-label="Швидше">+</button></div><button id="tipO">Показати підказки знову</button><button id="ltO" aria-pressed="false">Легка графіка: <span>вимкнено</span></button><p id="ltN">Менше тіней і простіша картинка. Увімкни, якщо гра смикається або телефон гріється.</p><h3 class="s2">Збереження</h3><p id="svS" role="status"></p><button id="movO">Код збереження</button><button id="repO" hidden>Повідомити про помилку</button><button id="icoO" hidden>Ярлик на головному екрані</button><div id="how2"></div><div id="keysL"></div><div id="rs" hidden></div><p class="cr_">© 2026 Deep Finder. Усі права захищено</p></div></div></section>
 
 <section id="rep" role="dialog" aria-modal="true" aria-labelledby="repT" hidden><div><header><h2 id="repT">Написати автору</h2><button id="repX">Закрити</button></header><div class="sb" id="repB"></div></div></section>
+<section id="icoW" role="dialog" aria-modal="true" aria-labelledby="icoT" hidden><div><header><h2 id="icoT">Грай на весь екран</h2><button id="icoX">Закрити</button></header><div class="sb" id="icoB"></div></div></section>
 <section id="mov" role="dialog" aria-modal="true" aria-labelledby="movT" hidden><div><header><h2 id="movT">Код збереження</h2><button id="movX">Закрити</button></header><div class="sb" id="movB"></div></div></section>
 
 <section id="work" hidden>
@@ -91,7 +93,7 @@
 <section id="drm" aria-label="Сон" hidden><div id="drF"></div><i class="lid a"></i><i class="lid b"></i><p id="drT" role="status"></p><div id="drP" aria-hidden="true"></div><button id="drG" class="go">Почати свій шлях</button><button id="drS">Пропустити</button></section>
 <section id="lft" aria-label="Підйом" hidden><i class="lb a"></i><i class="lb b"></i><p id="lftX" role="status"></p><div id="lftP" aria-hidden="true"></div><div id="lftC" hidden></div><button id="lftS">Пропустити</button></section>
 <button id="back" aria-label="Назад" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
-<script src="js/screen.js?v=727cdf91"></script>
+<script src="js/screen.js?v=9eb8ebbf"></script>
 <script src="vendor/three.min.js?v=7b1c5d75"></script>
 <script src="js/data.js?v=55b07bc3"></script>
 <script src="js/data2.js?v=5cccaa2c"></script>
@@ -151,9 +153,10 @@
 <script src="js/ach.js?v=4a62f85f"></script>
 <script src="js/raise.js?v=e50794d4"></script>
 <script src="js/cards.js?v=2c50a4d2"></script>
-<script src="js/game.js?v=f5d2b885"></script>
+<script src="js/game.js?v=e1b67a38"></script>
 <script src="js/title.js?v=080514a3"></script>
 <script src="js/zip.js?v=1e369e6c"></script>
-<script src="js/move.js?v=3b05496c"></script>
-<script src="js/report.js?v=da89ba68"></script>
+<script src="js/move.js?v=f1ec8210"></script>
+<script src="js/report.js?v=175cea12"></script>
+<script src="js/home.js?v=bc1ffe8f"></script>
 </body></html>

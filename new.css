@@ -273,3 +273,128 @@ button.back,.mh button.back,#np .act .back{--f:#ffa39b;--e:#ffa39b;color:#380d07
 #gram .bi,#gram .stp svg{position:static;display:inline-block;width:1.1em;height:1.1em;fill:currentColor;stroke:none}#wkA button small{white-space:normal}.spec .nt_ dd{color:var(--pt)}
 /* вибір за робочим столом: кнопки однакового розміру */
 #work #wkA.eq{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.short #work #wkA.eq{grid-auto-columns:1fr}@media(max-width:560px){html:not(.short) #work #wkA.eq{grid-auto-flow:row;grid-template-columns:1fr 1fr}html:not(.short) #work #wkA.eq button:first-child:nth-last-child(3){grid-column:1/-1}}
+/* домито або полагоджено: шкала повна й тане, ціна та кнопки м'яко світяться */
+#work.wkfu #wkB{animation:wkf 1.3s ease-in both}@keyframes wkf{0%,45%{opacity:1;filter:brightness(1.5) drop-shadow(0 0 7px #ffd873)}to{opacity:0}}
+#work.wkl #wkA{animation:wkg 1.2s ease-in-out .15s 2}@keyframes wkg{0%,to{filter:none}45%{filter:brightness(1.14) drop-shadow(0 0 12px #ffe08aa6)}}
+#work.wkl #wkA button:not(:disabled){animation:wkp 1.2s ease-in-out .15s 2}@keyframes wkp{0%,to{transform:none}45%{transform:scale(1.045)}}
+#work.wkl #wkS{transform-origin:0 50%;animation:wks 1.2s ease-in-out .15s 2}@keyframes wks{0%,to{transform:none}45%{color:#ffdb7a;transform:scale(1.06);text-shadow:0 0 12px #ffcf6b80}}
+@media(prefers-reduced-motion:reduce){#work.wkl #wkA button:not(:disabled){animation:none}#work.wkl #wkS{animation-name:wks_}@keyframes wks_{45%{color:#ffdb7a}}}
+
+/* вікно «Грай на весь екран»: ярлик на головному екрані (js/home.js) */
+#icoW{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#0a1626d9;padding:calc(10px + var(--st)) calc(10px + var(--sr)) calc(10px + var(--sb)) calc(10px + var(--sl))}#icoW[hidden]{display:none}
+#icoW>div{width:min(100%,460px);max-height:100%;display:flex;flex-direction:column;background:var(--win);border-radius:12px;overflow:hidden}
+#icoW header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px 10px 16px;border-bottom:1px solid var(--hl)}#icoX{--e:transparent;--f:#22324a;color:#d5e3ef;font-weight:500}
+#icoW p{margin:0 0 12px;font-size:15px;line-height:1.42;color:#cfdeeb}#icoW .n{margin:12px 0 0;font-size:14px;color:var(--dim)}#icoW .ok{color:#8fe0b0;font-size:17px;margin:6px 0}
+#icoB>button,.nb button{width:100%;min-height:46px;margin-top:12px}#icoS:empty{display:none}#icoS{margin:10px 0 0!important;-webkit-user-select:text;user-select:text}
+#icoW ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:k}
+#icoW li{counter-increment:k;display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+#icoW .it{font-size:15px;line-height:1.35;color:var(--foam)}#icoW .it:before{content:counter(k) ". ";font-weight:700;color:var(--sun)}
+#icoW .ip{height:66px;display:grid;place-items:center;padding:0 9px;border-radius:9px;background:#dce7f0;color:#14263a;overflow:hidden;font-size:12px;line-height:1.15}
+#icoW em{font-style:normal}#icoW .ip svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
+#icoW .ip b{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:8px}
+#icoW .ip .hot{background:var(--sun);color:#2a1a00;animation:icoP 1.8s ease-in-out infinite}
+#icoW .ib{display:flex;align-items:center;gap:4px;width:100%;padding:3px;border-radius:10px;background:#fff}#icoW .ib i{flex:1;min-width:0;padding:7px 4px;font-style:normal;text-align:center;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#4a5d70}
+#icoW .ir{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:5px 9px;border-radius:9px;font-weight:600}
+#icoW .ih{display:grid;justify-items:center;gap:3px;font-size:10.5px;font-weight:600}#icoW .ih img{width:42px;height:42px;border-radius:10px}
+#icoW .is{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:4px 7px;width:100%;font-weight:600;font-size:11.5px}#icoW .is img{width:26px;height:26px;border-radius:6px}#icoW .is .tx{color:#2a1a00!important;font-weight:700;grid-column:1/-1;width:auto;height:24px;font-size:12px}
+@keyframes icoP{50%{box-shadow:0 0 0 4px #ffc94a66}}@media(prefers-reduced-motion:reduce){#icoW .hot{animation:none!important}}
+/* горизонтальний телефон: кроки в ряд */
+.short #icoW>div{width:min(100%,800px)}.short #icoW header{padding:6px 10px 6px 14px}.short #icoW p{margin-bottom:9px}
+.short #icoW ol{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}.short #icoW li{grid-template-columns:1fr;gap:7px;align-content:start}.short #icoW .it{font-size:14px;line-height:1.3}.short #icoW .n{margin-top:9px}
+/* стрілка «Назад» унизу ліворуч не має закривати примітку */
+.bk #icoB{padding-bottom:12px}.bk #icoB .n{padding-left:52px;min-height:40px}.short .nb{display:flex;align-items:center;gap:14px}.short .nb .n{flex:1;margin-bottom:0}.short .nb button{width:auto;flex:none}
+.short #icoB>p:first-child{font-size:14px;line-height:1.3;margin-bottom:7px}.short #icoB{padding-top:8px;padding-bottom:8px}.short #icoW .ip{height:54px}.short #icoW .ih img{width:32px;height:32px}.short #icoW li{gap:5px}.short #icoW .it{font-size:13.5px;line-height:1.25}.short #icoW .n{margin-top:6px}.short #icoW .is .tx{height:20px}.short #icoW .is img{width:22px;height:22px}
+#icoO{width:100%;min-height:44px;margin-top:8px;--f:var(--win)}#icoO[hidden]{display:none}
+
+
+/* версія 56, комп'ютер і великий планшет (.dsk, ставить screen.js): той самий вигляд, що на горизонтальному телефоні (.hz).
+   Кнопки меню завжди внизу праворуч, над ними вікно одного розміру, активна кнопка з'єднана з вікном; «Пірнати» ліворуч.
+   --uz збільшує все на великих моніторах. */
+.dsk{--ln:#5f86a6;--tg:9px;--pw:min(620px,54%);--sh:50px}
+.dsk :is(#shore,#hud,#title),.dsk :is(#dock,#set,#mov,#rep,#swap,#card,#chart,#np)>div,.dsk #work :is(header,footer),.dsk #mus>header,.dsk :is(#muw,#muf,#mun,#muc,#mut){zoom:var(--uz,1)}
+/* смужка з днем, погодою, репутацією й грошима */
+.dsk #shore #mst,.dsk #shore:not(.shut) #mst{display:flex;left:auto;right:calc(-1*var(--sr));width:calc(var(--pw) + var(--sr));height:calc(var(--sh) + var(--st));padding:var(--st) calc(16px + var(--sr)) 0 18px;gap:14px;background:#131d2dc4;border-radius:0 0 0 12px}
+.dsk #shore:not(.shut) #mst{background:var(--win);border-radius:0;box-shadow:inset 1.5px 0 var(--ln),inset 0 -1px var(--hl);padding-right:calc(60px + var(--sr))}
+.dsk #day,.dsk #mst b{font-size:17px}.dsk #mst span,.dsk #mst button.tr{font-size:14.5px}.dsk #mst .mn{font-size:21px}
+.dsk .td_{display:block}.dsk #mtl #tod{display:none}.dsk #mtl #tod+#rest{margin-left:0;border-radius:9px}
+/* кнопки ліворуч угорі */
+.dsk #shore #mtl,.dsk .shut #mtl{left:14px;right:auto;top:14px;gap:8px}
+.dsk #mtl button{height:46px;min-height:46px}.dsk :is(#achB,#fullS){width:46px;padding:11px}.dsk #mtl #rest{padding:0 15px 0 12px;font-size:14.5px;gap:7px}.dsk #mtl #snd{padding:0 16px 0 12px;font-size:14.5px}
+/* «Пірнати», «Човен», «Батискаф» */
+.dsk #shore #mgo,.dsk #shore.shut #mgo,.dsk #shore.shut #mgo.two{left:18px;right:auto;bottom:18px;width:min(330px,calc(100% - var(--pw) - 36px));max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dsk #mgo>#bub{grid-column:1/3;grid-row:1;margin:0;max-height:46vh}.dsk #mgo>#dive{grid-column:1/3;grid-row:2;min-height:66px;font-size:24px}
+.dsk #mgo :is(#boatB,#subB){grid-row:3;min-height:56px;justify-content:center;padding:6px;gap:9px;font-size:16.5px}.dsk #mgo #boatB:not([hidden]):has(+#subB[hidden]){grid-column:1/3}
+/* вікно */
+.dsk #shore:not(.shut) #pn{display:flex;flex-direction:column;top:var(--sh);right:calc(-1*var(--sr));bottom:0;left:auto;height:auto;width:calc(var(--pw) + var(--sr));padding:0;background:none;border-radius:0;overflow:visible;pointer-events:none}
+.dsk #shore:not(.shut) #pn>*{pointer-events:auto}
+.dsk #shore:not(.shut) #pn header{position:absolute;top:calc(-1*var(--sh));right:calc(8px + var(--sr));height:var(--sh);padding:0;background:none;border:0}.dsk #shore #pn header>:not(#mx){display:none}
+.dsk #shore:not(.shut) #view{flex:1 1 0;background:var(--win);border:solid var(--ln);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 12px;padding:10px calc(18px + var(--sr)) 16px 18px!important}
+.dsk #shore:not(.shut) #mdet:not([hidden]){flex:0 1 auto;max-height:66%;margin:-1.5px 0 0;border:solid var(--ln);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 12px;padding:14px calc(18px + var(--sr)) 12px 18px}
+.dsk #shore:not(.shut) #view:has(+#mdet:not([hidden])){border-bottom:0;border-radius:0}.dsk #shore:not(.shut) #mdet .act{bottom:-12px;margin-bottom:-12px!important;padding-bottom:14px;gap:10px}
+/* шість кнопок меню */
+.dsk #shore.shut #pn{left:auto;right:0;bottom:18px;width:calc(var(--pw) - 18px);margin-right:18px;padding:0;display:block}.dsk #shore.shut #mst{border-radius:0 0 0 12px}
+.dsk #shore #tabs,.dsk #shore.shut #tabs{flex:none;flex-direction:row;gap:8px;padding:0;background:none;border:0}
+.dsk #shore:not(.shut) #tabs{margin-top:var(--tg);padding:0 calc(18px + var(--sr)) 18px 0}
+.dsk #shore #tabs button,.dsk #shore.shut #tabs button{flex:1 1 0;min-width:0;min-height:66px;height:66px;max-height:none;padding:6px 0;gap:4px;border:1.5px solid #4b6985;border-radius:12px;background:#16233ae8;color:#eaf3fa;box-shadow:none;font-weight:500;font-size:14px;letter-spacing:-.01em}
+.dsk #shore #tabs svg{width:27px;height:27px}.dsk #shore #tabs em{right:5px;top:5px}.dsk #shore #tabs em svg{width:11px;height:11px}
+.dsk #shore #tabs [data-tab=feed]{margin-left:10px}
+.dsk #shore #tabs button[aria-current=true]{position:relative;z-index:1;height:calc(66px + var(--tg) + 1.5px);margin-top:calc(-1*var(--tg) - 1.5px);padding-top:calc(6px + var(--tg) + 1.5px);background:var(--win);border-color:var(--ln);border-top:0;border-radius:0 0 12px 12px;color:#fff}
+.dsk #shore:has(#mdet:not([hidden])) #tabs button[aria-current=true]{background:#22344b}
+.dsk #shore:has([data-tab=finds][aria-current=true]) :is(#view,#mdet){border-bottom-left-radius:0!important}
+.dsk #shore #tabs i,.dsk.side #shore #tabs i,.dsk.side #shore:not(.shut) #tabs i{right:6px;top:6px;left:auto;min-width:20px;height:20px;border-radius:10px;font-size:12.5px}
+/* вміст: більший, щоб вікно не стояло порожнім */
+.dsk #shore .mh{min-height:50px}.dsk #shore .mh h4{font-size:16.5px}.dsk #shore .mh button{min-height:40px;padding:5px 15px;font-size:14.5px}
+.dsk #shore .qs{gap:10px;margin:6px 0 12px}.dsk #shore .qs button{min-height:60px;font-size:15px}.dsk #shore .qs small{font-size:15px;margin-top:2px}
+.dsk #shore .tg{grid-template-columns:repeat(5,1fr);gap:10px}.dsk #shore .tl{min-height:112px;padding:8px 2px 9px}.dsk #shore .tl .mi,.dsk #shore .tl .mi img{width:66px;height:66px}.dsk #shore .tl .mi .gi{width:70px;height:70px}.dsk #shore .tl b{font-size:15.5px}.dsk #shore .tl em{right:7px;top:7px}.dsk #shore .tl em.fr{right:auto;left:7px}.dsk #shore .tl em svg{width:18px;height:18px}
+.dsk #shore .tl.ac{min-height:124px}.dsk #shore .tl.ac b{font-size:13px}.dsk #shore .tl.busy b{font-size:13px}
+.dsk #shore .cw{min-height:72px;padding:9px 13px;gap:12px}.dsk #shore .cw .face{width:42px;height:42px;font-size:19px}.dsk #shore .cw b{font-size:16.5px}.dsk #shore .cw small{font-size:14px}
+.dsk #shore :is(.lim,.rk,.note){font-size:15px!important}.dsk #shore .lim button{min-height:42px;width:52px}
+.dsk #mdet .mi,.dsk #mdet .mi img{width:58px;height:58px}.dsk #mdet .mt b{font-size:19px}.dsk #mdet .mt small{font-size:14.5px}
+.dsk #mdet .spec{grid-template-columns:1fr 1fr;column-gap:26px;font-size:15px;margin-top:8px}.dsk #mdet .spec>div{padding:5px 0}.dsk #mdet .spec :is(.wr,.w){grid-column:1/-1}.dsk #mdet .spec>div:nth-last-child(2):nth-child(odd){border-bottom:0}
+.dsk #mdet .act button,.dsk .mr .act button{min-height:56px;font-size:16.5px}.dsk #mdet .act small,.dsk .mr .act small{font-size:14px}
+.dsk #shore .mr .mt b{font-size:17px}.dsk #shore .mr .mt small,.dsk #shore .mo{font-size:14.5px}
+.dsk .chips{flex-wrap:wrap;gap:8px;margin-bottom:14px}.dsk .chips button{min-height:44px;padding:0 15px;font-size:15px}
+.dsk #shore .pcs{grid-template-columns:1fr 1fr;gap:12px}
+.dsk #shore .pc{display:grid;grid-template:auto auto 1fr auto/84px minmax(0,1fr);gap:0 13px;padding:12px;text-align:left}
+.dsk #shore .pc .mi{grid-area:1/1/4/2;align-self:center;margin:0}.dsk #shore .pc .mi,.dsk #shore .pc .mi img{width:84px;height:84px}
+.dsk #shore .pc h5{grid-column:2;min-height:0;display:block;font-size:16.5px}.dsk #shore .pc p{grid-column:2;margin-top:3px;font-size:14px}.dsk #shore .pc>small{grid-column:2;margin:3px 0 0;font-size:13.5px}
+.dsk #shore .pc :is(button,.ok){grid-column:1/3;min-height:46px;margin-top:10px;font-size:15px}.dsk #shore .pc button{flex-direction:row;gap:10px}.dsk #shore .pc button em{font-size:17px}
+.dsk #shore .loc{gap:18px;grid-template-columns:1fr 1fr}.dsk #shore .loc.one{grid-template-columns:1fr}.dsk #shore .loc figure{min-height:270px}.dsk #shore .loc figcaption{padding:60px 18px 18px}.dsk .loc figcaption b{font-size:27px}.dsk .loc figcaption span{font-size:15.5px}
+.dsk .lf dl>div{font-size:16px;padding:10px 0}.dsk .lf h5{font-size:16.5px;margin:18px 0 10px}.dsk .lf h5 span{font-size:14px}.dsk .lf>p{font-size:14.5px}.dsk .fi{gap:8px}.dsk .lga{gap:10px}.dsk .lga button{min-height:58px}.dsk .lga .go{font-size:21px}
+.dsk .rnw{padding:16px 18px}.dsk .rnw p{font-size:15.5px}
+.dsk .sg3{gap:10px}.dsk .sg3 button{min-height:58px!important;font-size:15px!important}.dsk .sg3 small{font-size:14.5px}
+.dsk #shore .ach{grid-template-columns:1fr;gap:10px}.dsk .ach li{padding:11px 16px 11px 11px;gap:14px}.dsk .ach .mi{width:62px;height:62px}.dsk .ach img{width:52px;height:52px}.dsk .ach b{font-size:17px}.dsk .ach div>span{font-size:14.5px}.dsk .ach small{font-size:13.5px}.dsk .ach em{font-size:14.5px}
+.dsk #shore #push{top:62px;right:0;left:auto}
+/* картка локації на всю висоту вікна; рядки з картами й чутками */
+.dsk #shore #view:has(>.loc){display:flex;flex-direction:column}.dsk #view>.chips{flex:none}.dsk #view>.loc{flex:1 0 auto;max-height:640px}.dsk #shore .note.end{display:none}
+.dsk #shore .row{padding:14px 16px;gap:4px 14px;grid-template-columns:66px minmax(0,1fr)}.dsk #shore .row>:is(img,svg){width:66px;height:66px}.dsk #shore .row h3{font-size:18px}.dsk #shore .row p{font-size:15px}.dsk #shore .row .act{margin-top:9px;gap:10px}.dsk #shore .row .act button{min-height:56px;font-size:16.5px}.dsk #shore .row .act small{font-size:14px}
+/* заставка */
+.dsk #title{--lw:min(440px,42%);justify-content:center;gap:16px;padding-left:calc(7% + var(--sl))}.dsk #logo{width:100%}.dsk #title h1{width:var(--lw)}.dsk #title p{font-size:20px}
+.dsk #start{width:min(var(--lw),360px);margin-left:calc((var(--lw) - min(var(--lw),360px))/2);min-height:74px;font-size:26px}.dsk #start small{font-size:15px}
+.dsk #title .full{position:absolute;top:calc(18px + var(--st));right:calc(18px + var(--sr));margin:0!important;transform:none!important;min-height:46px;padding:0 16px 0 12px;display:flex;align-items:center;gap:8px;background:none;--e:transparent;--f:#16233ad9;font:600 14.5px/1 Onest,sans-serif}.dsk #title .full svg{display:block;margin:0}.dsk #title .full:not(.setB){right:calc(196px + var(--sr))}
+/* під водою: прилади трохи більші */
+.dsk #gauge{left:12px;top:12px;width:236px;height:108px}.dsk #miniB{right:12px;top:12px;width:116px;height:116px}
+.dsk #hud:not(.subm) #rec{top:136px;right:12px;width:116px;height:42px}.dsk #hud #ashore{top:136px;right:12px;width:116px;min-height:42px;font-size:15px}.dsk #hud.cam:not(.subm) #ashore{top:186px}
+.dsk #hud :is(#fullH,#setH){top:128px;height:44px}.dsk #fullH{left:12px;width:44px}.dsk #setH{left:64px}.dsk .sail :is(#fullH,#setH){top:136px!important}.dsk .sail #fullH{left:auto;right:12px}.dsk .sail #setH{left:auto;right:64px}
+.dsk #hud.subm.cam #ashore{top:136px}.dsk #hud.subm #rec{top:12px;right:138px;width:74px;height:46px}.dsk #hud.subm #vf{top:66px;right:138px}.dsk #hud:not(.subm) #vf{top:12px;right:138px}
+.dsk #nav{left:12px;top:12px;width:250px;padding:11px 20px 12px 15px}.dsk #nav b{font-size:18px}.dsk #nav span{font-size:14.5px}.dsk #echo{height:96px}.dsk #helm{width:200px;right:16px;bottom:16px;gap:10px}.dsk #helm button{min-height:50px;font-size:16px}.dsk #helm .go{min-height:60px;font-size:20px}
+.dsk #take{min-height:52px;font-size:16.5px;padding:8px 20px}.dsk #hint{font-size:17px}
+/* майстерня */
+.dsk #work header{padding:20px 22px 40px}.dsk #work header h2{font-size:23px}.dsk #work header p{font-size:16.5px}.dsk #wkX{min-height:46px;padding:8px 20px;font-size:15.5px}
+.dsk #work footer{padding:40px max(20px,calc(50% - 460px)) calc(24px + var(--sb));display:grid;grid-template-columns:1fr auto;gap:8px 22px;align-items:center}.dsk #wkH{margin:0;text-align:left;font-size:17px;line-height:1.35;min-height:0}.dsk #work .bar{grid-column:1}.dsk #work .act{grid-column:2;grid-row:1/3;margin:0;gap:10px;min-width:180px}.dsk #work .act button{flex:1 0 auto;min-height:62px;padding:8px 22px;font-size:17px}.dsk #work .act small{font-size:14px}
+/* батискаф: ліворуч він сам і «Зануритися», праворуч покращення */
+.dsk #dock>div{width:min(100%,980px);height:min(100%,600px);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.2fr)}.dsk #dock header{grid-column:1/3;padding:13px 18px}.dsk #dock header h2{font-size:21px}.dsk #dock header p{font-size:15px}.dsk #dkX{min-height:44px;padding:8px 18px}
+.dsk #dkM{grid-area:2/1/3/2;display:flex;flex-direction:column}.dsk #dkC{height:auto;flex:1;min-height:0}.dsk #dkS{align-self:stretch;padding:6px 18px 10px}.dsk #dkS .spec{font-size:15.5px}.dsk #dkS .spec>div{padding:6px 0}
+.dsk #dkV{grid-area:2/2/4/3;padding:16px 18px 10px}.dsk #dkF{grid-area:3/1/4/2;border:0;background:#0b2c49;padding:8px 16px 16px}.dsk #dkF .go{min-height:66px;font-size:21px}.dsk #dkF small{font-size:14px}
+.dsk #dkV .tg{grid-template-columns:repeat(4,1fr);gap:10px}.dsk #dkV .tl{min-height:108px}.dsk #dkV .tl .mi,.dsk #dkV .tl .mi :is(img,.gi){width:64px;height:64px}.dsk #dkV .tl b{font-size:14.5px}.dsk .dkd{padding-top:16px}.dsk .dkd>b{font-size:20px}.dsk .dkd>small{font-size:15px}.dsk .dkd .spec{font-size:15.5px}.dsk .dkd .spec>div{padding:7px 0}.dsk .dkd .act{margin-top:16px}.dsk .dkd .act button{min-height:58px;font-size:16.5px}
+/* музей */
+.dsk #mus{grid-template-columns:minmax(0,1fr) min(calc(620px*var(--uz,1)),46%)}
+.dsk #muw{padding:16px 18px}.dsk #muw p,.dsk #muw li{font-size:16px}.dsk #muf{padding:12px 18px 14px}.dsk #muf button{min-height:58px;font-size:16.5px}.dsk #mun button{min-height:66px;font-size:14px}.dsk #mun svg{width:27px;height:27px}.dsk #mun span{font-size:14px}
+.dsk #muw .tg{grid-template-columns:repeat(5,1fr);gap:10px}.dsk #muw .tl{min-height:128px;padding:9px 3px}.dsk #muw .tl .mi,.dsk #muw .tl .mi :is(img,.gi){width:62px;height:62px}.dsk #muw .tl b{font-size:13px;letter-spacing:0}.dsk #muw .tl small{font-size:12.5px}.dsk #mus h3{font-size:21px}.dsk #mus h4{font-size:16.5px}.dsk #muw :is(.nt_,.tip,.st_ li,.fa p,.fa q,.gc p){font-size:15px}.dsk .gc b{font-size:17px}.dsk .gc button{min-height:56px;font-size:15.5px}
+/* мишка */
+@media(hover:hover){.dsk #shore #tabs button:not([aria-current=true]):hover{background:#22395a;border-color:#6f9cc0}.dsk #shore :is(.tl,.cw,.chips button):hover{filter:brightness(1.14)}.dsk :is(#dive,#start,#mgo button,#mtl button,.act button,.lga button,.pc button):not(:disabled):hover{filter:brightness(1.09)}}
+/* вузьке вікно браузера: «Налаштування» значком, щоб кнопки не заходили під смужку */
+@media(max-width:1000px){.dsk #shore #mst{gap:8px}.dsk #mst .td_ small{display:none}.dsk #mst .mn{font-size:17px}.dsk .lf dl>div{font-size:14px;gap:6px}.dsk .df i{flex:none;width:7px;height:7px}.dsk .lf h5{font-size:14px}.dsk .lf h5 span{font-size:12.5px}.dsk #shore .pcs{gap:8px}.dsk #shore .pc{grid-template-columns:56px minmax(0,1fr);gap:0 8px;padding:9px}.dsk #shore .pc .mi,.dsk #shore .pc .mi img{width:56px;height:56px}.dsk #shore .pc h5{font-size:14.5px;overflow-wrap:anywhere}.dsk #shore .pc :is(p,small){font-size:12.5px!important}.dsk #shore .pc button{gap:6px;padding:4px;font-size:13px}.dsk #shore .pc button em{font-size:14.5px}.dsk #mtl #snd{width:46px;padding:11px}.dsk #mtl #snd span{display:none}.dsk #shore #tabs button,.dsk #shore.shut #tabs button{font-size:12px;letter-spacing:-.03em}.dsk #shore #tabs,.dsk #shore.shut #tabs{gap:5px}}
+
+/* права */
+#title .cr_{position:absolute;right:calc(16px + var(--sr));bottom:calc(8px + var(--sb));margin:0;font-size:11.5px;color:#dbe8f4;opacity:.8;text-shadow:0 1px 5px #0a1626}html:not(.short):not(.dsk) #title .cr_{position:static;width:100%;text-align:center;margin:0 0 -8px}.dsk #title .cr_{font-size:13px}#set .cr_{margin:18px 0 2px;font-size:12.5px;color:var(--dim);text-align:center}

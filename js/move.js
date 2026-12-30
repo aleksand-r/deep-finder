@@ -52,8 +52,5 @@ function put(){if(!got)return;const s={...got.s,ts:Date.now()};
  say('mvS2','Перенесено. Запускаю гру…','ok');location.reload()}
 $('movX').onclick=close;$('mov').onclick=e=>{if(e.target==$('mov'))close()};
 addEventListener('keydown',e=>{if($('mov').hidden)return;if(e.code=='Escape')close();if(e.target.tagName!='BUTTON'||e.code!='Enter'&&e.code!='Space')e.stopImmediatePropagation()},true);
-// на iPhone у браузері: як поставити гру на екран «Додому», у налаштуваннях, а не на титулі
-const framed=(()=>{try{return window.top!==window.self}catch(e){return true}})();
-if(!inClaude){if(SCR.ios&&!SCR.app&&!framed){$('inst').hidden=false;const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;$('inst').innerHTML=`<b>Щоб грати без смуг браузера</b><ol><li>Торкнись ${ic('M4 6h16M4 12h16M4 18h10')} ліворуч від адреси сайту. Якщо її там немає, шукай •••.</li><li>«Поширити» ${ic('M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2')}</li><li>«На Початковий екран», «Додати»</li></ol>Гра з іконки зберігається окремо, тож візьми з собою код збереження.`}
- if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+if(!inClaude){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
 return{open,close,pack,short,unpack}})();
