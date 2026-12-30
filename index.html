@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts/fonts.css?v=70fff15e">
 <link rel="stylesheet" href="style.css?v=5f33f811">
-<link rel="stylesheet" href="new.css?v=d4d05f7e"></head><body>
+<link rel="stylesheet" href="new.css?v=2a4fe742"></head><body>
 <canvas id="c" aria-label="Підводний світ річки"></canvas>
 <div id="mask"></div><div id="cold"></div><div id="dark"></div><div id="flash"></div>
 
@@ -70,9 +70,11 @@
   <footer><p id="wkH" role="status"></p><div class="bar" id="wkB"><i></i></div><div class="act" id="wkA"></div></footer>
 </section>
 
+<div id="np" hidden></div>
+
 <section id="shore" class="shut" hidden>
   <div id="mst"></div>
-  <div id="mtl"><button id="tod"></button><button id="achB" aria-label="Досягнення й колекції"></button><button id="snd" aria-label="Налаштування й підказки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.700a3.300 3.300 0 100 6.600 3.300 3.300 0 000-6.600z"/><path d="M19.200 13.300l1.900 1.500-1.900 3.300-2.300-.900a7.600 7.600 0 01-2.200 1.300l-.400 2.400h-3.800l-.400-2.400a7.600 7.600 0 01-2.200-1.300l-2.300.900-1.900-3.300 1.900-1.500a7.600 7.600 0 010-2.600L3.700 9.200l1.900-3.300 2.300.900a7.600 7.600 0 012.200-1.300l.400-2.400h3.800l.400 2.400a7.600 7.600 0 012.200 1.300l2.300-.900 1.900 3.300-1.900 1.500a7.600 7.600 0 010 2.600z"/></svg><span>Налаштування</span></button><button class="full" id="fullS" aria-label="На весь екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div id="mtl"><div id="tod" role="status"></div><button id="rest" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 3.500 6.500 3.500 9S8 16 8 21M16 3c0 5-3.500 6.500-3.500 9s3.500 4 3.500 9"/></svg><span>Відпочити</span></button><button id="achB" aria-label="Досягнення й колекції"></button><button id="snd" aria-label="Налаштування й підказки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.700a3.300 3.300 0 100 6.600 3.300 3.300 0 000-6.600z"/><path d="M19.200 13.300l1.900 1.500-1.900 3.300-2.300-.900a7.600 7.600 0 01-2.200 1.300l-.400 2.400h-3.800l-.400-2.400a7.600 7.600 0 01-2.200-1.300l-2.300.900-1.900-3.300 1.900-1.500a7.600 7.600 0 010-2.600L3.700 9.200l1.900-3.300 2.300.900a7.600 7.600 0 012.200-1.300l.400-2.400h3.800l.400 2.400a7.600 7.600 0 012.200 1.300l2.300-.900 1.900 3.300-1.900 1.500a7.600 7.600 0 010 2.600z"/></svg><span>Налаштування</span></button><button class="full" id="fullS" aria-label="На весь екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div id="mgo"><div id="bub" class="said" hidden></div><button id="dive" class="go">Пірнати</button><button id="boatB" aria-label="Вийти в море човном"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14h20l-3 6H6zM11 14V3l7 8h-7"/></svg><span>Човен</span></button><button id="subB" aria-label="Батискаф: стан, покращення, занурення" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h7a6 6 0 010 12H8a6 6 0 010-12zM10 7V4h4M20.500 10l2-2M20.500 16l2 2M5 21.500h12"/><circle cx="8.500" cy="13" r="2.600"/></svg><span>Батискаф</span></button></div>
   <button id="push" role="status"></button>
   <div id="pn">
@@ -90,8 +92,8 @@
 <button id="back" aria-label="Назад" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
 <script src="js/screen.js?v=727cdf91"></script>
 <script src="vendor/three.min.js?v=7b1c5d75"></script>
-<script src="js/data.js?v=fe98221e"></script>
-<script src="js/data2.js?v=6847ebce"></script>
+<script src="js/data.js?v=55b07bc3"></script>
+<script src="js/data2.js?v=5cccaa2c"></script>
 <script src="js/tex.js?v=b5de4614"></script>
 <script src="js/items-tex.js?v=c2fa1588"></script>
 <script src="js/world.js?v=ef1d9395"></script>
@@ -101,7 +103,7 @@
 <script src="js/items3.js?v=d074f8f9"></script>
 <script src="js/items4.js?v=8246f8bf"></script>
 <script src="js/items5.js?v=7c2bcb5a"></script>
-<script src="js/crates.js?v=d4732806"></script>
+<script src="js/crates.js?v=27218bb8"></script>
 <script src="js/tidy.js?v=2926c075"></script>
 <script src="js/shard.js?v=d9244155"></script>
 <script src="js/solid.js?v=1b4966c8"></script>
@@ -111,7 +113,7 @@
 <script src="js/lake.js?v=08d2c3fe"></script>
 <script src="js/sea.js?v=93723415"></script>
 <script src="js/bed.js?v=578c46d2"></script>
-<script src="js/sky.js?v=cbf6b37d"></script>
+<script src="js/sky.js?v=74d6291c"></script>
 <script src="js/boat.js?v=7597c188"></script>
 <script src="js/sites.js?v=1802a4aa"></script>
 <script src="js/deep.js?v=31a26085"></script>
@@ -123,30 +125,31 @@
 <script src="js/map.js?v=ee822a76"></script>
 <script src="js/shade.js?v=25dab7cd"></script>
 <script src="js/post.js?v=ce67244f"></script>
-<script src="js/gram-data.js?v=72992521"></script>
-<script src="js/gram.js?v=a75dc0da"></script>
-<script src="js/feed.js?v=6bfe6bf4"></script>
+<script src="js/gram-data.js?v=d89c6104"></script>
+<script src="js/rep.js?v=5508b6b7"></script>
+<script src="js/gram.js?v=7d6cd36d"></script>
+<script src="js/feed.js?v=5dae1b51"></script>
 <script src="js/trip.js?v=044a90b3"></script>
 <script src="js/film.js?v=3dd05adb"></script>
 <script src="js/tools.js?v=fb6227aa"></script><script src="js/work.js?v=d3140105"></script>
 <script src="js/frail.js?v=8b8beb98"></script>
 <script src="js/uniq.js?v=93f28eff"></script>
-<script src="js/finds.js?v=306741ab"></script>
-<script src="js/crew.js?v=6c995754"></script>
-<script src="js/mus.js?v=f084faa3"></script>
-<script src="js/market.js?v=4b88ece2"></script>
+<script src="js/finds.js?v=296266d3"></script>
+<script src="js/crew.js?v=1f9c06c2"></script>
+<script src="js/mus.js?v=0269e267"></script>
+<script src="js/market.js?v=925986ac"></script>
 <script src="js/folk.js?v=0d1c10bf"></script>
 <script src="js/mus3d.js?v=c50cb6b9"></script>
 <script src="js/sub.js?v=78d5da46"></script>
-<script src="js/gram-ui.js?v=f9180fd9"></script>
-<script src="js/mus-ui.js?v=ff56e396"></script>
+<script src="js/gram-ui.js?v=8afe344f"></script>
+<script src="js/mus-ui.js?v=48e66c2a"></script>
 <script src="js/sound.js?v=6c345eb5"></script>
-<script src="js/start.js?v=0bf3f69b"></script>
-<script src="js/ach.js?v=1d42ce4d"></script>
-<script src="js/raise.js?v=ca55a4dd"></script>
+<script src="js/start.js?v=d9b16ded"></script>
+<script src="js/ach.js?v=4955b3d8"></script>
+<script src="js/raise.js?v=90e5db02"></script>
 <script src="js/cards.js?v=623e4fcc"></script>
-<script src="js/game.js?v=b64a1360"></script>
+<script src="js/game.js?v=6fca542f"></script>
 <script src="js/title.js?v=080514a3"></script>
 <script src="js/zip.js?v=1e369e6c"></script>
-<script src="js/move.js?v=13a1bfdf"></script>
+<script src="js/move.js?v=3b05496c"></script>
 </body></html>

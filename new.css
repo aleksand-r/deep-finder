@@ -187,7 +187,7 @@
 #mtl #achB.on{--f:#2b4c6b;--e:var(--water)}.mh:has(.sg3){align-items:stretch;margin-bottom:6px}.mh:has(.sg3)>.flat{min-height:46px;height:auto}
 /* червоні кружечки: завжди всередині кнопки, у її лівому верхньому куті */
 #achB.nw:after{left:5px;right:auto;top:5px;box-shadow:0 0 0 1.5px #16233a}
-#shore #tabs i,.side #shore #tabs i,.short.side #shore #tabs i,.hz #shore #tabs i,.side #shore:not(.shut) #tabs i{left:5px;right:auto;top:5px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;font:700 11px/1 Onest,sans-serif;letter-spacing:0}
+#shore #tabs i,.side #shore #tabs i,.short.side #shore #tabs i,.hz #shore #tabs i,.side #shore:not(.shut) #tabs i{left:auto;right:5px;top:5px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;font:700 11px/1 Onest,sans-serif;letter-spacing:0}
 /* час доби: кнопка не міняє ширини, коли міняється напис */
 #mtl #tod{width:78px;padding:0 6px 0 12px;flex:none}
 /* миття: поверни річ */
@@ -203,5 +203,35 @@ html:not(.short) #title .full{margin-left:calc(var(--lw)/2);transform:translateX
 /* три кнопки під річчю на вузькому екрані: перша на весь рядок, щоб суми й ризик не обрізались */
 @media(max-width:560px){html:not(.short) #work .act{flex-wrap:wrap}html:not(.short) #work .act button:first-child:nth-last-child(3){flex:1 0 100%}}
 /* картка «Повернути чи продати?» */
-#card>div:has(.ways){width:min(100%,560px)}#card .ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 16px 0;text-align:left}.ways section{padding:11px 12px 12px;border-radius:10px;background:#0d1b2e;border-top:4px solid #dff1fb}.ways .ws{border-color:var(--sun)}.ways h3{margin:0 0 7px;font:800 17px/1.1 var(--num);color:#dff1fb}.ways .ws h3{color:var(--sun)}.ways ul{margin:0;padding:0;list-style:none}.ways li{font:400 14px/1.35 Onest,sans-serif;color:#d3e1ed;text-wrap:pretty}.ways li+li{margin-top:6px}.ways b{color:#fff;font-weight:700}
-.short #card>div:has(.ways){width:min(100%,640px);padding-bottom:14px}.short #card>div:has(.ways) .act{margin-top:12px}
+
+/* ---------- репутація: шкала, значок, картка позначки, «Відпочити», сцена з Паном Ніхто ---------- */
+:root{--gd:#ff8a7c;--pt:#c3a4e6}
+.tr.p svg,.hr.p svg,.tcn.p svg{fill:var(--pt)!important}.tr.o svg,.hr.o svg,.tcn.o svg{fill:#9fb4c8!important}
+.rsc{padding:0 14px}.rst_{position:relative;height:8px;margin:46px 26px 50px;border-radius:5px;background:linear-gradient(90deg,#8f62c9,#4c3a72 34%,#33455c 50%,#7d4a50 66%,#ff7d6c)}
+.rst_ span{position:absolute;top:50%;width:0;height:0}.rst_ span:before{content:"";position:absolute;left:-2px;top:-8px;width:4px;height:16px;border-radius:2px;background:#6f8398}.rst_ .y:before{background:#fff}
+.rst_ b{position:absolute;left:0;transform:translateX(-50%);width:max-content;max-width:98px;font:600 12.500px/1.15 Onest,sans-serif;text-align:center;color:#8fa4b8}.rst_ .y b{color:#fff}.rst_ .u b{bottom:16px}.rst_ .d b{top:19px}.rst_ .f b{transform:translateX(-26px);text-align:left}.rst_ .l b{transform:translateX(calc(-100% + 26px));text-align:right}
+.rst_ i{position:absolute;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px #0d1b2e}.rst_ i svg{width:19px;height:19px;fill:#6f8398!important;stroke:none!important}.rst_ i.c svg{fill:#ef5b4b!important}.rst_ i.p svg{fill:#7646b8!important}
+.rz{padding:16px 0 0}.rz>b{display:block;text-align:center;font:800 27px/1.1 var(--num);color:#fff}.rz>.c{color:var(--gd)}.rz>.p{color:var(--pt)}.rzl{display:flex;justify-content:space-between;margin:-7px 14px 0;font:700 14px/1 var(--num)}.rzl span:first-child{color:var(--pt)}.rzl span:last-child{color:var(--gd)}.rz .rst_{margin-bottom:58px}
+.rcs .tl_ li b{flex-basis:32px}.rcs .tl_ em{display:block;font-style:normal;font-weight:700}.rcs .tl_ svg{display:none}#gram .rcs .gd{color:var(--gd)}#gram .rcs .bd{color:var(--pt)}.tm .pt svg,.tm .pt b{color:var(--pt)}.tm .pt svg{fill:var(--pt)!important;stroke:none!important}
+@media(min-width:620px){.rcs{display:grid;grid-template-columns:1fr 1fr}}
+#gram .foot p{margin:0 0 8px}
+.lvh{display:grid;place-items:center;height:104px;border-radius:14px 14px 0 0;background:#3b2530}.lvh.p{background:#2a2048}.lvh svg{width:60px;height:60px;fill:var(--gd)}.lvh.p svg{fill:var(--pt)}#card h2 small.c{color:var(--gd)}#card h2 small.p{color:var(--pt)}#card .rsc{margin-top:2px}#card .rst_{margin-top:42px}
+.short #card>div:has(.lvh){width:min(100%,600px);padding-bottom:12px}.short .lvh{height:56px}.short .lvh svg{width:36px;height:36px}.short #card .rst_{margin:48px 26px 36px}
+#mtl #tod{display:grid;align-content:center;width:auto;min-width:66px;height:40px;padding:0 4px 0 12px;pointer-events:none;background:#16233ad9;border-radius:8px 0 0 8px;color:#fff}#mtl #tod+#rest{margin-left:-6px}
+#mtl #rest{display:flex;align-items:center;gap:5px;padding:0 11px 0 9px;border-radius:0 8px 8px 0;background:#24405f;clip-path:none;font:600 13px/1 Onest,sans-serif;color:#fff;white-space:nowrap}#mtl #rest:before{display:none}#mtl #rest[hidden]{display:none}#rest svg{width:18px;height:18px;fill:none;stroke:#8fd6fa;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#mtl #tod:has(+#rest[hidden]){border-radius:8px;padding-right:12px}
+.spec .nt_,.sp .nt_{color:var(--pt)}
+#np{position:fixed;inset:0;z-index:13;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#231b47ee,#05070ffa 75%);padding:calc(12px + var(--st)) calc(12px + var(--sr)) calc(12px + var(--sb)) calc(12px + var(--sl));animation:npin .45s ease-out}#np[hidden]{display:none}@keyframes npin{from{opacity:0}}
+#np>div{position:relative;width:min(100%,430px);max-height:100%;overflow:auto;display:grid;gap:12px}#np>div>svg{width:132px;height:132px;margin:0 auto -14px}#np .b{fill:#2a2150}#np .c{fill:#3d2f70}#np .f{fill:#0a0815}#np .h{fill:#4b3a85}#np .e{stroke:#c3a4e6;stroke-width:3.500;stroke-linecap:round}
+#np .npm{padding:12px 16px 14px;border-radius:16px 16px 16px 4px;background:#33274a;font:400 17px/1.4 Onest,sans-serif;color:#efe6fb}#np p{margin:0}#np #npT{font-weight:700;font-size:21px;margin-bottom:3px}#np small{display:block;font-size:13px;line-height:1.3;color:#c3a4e6}
+#np .npi{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:12px;background:#131d2d}#np .npi img{width:58px;height:58px;object-fit:contain}#np .npi span{flex:1;min-width:0}#np .npi b{display:block;font:700 16px/1.2 Onest,sans-serif;color:#fff}#np .npi small{color:#a9bccd}#np .npi em{font:800 21px/1 var(--num);color:var(--sun);white-space:nowrap}
+#np .act{display:grid;grid-template-columns:1fr 1fr;gap:9px}#np .act button{min-height:58px;padding:8px 10px;clip-path:none;border-radius:10px;font-size:16px}#np .act button:before{display:none}#np .act .sell{background:#6b45ad;color:#fff}#np .act small{color:inherit;opacity:.9;margin-top:3px}
+.short #np>div{width:min(100%,640px);grid-template-columns:120px 1fr;gap:10px 14px}.short #np>div>svg{width:120px;height:120px;margin:0;grid-row:1/3}.short #np .act{grid-column:1/3}
+.tl em.dl_ svg{fill:var(--pt)}.tl:has(.dl_)>b{color:var(--pt)}
+.rst_ .f b,.rst_ .l b{max-width:62px}
+/* сповіщення: на кубку зліва (там зрізаний кут), на решті кнопок справа вгорі, не виходячи за край */
+.ap i{right:4px;top:4px}
+/* горизонтальний телефон: час і погода у верхній смузі, щоб кнопки ліворуч не впиралися в неї */
+.td_{display:none}.short.side .td_{display:block}.short.side #mtl #tod{display:none}.short.side #mtl #tod+#rest{margin-left:0;border-radius:8px}.short.side #mst{gap:10px}
+@media(max-width:700px){.short.side .td_ small{display:none}.short.side #mst{gap:7px}}
+@media(max-width:700px){.short.side #mtl{gap:4px}.short.side #mtl button{width:36px;padding:7px}.short.side #mtl #rest{width:auto;padding:0 7px 0 6px;gap:4px}}
+@media(max-width:350px){#pn header{gap:6px;padding-right:14px}#money{font-size:15px}}

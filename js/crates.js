@@ -67,10 +67,15 @@ const SH=3.5,HO=.65,Y=6,s0=()=>WORK.room(),fx=new T.Group(),c=new T.PerspectiveC
 const add={transparent:true,depthWrite:false,blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,side:T.DoubleSide};
 let fan,halo,spark,core,lamp,SP=[];
 function build(){made=true;
- // клинці світла, що б'ють із щілини під кришкою
- const N=26,P=[],E=[];for(let i=0;i<N;i++){const u=(i+.5)/N*2-1,a=PI/2-u*1.45+(hash(i,1)-.5)*.35,w=.03+.05*hash(i,2),l=1+1.1*hash(i,3),x=u*.5;for(const[q,v]of[[-w*.25,0],[w*.25,0],[w,1],[-w*.25,0],[w,1],[-w,1]]){P.push(x,q,0);E.push(a,v*l,i,v)}}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('e',new T.Float32BufferAttribute(E,4));
- fan=new T.Mesh(g,new T.ShaderMaterial({...add,uniforms:{uT:{value:0},k:{value:0},w:{value:1},c:{value:new T.Color()}},vertexShader:'attribute vec4 e;uniform float uT,k,w;varying float v,f;void main(){v=e.w;f=.62+.38*sin(uT*(3.+mod(e.z,5.))+e.z*2.4);vec2 d=vec2(cos(e.x),sin(e.x)),n=vec2(-d.y,d.x);vec2 p=vec2(position.x*w,0.)+d*e.y*(.25+.75*min(1.,k))+n*position.y*(1.+e.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,0.,1.);}',fragmentShader:'uniform float k;uniform vec3 c;varying float v,f;void main(){gl_FragColor=vec4(c*k*f*pow(1.-v,1.7)*.55,1.);}'}));
+ // промені й світна лінія виходять із щілини по всьому периметру (перед, боки, зад) і повертаються разом зі скринею.
+ // e: місце на периметрі в частках половини ширини й глибини (x,z), номер променя, 0 біля щілини й 1 на кінці; d: куди б'є; o: зсув уздовж щілини; b: 1 для світної лінії
+ const P=[],E=[],D=[],O=[],B=[],put=(x,z,d,o,i,v,l)=>{P.push(0,0,0);E.push(x,z,i,v);D.push(...d);O.push(...o);B.push(l)};let n=0;
+ const ray=(x,z,nx,nz)=>{const i=n++,s=(hash(i,1)-.5)*.75,dn=hash(i,4)<.26,th=dn?-.18-.5*hash(i,5):.12+.95*hash(i,5),l=(dn?.32:1)*(.55+.75*hash(i,3)),w=.022+.035*hash(i,2),tx=-nz,tz=nx,c=Math.cos(th)*l,d=[(nx+tx*s)*c,Math.sin(th)*l,(nz+tz*s)*c],q=(m)=>[tx*w*m,0,tz*w*m];
+  for(const[m,v]of[[-.3,0],[.3,0],[1.6,1],[-.3,0],[1.6,1],[-1.6,1]])put(x,z,d,q(m),i,v,0)};
+ const side=(N,f,nx,nz)=>{for(let i=0;i<N;i++){const u=((i+.5+(hash(n,6)-.5)*.6)/N)*2-1;ray(nx||u,nz||u,nx,nz)}};side(15,0,0,1);side(9,0,1,0);side(9,0,-1,0);side(13,0,0,-1);for(const x of[-1,1])for(const z of[-1,1])for(let i=0;i<2;i++)ray(x,z,x*.707,z*.707);
+ for(const[x1,z1,x2,z2]of[[-1,1,1,1],[1,1,1,-1],[1,-1,-1,-1],[-1,-1,-1,1]])for(const[x,z,v]of[[x1,z1,-1],[x2,z2,-1],[x2,z2,1],[x1,z1,-1],[x2,z2,1],[x1,z1,1]])put(x,z,[0,v*.045,0],[0,0,0],0,v,1);
+ const g=new T.BufferGeometry();for(const[q,L,m]of[['position',P,3],['e',E,4],['d',D,3],['o',O,3],['b',B,1]])g.setAttribute(q,new T.Float32BufferAttribute(L,m));
+ fan=new T.Mesh(g,new T.ShaderMaterial({...add,uniforms:{uT:{value:0},k:{value:0},w:{value:new T.Vector2(1,1)},c:{value:new T.Color()}},vertexShader:'attribute vec4 e;attribute vec3 d,o;attribute float b;uniform float uT,k;uniform vec2 w;varying float v,f,s;void main(){v=e.w;s=b;f=.62+.38*sin(uT*(3.+mod(e.z,5.))+e.z*2.4);vec3 p=vec3(e.x*w.x,0.,e.y*w.y)+o+(b>.5?d:d*e.w*(.25+.75*min(1.,k)));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',fragmentShader:'uniform float k;uniform vec3 c;varying float v,f,s;void main(){float a=abs(v);gl_FragColor=vec4(s>.5?(c*pow(1.-a,2.2)*.9+vec3(1.,.95,.85)*smoothstep(.22,.06,a)*.9)*min(1.4,k*1.5):c*k*f*pow(1.-v,1.6)*.62,1.);}'}));fan.frustumCulled=false;
  halo=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({...add,uniforms:{uT:{value:0},k:{value:0},r:{value:0},c:{value:new T.Color()}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float uT,k,r;uniform vec3 c;varying vec2 v;void main(){float d=length(v),a=atan(v.y,v.x),q=.5+.5*sin(a*9.+uT*.5),p=.5+.5*sin(a*14.-uT*.33+1.);float ray=pow(q,3.)*.7+pow(p,4.)*.5,f=pow(max(0.,1.-d),2.);gl_FragColor=vec4(c*k*(f*.75+ray*r*f*.9),1.);}'}));
  // світло всередині видно крізь щілину й коли кришка підстрибує
  core=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshBasicMaterial({color:'#000'}));
@@ -84,7 +89,7 @@ const part_=(k,lid)=>{const g=GEO[k],n=CRATEG[k].n,v=g.parts.slice(0,n).reduce((
 function open(k,o){if(!made)build();const S_=s0(),G=CRATEG[k];if(!G.base){G.base=part_(k,0);G.lid=part_(k,1)}const b=new T.Mesh(G.base,IM),lid=new T.Mesh(G.lid,IM),g=new T.Group(),pv=new T.Group();lid.position.set(0,-G.top,G.d/2);pv.position.set(0,G.top,-G.d/2);pv.add(lid);g.add(b,pv);g.scale.setScalar(SC*.5/G.w*.56);const W=g.scale.x;g.position.set(0,Y-1.54,-.35);
  const M=mount(o.item,IM);M.p.scale.setScalar(.62/M.q);M.p.visible=false;S_.s.add(g,M.p,fx);
  A={k,o,g,pv,M,G,W,q0:M.p.quaternion.clone(),t:0,st:0,beat:0,lv:V(),la:V(),D:0,seam:Y-1.54+G.top*W,z:-.35+G.d/2*W,cl:new T.Color(CRATE.GLOW[o.tier]),L:CRATE.LIGHT[o.tier],fl:0,ry:-.42};
- core.scale.set((G.w-.05)*W,.02*W,(G.d-.05)*W);fan.material.uniforms.w.value=G.w*W;for(const m of[fan,halo])m.material.uniforms.c.value.copy(A.cl);lamp.color.copy(A.cl).lerp(new T.Color('#fff1dc'),.45);SP.forEach(q=>q.t=0);on=true}
+ core.scale.set((G.w-.05)*W,.02*W,(G.d-.05)*W);fan.material.uniforms.w.value.set((G.w/2+.009)*W,(G.d/2+.009)*W);for(const m of[fan,halo])m.material.uniforms.c.value.copy(A.cl);lamp.color.copy(A.cl).lerp(new T.Color('#fff1dc'),.45);SP.forEach(q=>q.t=0);on=true}
 function close(){if(!A)return;const{s}=s0();s.remove(A.g,A.M.p,fx);WORK.dim(1);A=null;on=false}
 const skip=()=>{if(A&&A.st<2&&A.t>.5){A.t=SH+HO;A.st=1}};
 let frame=null;
@@ -108,8 +113,8 @@ function draw(dt,R){if(!A)return;const{o,g,pv,M,G,W}=A,{s}=s0();A.t+=dt;WORK.lig
  g.position.x=sx;g.rotation.set(0,A.ry+sr*.6,sr);WORK.dim(shut?lerp(1,.42,sstep(0,.5,q)):lerp(.42,.72,sstep(.2,1.6,A.t2)));
  core.position.set(sx,A.seam-(shut?.004:.06)*W,-.35);core.rotation.y=A.ry;core.material.color.copy(A.cl).multiplyScalar(Math.min(1.6,I*1.6));
  lamp.position.set(0,A.seam+(shut?.12:.55),A.z+.35);lamp.intensity=I*7+A.fl*(6+A.L*16);
- fan.position.set(sx,A.seam,A.z+.06);fan.material.uniforms.uT.value=A.t;fan.material.uniforms.k.value=shut?I*(q>.12?1:0):I*Math.max(0,1-A.t2*1.3)*1.4;fan.visible=fan.material.uniforms.k.value>.002;
- halo.position.set(0,shut?A.seam:M.p.position.y,shut?-.35-G.d*W*.5-.1:-.55);halo.scale.setScalar(shut?2.2:lerp(2.6,2.5+A.L*1.1,sstep(0,.9,A.t2)));halo.material.uniforms.uT.value=A.t;halo.material.uniforms.k.value=shut?I*.8:I*.85+A.fl*A.L*.8;halo.material.uniforms.r.value=shut?0:Math.min(1,o.tier/2);
+ fan.position.set(sx,g.position.y+(G.top-.0015)*W,-.35);fan.rotation.copy(g.rotation);fan.material.uniforms.uT.value=A.t;fan.material.uniforms.k.value=shut?I*(q>.12?1:0):I*Math.max(0,1-A.t2*1.3)*1.4;fan.visible=fan.material.uniforms.k.value>.002;
+ halo.position.set(0,shut?A.seam:M.p.position.y,shut?-.35-G.d*W*.5-.1:-.55);halo.scale.setScalar(shut?2.2:lerp(2.6,2.5+A.L*1.1,sstep(0,.9,A.t2)));halo.material.uniforms.uT.value=A.t;halo.material.uniforms.k.value=shut?I*.3:I*.85+A.fl*A.L*.8;halo.material.uniforms.r.value=shut?0:Math.min(1,o.tier/2);
  const P=spark.geometry.attributes.position,C=spark.geometry.attributes.color;SP.forEach((f,i)=>{if(f.t>0){f.t-=dt;f.v.y-=dt*3.4;f.p.addScaledVector(f.v,dt);if(f.p.y<Y-1.5){f.p.y=Y-1.5;f.v.y*=-.35;f.v.x*=.7;f.v.z*=.7}if(f.t<=0)f.p.y=-99}const k=Math.max(0,f.t/f.m)*Math.min(1.4,.5+A.L);P.setXYZ(i,f.p.x,f.p.y,f.p.z);C.setXYZ(i,A.cl.r*k,A.cl.g*k,A.cl.b*k)});P.needsUpdate=C.needsUpdate=true;
  const jr=!o.calm&&A.fl>.3&&o.tier>2?(A.fl-.3)*.03:0;c.aspect=w/h;c.setViewOffset(w,h,0,h/2-A.mid,w,h);c.position.set(Math.sin(A.t*91)*jr,Y+.85+Math.sin(A.t*77)*jr,A.D);c.lookAt(0,Y+A.ly,shut?-.2:0);c.updateProjectionMatrix();POST.render(R,s,c)}
 return{open,draw,close,skip,get on(){return on},get busy(){return !!A&&!A.end},get A(){return A}}})();

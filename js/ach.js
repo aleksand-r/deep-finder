@@ -29,7 +29,7 @@ const ROWS=[
  {id:'sub',n:'Краб на службі',t:'Придбай батискаф',i:'g:sub',ok:S=>S.gear.sub>0,m:5000},
  {id:'ret50',n:'П\'ятдесят подяк',t:'Поверни власникам 50 речей',i:'watch',p:S=>[returned(S),50],m:8000},
  {id:'fol8',n:'Зірка Мережі',t:'Збери 8 000 підписників',i:'g:camera',p:S=>[S.fol,8000],m:8000},
- {id:'trust',n:'Свій у кожній хаті',t:'Здобудь повну довіру',i:'locket',p:S=>[S.rep,GRAM.TOP],m:15000},
+ {id:'trust',n:'Свій у кожній хаті',t:'Стань Легендою міста',i:'locket',p:S=>[S.rk.c>2?GRAM.TOP:REP.city(S),GRAM.TOP],m:15000},
  {id:'mil',n:'Перший мільйон',t:'Зароби загалом 1 000 000 ₴',i:'ingot',p:S=>[worth(S),1e6,' ₴'],f:800},
  {id:'d300',n:'Дно світу',t:'Опустись на 300 метрів',i:'anchor',p:S=>[deep(S),300,' м'],m:20000,dec:{at:'cl',k:'anchor'}},
  {id:'quests',n:'Жодного «забув»',t:'Виконай усі прохання місцевих',i:'rynda',p:S=>[quests(S),QUESTS.length],m:20000,dec:{at:'wr',k:'rynda'}},
@@ -45,7 +45,7 @@ const ROWS=[
 ];
 const got=(S,r)=>S.ach[r.id],done=S=>ROWS.filter(r=>got(S,r)),is=(S,r)=>{if(r.p){const[a,b]=r.p(S);return a>=b}return!!r.ok(S)},
  // нові досягнення: записує, дає нагороду й повертає їх
- check=S=>{const L=ROWS.filter(r=>!got(S,r)&&is(S,r));for(const r of L){S.ach[r.id]=S.day;if(r.m)S.money+=r.m;if(r.f)FEED.gain(S,r.f)}return L},
+ check=S=>{const L=ROWS.filter(r=>!got(S,r)&&is(S,r));for(const r of L){S.ach[r.id]=S.dn;if(r.m)S.money+=r.m;if(r.f)FEED.gain(S,r.f)}return L},
  decor=S=>ROWS.filter(r=>r.dec&&got(S,r)).map(r=>r.dec),
  adopt=(S,o)=>{S.ach={...S.ach};S.ac={...S.ac};if(o&&o.gear&&!o.ach)S.aw=o.seen||o.day>1?1:0},
  broke=(S,b)=>{if(b){if((S.ac.brk=(S.ac.brk||0)+1)>2)S.ac.bk=1}else S.ac.brk=0},inc=(S,k)=>S.ac[k]=(S.ac[k]||0)+1;

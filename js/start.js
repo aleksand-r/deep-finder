@@ -6,7 +6,7 @@ const all=()=>Object.fromEntries(TB.map(k=>[k,1])),cnt=S=>Object.values(S.found)
 // n назва, w що всередині, ask умова, ok чи виконано, p поступ [є, треба, підпис]
 const LOCK_=(S,m)=>({finds:{n:'Знахідки',w:'Тут чекатиме все, що ти піднімеш із дна.',ask:'підніми з дна першу річ',ok:cnt(S)>0},
  gear:{n:'Крамниця',w:'Маска, ласти, ліхтар і балон, а згодом човен і навіть батискаф.',ask:'продай або поверни першу знахідку',ok:S.money>0},
- feed:{n:'Мережа',w:'Місцева соцмережа Deep Wave: люди просять знайти загублене, а підписники чекають на твої знахідки.',ask:'поверни загублену річ власнику, вона із сердечком',ok:S.rep>0},
+ feed:{n:'Мережа',w:'Місцева соцмережа Deep Wave: люди просять знайти загублене, а підписники чекають на твої знахідки.',ask:'поверни загублену річ власнику, вона із сердечком',ok:S.rep!=0||!!S.bm.k},
  work:{n:'Майстерня',w:'Відмита й полагоджена річ коштує значно дорожче.',ask:'підніми з дна 4 речі',ok:cnt(S)>3,p:[Math.min(4,cnt(S)),4,`${Math.min(4,cnt(S))} з 4`]},
  trip:{n:'Мандри',w:'Озеро із затопленим селом, море й океан.',ask:'заощадь '+m(2000),ok:S.money>=2000||S.gear.tank>0||S.lake,p:[S.money,2000,`${m(Math.min(2000,S.money))} з ${m(2000)}`]},
  mus:{n:'Музей',w:'Твоя власна зала, де на знахідки дивляться за квитки.',ask:'дістанься до озера',ok:!!S.lake}});
@@ -23,15 +23,14 @@ const SC={finds:()=>bg('loc_river')+it('keys','fl a1')+it('watch','fl a2')+`<i c
  tank:()=>bg('st_sea','dm')+g('tank','tki')+dial('fi')+pop('на воді: лише вдих','c3')+pop('берег або човен: повний балон','c4'),
  boat:()=>bg('st_sea')+g('boat','bt')+pop('Мілина','p1')+pop('«Оріон»','p2'),
  sub:()=>bg('st_sub','zm')};
-// Дві колонки про чужу річ: обидва шляхи рівноцінні, чорний ринок лише натяком. d: числа саме цієї речі, у налаштуваннях їх немає
-const WAYS=d=>`<div class="ways"><section class="wg"><h3>Повернути</h3><ul><li>${d?`Подяка <b>${d.r}</b> і довіра`:'Подяка й довіра'}</li><li>Більша довіра: вищі ціни за твої речі</li><li>Без довіри не відкрити озеро, море й океан</li></ul></section><section class="ws"><h3>Продати</h3><ul><li>${d?`<b>${d.p}</b> одразу`:'Більше грошей одразу'}</li><li>${d&&d.v?`Обіцянку порушено, довіра <b>−${d.v}</b>, і&nbsp;річ можуть упізнати`:'Власник може впізнати річ, і&nbsp;довіра впаде'}</li><li>Кажуть, і&nbsp;на цьому шляху є свої знайомства й&nbsp;заробіток</li></ul></section></div>`;
+// картка нової позначки репутації: що люди кажуть і що тепер відкрито назавжди
+const LV={c1:'У місті тебе вже вітають на ім\'я.',c2:'Про тебе розповідають гостям міста. Тобі повірять на слово, але й скандал тепер буде гучніший.',c3:'Дітей називають на твою честь. Ну, майже.',p1:'У порту дізналися твоє ім\'я і зробили вигляд, що забули.',p2:'Причал вітається з тобою кивком. Лише кивком і лише вночі.',p3:'Тебе ніхто не бачив. Усі це підтвердять.'};
 const CARD={finds:['Знахідки','Усе підняте з дна лежить тут. Продай річ або поверни власнику, якщо на ній сердечко.','finds'],
  gear:['Крамниця','Тепер є за що купувати: спорядження дає більше повітря, швидкості й світла.','gear'],
  feed:['Deep Wave','Тут люди пишуть, що вони загубили, а ти знаходиш. Що більше довіри, то кращі ціни.','feed'],
  work:['Майстерня','Потри річ пальцем, щоб змити намул. Чиста коштує дорожче, а полагоджена ще більше.','work'],
  trip:['Мандри','Далі за річкою озеро, море й океан. Тут видно, чого бракує, щоб туди потрапити.','trip'],
  mus:['Музей','Можна відкрити власну залу: ставиш знахідки на стенди, а люди платять за квитки.','mus'],
- two:['Повернути чи продати?','У цієї речі є власник. Як учинити, вирішуєш ти, і щоразу можна інакше.','','У деяких речей є власник. Як учинити, вирішуєш ти, і щоразу можна інакше.'],
  air:['Стеж за повітрям','Цього разу тебе просто підняло на берег. Надалі без повітря губитиметься половина знахідок.','','Без повітря тебе піднімає на берег, а половина знахідок лишається на дні. Жовта риска показує, скільки треба на дорогу вгору.'],
  tank:['Балон','На поверхні ти вдихаєш лише в легені. Балон наповнюється на березі або на човні.'],
  boat:['Човен','Вийди в море й обери точку на мапі. На човні можна поповнити балон і скласти знахідки.'],
@@ -41,13 +40,14 @@ return{TB,LOCKI,all,LOCK_,CARD,SC,cnt,
   const ui=(k,h,a)=>{busy=k;B.innerHTML=`<div>${h}<div class="act">${a}</div></div>`;B.hidden=false;const b=B.querySelector('.go');b&&b.focus({preventScroll:true})},
   close=()=>{if(!busy)return;busy='';B.hidden=true;B.innerHTML='';cool=1.2;const f=after;after=null;if(f)f()};
   // картка: live перегляд із налаштувань не веде в розділ
-  function show(k,o={}){const[t,x0,to,x1]=CARD[k],x=o.live&&x1||x0;after=o.after||null;c.icons([['watch',1],['watch',0]]);S().cd[k]=1;if(k=='two'){ui(k,`<h2>${t}</h2><p>${o.d&&o.d.w?`${o.d.n}: чекає ${o.d.w}. `+'Як учинити, вирішуєш ти, і щоразу можна інакше.':o.d?`${o.d.n}: у цієї речі є власник. `+'Як учинити, вирішуєш ти, і щоразу можна інакше.':x}</p>${WAYS(o.d)}`,'<button class="go" data-c="x">Зрозуміло</button>');if(!o.live){c.save();c.sfx.pop(1)}return}ui(k,`<div class="scn s-${k}" aria-hidden="true">${SC[k](c.money)}</div><h2>${k=='feed'?`<small>${o.nw?'Відкрито місцеву соцмережу':'Місцева соцмережа'}</small>`:o.nw?'<small>Відкрито</small>':''}${t}</h2><p>${x}</p>`,!o.live&&to?'<button data-c="x">Пізніше</button><button class="go" data-c="go">Спробувати</button>':`<button class="go" data-c="x">${o.ok||'Зрозуміло'}</button>`);if(!o.live){c.save();c.sfx.pop(1)}}
+  function show(k,o={}){const[t,x0,to,x1]=CARD[k],x=o.live&&x1||x0;after=o.after||null;c.icons([['watch',1],['watch',0]]);S().cd[k]=1;ui(k,`<div class="scn s-${k}" aria-hidden="true">${SC[k](c.money)}</div><h2>${k=='feed'?`<small>${o.nw?'Відкрито місцеву соцмережу':'Місцева соцмережа'}</small>`:o.nw?'<small>Відкрито</small>':''}${t}</h2><p>${x}</p>`,!o.live&&to?'<button data-c="x">Пізніше</button><button class="go" data-c="go">Спробувати</button>':`<button class="go" data-c="x">${o.ok||'Зрозуміло'}</button>`);if(!o.live){c.save();c.sfx.pop(1)}}
+  function level(q){const k=q[0],n=+q[1];ui('lv',`<div class="lvh ${k}">${REP.IC[k]}</div><h2><small class="${k}">${k=='c'?'Нове ім\'я в місті':'Нове ім\'я в порту'}</small>${REP[k=='c'?'CITY':'PORT'][n]}</h2><p>${LV[q]}</p>${REP.scale(S())}<p class="ask">${REP.GIVE[k][n-1]}. Це назавжди.</p>`,'<button class="go" data-c="x">Чудово</button>');c.sfx.pop(1)}
   function open(k){const s=S();s.op[k]=1;s.opd=s.opd&&s.opd[0]==s.day?[s.day,s.opd[1]+1]:[s.day,1];nw=k;c.draw();show(k,{nw:1})}
   function tap(k){const L=LOCK_(S(),c.money)[k];if(L.ok){open(k);return}ui('l',`<div class="lh">${LOCKI}</div><h2>${L.n}</h2><p>${L.w}</p><p class="ask">Щоб відкрити, ${L.ask}.</p>${L.p?`<div class="lp"><u><i style="width:${Math.min(1,L.p[0]/L.p[1])*100}%"></i></u><span>${L.p[2]}</span></div>`:''}`,'<button class="go" data-c="x">Зрозуміло</button>');c.sfx.tick()}
   B.onclick=e=>{if(e.target==B){close();return}const b=e.target.closest('[data-c]');if(!b)return;const k=busy;if(b.dataset.c=='go'){after=null;close();nw='';c.go(CARD[k][2])}else close()};
   addEventListener('keydown',e=>{if(busy&&e.code=='Escape'){e.stopPropagation();close()}},true);
   return{lk,tap,show,close,open,get on(){return!!busy},get nw(){return nw},seen:k=>{if(nw==k)nw=''},
    // нові розділи з'являються по одному й не більше двох за день
-   tick(dt){if(busy||(cool-=dt)>0)return;const s=S();if(s.opd&&s.opd[0]==s.day&&s.opd[1]>1)return;cool=.5;const L=LOCK_(s,c.money),k=TB.find(k=>!s.op[k]&&L[k].ok);if(k)open(k)},wait:t=>{cool=Math.max(cool,t)},
+   tick(dt){if(busy||(cool-=dt)>0)return;const s=S();if(s.lq.length){const q=s.lq.pop();s.lq=s.lq.filter(x=>x[0]!=q[0]);level(q);c.save();return}if(s.opd&&s.opd[0]==s.day&&s.opd[1]>1)return;cool=.5;const L=LOCK_(s,c.money),k=TB.find(k=>!s.op[k]&&L[k].ok);if(k)open(k)},wait:t=>{cool=Math.max(cool,t)},
    // у налаштуваннях: усе, що вже відкрито
    list:()=>Object.keys(CARD).filter(k=>TB.includes(k)?S().op[k]:S().cd[k]||{air:S().bo,tank:S().gear.tank,boat:S().gear.boat,sub:S().gear.sub}[k])}}}})();

@@ -19,7 +19,7 @@ const free=e=>!owned(e)&&!(e.j&&e.pr)&&!e.nb&&!ITEMS[e.k].col;
 const pick=(S,k)=>{const f=k=='all'?e=>!ITEMS[e.k].box:k=='cln'?e=>state(e)=='cln':k=='rdy'?e=>state(e)=='fix':e=>mode(S)=='cat'?'g'+cat(S,e)==k:'g'+state(e)==k;return S.home.filter(e=>free(e)&&f(e))};
 // «повернути все»: речі власників, крім тих, що в майстрів. raw ті, які ще можна відмити чи полагодити заради довіри
 const better=e=>ITEMS[e.k].q==null&&!e.b&&(e.c||0)<2;
-const back=S=>{const L=S.home.filter(e=>!ITEMS[e.k].box&&owned(e)),all=L.filter(e=>!e.j),raw=all.filter(better);return{all,raw,rdy:all.filter(e=>!better(e)),job:L.length-all.length}};
+const back=S=>{const L=S.home.filter(e=>!ITEMS[e.k].box&&owned(e)&&!e.dl),all=L.filter(e=>!e.j),raw=all.filter(better);return{all,raw,rdy:all.filter(e=>!better(e)),job:L.length-all.length}};
 // крок межі брухту: d = 1 або -1
 const shift=(S,d)=>{const v=limit(S);S.scrap=(d>0?STEP.find(x=>x>v):STEP.filter(x=>x<v).pop())??v};
 // довіра за повернення: відмите +2, полагоджене +3, брудне, зламане й речі місцевих історій +1
