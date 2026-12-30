@@ -7,7 +7,7 @@
  catch(e){console.warn(e);TSC='river';window.TCAM=null;if(game.mode=='title')game.setLoc('river')}
  if(game.mode=='title')game.snap();window.TITLEOK=k;setTimeout(()=>root.classList.remove('twait'),120);
 
-async function pier(){const M=await import(new URL('t3d-b482f5ff/scene.js',document.baseURI));if(game.mode!='title')return;game.setLoc('sea');TSC='sea';const{g,put}=TITLE3D(RR,above);g.position.set(-.42,.985,40.75);
+async function pier(){const M=await import(new URL('t3d-bcd6ca14/scene.js',document.baseURI));if(game.mode!='title')return;game.setLoc('sea');TSC='sea';const{g,put}=TITLE3D(RR,above);g.position.set(-.42,.985,40.75);
  const L=[],C=['#8d7049','#a98a60','#9a7b53','#b3966c'];
  for(let i=0;i<3;i++){for(const s of[-1,1])timber(L,new THREE.BoxGeometry(.80,.118,.03),lin2(C[i]),0,.40,.06,[-.05,.06+i*.125,.55+s*.25]);for(const s of[-1,1])timber(L,new THREE.BoxGeometry(.03,.118,.47),lin2(C[i+1]),2,.235,.06,[-.05+s*.385,.06+i*.125,.55])}
  for(let i=0;i<5;i++)timber(L,new THREE.BoxGeometry(.84,.028,.108),lin2(C[i%4]),0,.42,.054,[-.05,.39,.324+i*.113]);planks(L,g);

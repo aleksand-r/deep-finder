@@ -398,3 +398,7 @@ button.back,.mh button.back,#np .act .back{--f:#ffa39b;--e:#ffa39b;color:#380d07
 
 /* права */
 #title .cr_{position:absolute;right:calc(16px + var(--sr));bottom:calc(8px + var(--sb));margin:0;font-size:11.5px;color:#dbe8f4;opacity:.8;text-shadow:0 1px 5px #0a1626}html:not(.short):not(.dsk) #title .cr_{position:static;width:100%;text-align:center;margin:0 0 -8px}.dsk #title .cr_{font-size:13px}#set .cr_{margin:18px 0 2px;font-size:12.5px;color:var(--dim);text-align:center}
+
+/* вибір мови */
+.lng{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lng button{min-height:44px;--f:var(--win)}.lng button[aria-pressed=true]{--f:#1f5a46;--e:#6fe3a4}#lngN{margin:7px 0 0;font-size:14px;color:var(--dim)}#lngO{margin-bottom:16px}
+html[lang=en] .rst_ .f b{max-width:80px}
