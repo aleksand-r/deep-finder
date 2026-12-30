@@ -229,7 +229,7 @@ article{padding:12px 14px;margin:0 0 8px;--e:#3d5875;--f:var(--card)}article p{m
 #work .act{min-height:46px}#wkH{min-height:46px}.short #wkH{min-height:35px}#work .bar[hidden]{display:block!important;visibility:hidden}.short #work .act{min-width:150px}.short #work footer{min-height:78px}
 .tl.box{border-color:#c79a3e}.wr{color:#ffb09c}.mh .back{color:#0d2236}
 
-/* ---------- «Аквалангістограм»: телефонний екран поверх берега ---------- */
+/* ---------- «Deep Wave»: телефонний екран поверх берега ---------- */
 #gram{position:fixed;inset:0;z-index:5;font-size:14.5px;line-height:1.42;--hair:#223349}
 #gram[hidden]{display:none}#gram svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 #gram button{font-family:Onest,system-ui,sans-serif;font-weight:600}
