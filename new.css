@@ -235,3 +235,9 @@ html:not(.short) #title .full{margin-left:calc(var(--lw)/2);transform:translateX
 @media(max-width:700px){.short.side .td_ small{display:none}.short.side #mst{gap:7px}}
 @media(max-width:700px){.short.side #mtl{gap:4px}.short.side #mtl button{width:36px;padding:7px}.short.side #mtl #rest{width:auto;padding:0 7px 0 6px;gap:4px}}
 @media(max-width:350px){#pn header{gap:6px;padding-right:14px}#money{font-size:15px}}
+
+/* історичні речі */
+.av.anon{background:#241a35!important;color:#c3a4e6!important;font-weight:800}
+.plq{align-self:center;margin:8px 0;padding:12px 26px 14px;border-radius:4px;text-align:center;color:#3a2408;background:linear-gradient(160deg,#f4d58d,#c9973f 45%,#e9c06a 70%,#a87729);box-shadow:inset 0 0 0 2px #8a5f1d88,0 3px 10px #0007}
+.plq small,.plq b,.plq span{display:block}.plq small{font-size:12.5px}.plq b{font:700 18px/1.3 Tektur,sans-serif}.plq span{font-size:14.5px}
+.hf_{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.hf_ li{margin:0;padding:10px 14px 12px;text-align:center;border-radius:4px;align-self:stretch}.hf_ b{font:700 16px/1.25 Tektur,sans-serif}.hf_ span,.hf_ small{display:block}.hf_ .gone{border:2px dashed #ffffff38;color:#cfc3b2}

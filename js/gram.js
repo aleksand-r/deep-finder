@@ -72,9 +72,9 @@ const trend=S=>{const L=GTX.TREND.filter(t=>t[0]!='vid'||S.gear.camera);return L
  hot=(S,e)=>{const t=trend(S)[0];return t=='raw'?!e.c&&!e.b:t=='fix'?e.c>0&&!e.b:t=='art'?/art|val|uni/.test(FINDS.cat(S,e)):false},HOT=1.4;
 const feed=S=>S.posts.concat(S.gr.w).sort((a,b)=>b.d-a.d||b.o-a.o),find=(S,o)=>S.posts.find(p=>p.o==o)||S.gr.w.find(p=>p.o==o),
  // сповіщення про лист, який ще не відкрито, вдруге не рахуємо: одна новина, одна цифра
- unread=S=>S.gr.n.filter(n=>n.u&&!(n.to&&(n.to.n&&S.bm.u||n.to.c&&S.req.some(q=>q.id==n.to.c&&!q.v)))).length,
+ unread=S=>S.gr.n.filter(n=>n.u&&!(n.to&&(n.to.h&&RELIC.un(S)||n.to.n&&S.bm.u||n.to.c&&S.req.some(q=>q.id==n.to.c&&!q.v)))).length,
  // цифра на «Повідомленнях»: лише ті, що прийшли після останнього погляду на список. Рамки сторіс цифри не мають
- unDM=S=>S.req.filter(q=>!q.v&&!q.sn).length+(S.nw==1&&S.film.ord?1:0)+(S.bm.u==1?1:0),seenDM=S=>{for(const q of S.req)q.sn=1;if(S.nw)S.nw=2;if(S.bm.u)S.bm.u=2},
+ unDM=S=>S.req.filter(q=>!q.v&&!q.sn).length+(S.nw==1&&S.film.ord?1:0)+(S.bm.u==1?1:0)+(RELIC.un(S)&&S.hr.q.u!==2?1:0),seenDM=S=>{for(const q of S.req)q.sn=1;if(S.nw)S.nw=2;if(S.bm.u)S.bm.u=2},
  // чи відповів гравець: 0 ще ні, 1 так, undefined коли відповідати нема на що
  said=(S,n)=>{if(!n.to)return;if(n.to.p!=null){const p=find(S,n.to.p);return p&&(p.t=='thx'||p.t=='bad')?p.r==null?0:1:undefined}if(n.to.c){const q=S.req.find(q=>q.id==n.to.c);return q?taken(q)?1:0:undefined}};
 return{fresh,world,trust,mult,TOP,shady,lateCost,lateT,cover,blow,hurry,day_,askR,note,days,left,taken,has,accept,refuse,close,thanks,owner,replyThx,risk,ASKR,askP,vow,sold,soldAsk,leak,replyBad,day,adopt,trend,kind,hot,HOT,feed,find,unread,unDM,seenDM,said,comms,fame,hash,any}})();

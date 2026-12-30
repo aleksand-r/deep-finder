@@ -23,7 +23,7 @@ const sets=S=>{const K=new Set(list(S).filter(e=>!e.b).map(e=>e.k));return SETS.
 // зібрані колекції зі скринь (uniq.js) мають власні вітрини й не займають стендів; оздоби дають найважчі досягнення (ach.js)
 const cols=S=>UNIQ.full(S),deco=S=>typeof ACH=='undefined'?[]:ACH.decor(S);
 // друга така сама річ цікава лише на третину
-function appeal(S){const C={};let a=0;for(const e of list(S).sort((a,b)=>draw(b)-draw(a))){a+=draw(e)*(C[e.k]?.35:1);C[e.k]=1}return a*(1+.12*sets(S).filter(s=>s.ok).length+.14*cols(S).length+.03*deco(S).length)*LIGHT[S.mu.up.light]*(lv(S)>3?1.15:1)}
+function appeal(S){const C={};let a=0;for(const e of list(S).sort((a,b)=>draw(b)-draw(a))){a+=draw(e)*(C[e.k]?.35:1);C[e.k]=1}return a*(1+.12*sets(S).filter(s=>s.ok).length+.14*cols(S).length+.03*deco(S).length+.02*RELIC.cnt(S,'c'))*LIGHT[S.mu.up.light]*(lv(S)>3?1.15:1)}
 // скільки людям не шкода заплатити; хайп підіймає межу
 const fair=S=>{const a=appeal(S);return a?(15+Math.pow(a,.69)*1.1)*(1+.6*S.mu.h):0},cap=S=>Math.round(HALL[lv(S)].cap*ROOM[S.mu.up.bench]);
 const posts=S=>Math.min(5,S.posts.filter(p=>p.t!='mile'&&p.d>S.day-5).length);
@@ -76,10 +76,12 @@ function day(S){const M=S.mu;if(!M.o)return null;const L=list(S);if(!L.length){M
 // ---------- торги ----------
 // Покупці мають приховану межу. Вища довіра приводить багатших. Зала має запал: він тане, а кожна ставка його підіймає.
 // Рахунок «раз, два» підганяє тих, хто вагається; вдариш зарано, і вища ставка не прозвучить. Холодна зала забирає ставки назад.
-const WHO=['Колекціонер Лев','Пані Аделаїда','Капітан Ярош','Антиквар Марко','Архітекторка Соля','Кавовар Дем\'ян','Меценатка Орися','Доктор Шум'],auctionable=S=>S.mu.o&&S.mu.ad!=S.day,
+const WHO=['Колекціонер Лев','Пані Аделаїда','Капітан Ярош','Антиквар Марко','Архітекторка Соля','Кавовар Дем\'ян','Меценатка Орися','Доктор Шум'],PORT=['Сірий капелюх','Пані в чорному','Мовчазний гість','Пані з темним шарфом','Пан із причалу','Незнайомець'],guests=S=>[0,2,3,4][S.rk.p],auctionable=S=>S.mu.o&&S.mu.ad!=S.day,
  minStart=v=>round(v*.4),round=x=>{const q=x<500?10:x<5000?50:x<20000?100:x<100000?500:1000;return Math.max(q,Math.round(x/q)*q)};
-function auction(S,v,start,step,rnd=Math.random,mul=1){const norm=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(6.2832*rnd()),mean=(.79+.0031*REP.city(S)+.1*Math.min(1,S.mu.h))*mul,n=Math.min(8,4+Math.floor(REP.city(S)/30)+(start<v*.7?1:0)),W=WHO.slice();
- const B=[...Array(n)].map((_,i)=>({i,n:W.splice(rnd()*W.length|0,1)[0],lim:v*mean*Math.exp(norm()*.2),st:'idle',t:0,out:0}));
+function auction(S,v,start,step,rnd=Math.random,mul=1){const norm=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(6.2832*rnd()),mean=(.79+.0031*REP.city(S)+.1*Math.min(1,S.mu.h))*mul,n0=Math.min(8,4+Math.floor(REP.city(S)/30)+(start<v*.7?1:0)),W=WHO.slice(),
+  // гості з порту: їх тим більше, що вища позначка в порту. Гаманці в них як у містян із такою самою позначкою
+  pn=guests(S),n=Math.min(8,pn+Math.max(2,n0-(pn>>1))),pm=(.79+.0031*[0,30,60,100][S.rk.p]+.1*Math.min(1,S.mu.h))*mul,Q=PORT.slice(),at=new Set();while(at.size<pn)at.add(rnd()*n|0);
+ const B=[...Array(n)].map((_,i)=>{const p=at.has(i);return{i,n:p?Q.splice(rnd()*Q.length|0,1)[0]:W.splice(rnd()*W.length|0,1)[0],pt:p?1:0,lim:v*(p?pm:mean)*Math.exp(norm()*.2),st:'idle',t:0,out:0}});
  const A={v,start,step,cur:0,lead:null,cnt:0,heat:Math.max(.42,Math.min(.95,1.15-.55*start/v)),t:0,B,hist:[],pause:2,talk:2,quiet:0,end:null,ev:[],cd:.8,cool:0,lift:0};
  const ask=()=>A.lead?A.cur+A.step:A.start,able=b=>!b.out&&b!=A.lead&&b.lim>=ask(),emit=(k,b,x)=>A.ev.push({k,b,x});
  const think=(b,d,real)=>{if(b.st!='idle'||b.out||b==A.lead)return;b.st='think';b.t=d;b.real=real;emit('think',b)};
@@ -101,4 +103,4 @@ function auction(S,v,start,step,rnd=Math.random,mul=1){const norm=()=>Math.sqrt(
   drop(){if(A.end||A.lead)return;A.start=round(A.start*.85);A.heat=Math.max(A.heat,.34);emit('drop')},stop(){if(!A.end&&!A.lead)finish(0)}})}
 function sold(S,e,m){const i=S.mu.ex.indexOf(e);if(i<0)return null;S.mu.ex[i]=null;S.money+=m;S.mu.asum=(S.mu.asum||0)+m;return i}
 function adopt(S,ents){const f=fresh(),o=S.mu||{};S.mu={...f,...o,up:{...f.up,...o.up},ex:[],log:o.log||[]};S.mu.lv=Math.max(0,Math.min(3,S.mu.lv|0));(o.ex||[]).forEach((e,i)=>{const q=e&&ents([e])[0];S.mu.ex[i]=q||null});return S.mu}
-return{cols,deco,lv,WHO,OPEN,HALL,STAND,UP,SETS,fresh,adopt,list,can,free,draw,sets,appeal,fair,cap,want,ratio,mood,FACE,face,open,put,take,next,buy,price,showable,publish,film,day,auction,auctionable,minStart,round,sold,buzz}})();
+return{cols,deco,lv,WHO,PORT,guests,OPEN,HALL,STAND,UP,SETS,fresh,adopt,list,can,free,draw,sets,appeal,fair,cap,want,ratio,mood,FACE,face,open,put,take,next,buy,price,showable,publish,film,day,auction,auctionable,minStart,round,sold,buzz}})();

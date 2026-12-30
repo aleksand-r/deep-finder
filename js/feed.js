@@ -52,7 +52,8 @@ function one(S){const has=r=>S.req.some(q=>q.id==r.id)||GRAM.has(S,r.id);let L=A
   if(S.lake){const c={};for(const l of ALL)if(opened(S,l))c[l]=l==S.loc?.5:0;S.req.forEach(q=>c[loc(by(q.id))]++);const m=Math.min(...Object.values(c)),q=L.filter(a=>c[loc(a)]==m);if(q.length)L=q}
   const at=S.req.map(q=>by(q.id).at),A=L.filter(a=>!at.includes(a.at));if(A.length)L=A;const q={id:L[Math.random()*L.length|0].id,n:S.day};S.req.push(q);return q}
 // де лежить річ: обирається раз, під час першого пірнання в цій водоймі
-function spot(q,inSolid){const[,X,Z]=PLACE[by(q.id).at],R=RAD[loc(by(q.id))];if(q.x==null||!(ground(q.x,q.z)<-1.2)||inSolid(q.x,q.z,.5)){for(let i=0;i<500;i++){const a=Math.random()*6.283,r=(.25+.75*Math.random())*R*.85,x=X+Math.cos(a)*r,z=Z+Math.sin(a)*r;if(ground(x,z)<-1.5&&!inSolid(x,z,.7)){q.x=+x.toFixed(2);q.z=+z.toFixed(2);break}}if(q.x==null){q.x=X;q.z=Z}}return q}
+const spot=(q,inSolid)=>spotAt(by(q.id).at,q,inSolid);
+function spotAt(at,q,inSolid){const[l,X,Z]=PLACE[at],R=RAD[l];if(q.x==null||!(ground(q.x,q.z)<-1.2)||inSolid(q.x,q.z,.5)){for(let i=0;i<500;i++){const a=Math.random()*6.283,r=(.25+.75*Math.random())*R*.85,x=X+Math.cos(a)*r,z=Z+Math.sin(a)*r;if(ground(x,z)<-1.5&&!inSolid(x,z,.7)){q.x=+x.toFixed(2);q.z=+z.toFixed(2);break}}if(q.x==null){q.x=X;q.z=Z}}return q}
 const ring=q=>{const[,x,z]=PLACE[by(q.id).at];return{x,z,r:RAD[loc(by(q.id))]}};
 // t: ret (повернення), show (фото знахідки), mile (позначка підписників)
 function post(S,t,o){const c=o.c||0,C=GTX.COM,k=t=='ret'?'ret':t=='mile'?'mile':t=='film'?'vid':o.g||(c>1?'fix':c?'cln':'raw'),p={t,k:o.k||'',c,x:o.x,d:S.day,o:S.gr.o++,l:Math.round(S.fol*(.22+Math.random()*.3))+3+(Math.random()*6|0),m:GRAM.comms([C[k],C.any],4+Math.random()*3|0)};S.posts.unshift(p);S.posts.length=Math.min(S.posts.length,30);return p}
@@ -61,4 +62,4 @@ function gain(S,n){n=Math.round(n);S.fol+=n;let g=0;while(MILE[S.mile]&&S.fol>=M
 // старе збереження: підписники з'являються за вже повернуті речі
 function adopt(S){if(S.fol==null){S.fol=S.rep?S.rep*20+10:0;S.mile=MILE.filter(m=>S.fol>=m[0]).length;S.fnew=S.rep>0}S.req=(S.req||[]).filter(q=>by(q.id));S.posts=S.posts||[];S.past=S.past||[];GRAM.adopt(S)}
 const color=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%997;return['#c2542f','#2f7f9e','#8a6a1f','#5a7d34','#8f4a6b','#3c5fa8','#a0483f'][h%7]};
-return{by,one,loc,opened,NAME,TO,GO,where,fill,spot,ring,post,gain,adopt,color,MILE}})();
+return{PLACE,RAD,spotAt,by,one,loc,opened,NAME,TO,GO,where,fill,spot,ring,post,gain,adopt,color,MILE}})();

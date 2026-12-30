@@ -4,7 +4,7 @@
 // S.ach {id: день}, S.ac лічильники: ret повернено, brk поломок поспіль, dp найбільша глибина, air скільки разів скінчилось повітря, nt угод із Паном Ніхто,
 // S.aw=1: старе збереження, усе вже зроблене зараховується одним повідомленням.
 const ACH=(()=>{
-const cnt=S=>Object.values(S.found).reduce((a,n)=>a+(+n||0),0),quests=S=>S.quest+(S.lq-5)+(S.sq-10)+(S.oq-15),album=S=>Object.keys(ITEMS).filter(k=>!ITEMS[k].col&&!ITEMS[k].night&&S.found[k]).length,ALB=()=>Object.keys(ITEMS).filter(k=>!ITEMS[k].col&&!ITEMS[k].night).length,
+const cnt=S=>Object.values(S.found).reduce((a,n)=>a+(+n||0),0),quests=S=>S.quest+(S.lq-5)+(S.sq-10)+(S.oq-15),album=S=>Object.keys(ITEMS).filter(k=>!ITEMS[k].col&&!ITEMS[k].rel&&!ITEMS[k].night&&S.found[k]).length,ALB=()=>Object.keys(ITEMS).filter(k=>!ITEMS[k].col&&!ITEMS[k].rel&&!ITEMS[k].night).length,
  // скільки зароблено за всю гру: гроші в кишені плюс усе, що вже куплено
  sum=(L,n)=>L.slice(0,n).reduce((a,b)=>a+b,0),worth=S=>{const M=S.mu;return S.money+RA.spent(S)+Object.keys(GEAR).reduce((a,k)=>a+sum(GEAR[k].c,S.gear[k]||0),0)+['w','r'].reduce((a,k)=>a+sum(CREW.W[k].learn,Math.max(0,S.team[k]-1)),0)+(S.ocean?OCEAN.money:0)+(M.o?MUS.OPEN+sum(MUS.STAND,M.st)+MUS.HALL.slice(0,M.lv+1).reduce((a,h)=>a+h.c,0)+Object.entries(MUS.UP).reduce((a,[k,u])=>a+sum(u.c,M.up[k]),0):0)},
  returned=S=>Math.max(S.ac.ret||0,quests(S)+S.past.length),
@@ -35,7 +35,15 @@ const ROWS=[
  {id:'quests',n:'Жодного «забув»',t:'Виконай усі прохання місцевих',i:'rynda',p:S=>[quests(S),QUESTS.length],m:20000,dec:{at:'wr',k:'rynda'}},
  {id:'alball',n:'Альбом до останньої сторінки',t:'Відкрий усі речі в альбомі',i:'wheel',p:S=>[album(S),ALB()],m:30000,dec:{at:'wl',k:'wheel'}},
  {id:'colall',n:'Володар скринь',t:'Збери всі колекції зі скринь',i:'crate4',p:S=>[UNIQ.count(S),UNIQ.all.length],m:40000,dec:{at:'cr',k:'helmet'}},
+ {id:'hr3',n:'Історик на пів ставки',t:'Здай державі три історичні речі',i:'sword',p:S=>[RELIC.cnt(S,'c'),3],m:12000},
  // приховані
+ {id:'p_smug',n:'Не через прохідну',t:'Стань Контрабандистом',i:'g:boat',h:'У порту є свої звання',ok:S=>S.rk.p>0,m:1500},
+ {id:'p_n10',n:'Ніч удалася',t:'Продай Пану Ніхто десять речей за одну ніч',i:'nbox2',h:'Удень збирай, а вночі...',ok:S=>S.ac.n10,m:3000},
+ {id:'p_n50',n:'Постійний клієнт',t:'Уклади 50 нічних угод',i:'g:torch',h:'Хтось уже впізнає твої кроки на причалі',ok:S=>S.ac.nt>49,m:6000},
+ {id:'p_two',n:'Подвійне життя',t:'Стань і Доброю душею, і Контрабандистом',i:'locket',h:'Удень одне ім\'я, уночі інше',ok:S=>S.rk.c>0&&S.rk.p>0,m:4000},
+ {id:'p_hr3',n:'У жодному каталозі',t:'Віддай аноніму три історичні речі',i:'bulava',h:'Музей має порожні полиці, а хтось має повні',ok:S=>RELIC.cnt(S,'p')>2,m:12000},
+ {id:'p_top',n:'Імені не питати',t:'Стань Привидом порту',i:'crown',h:'Про тебе говорять лише пошепки',ok:S=>S.rk.p>2,m:15000},
+ {id:'p_fin',n:'Таємний меценат',t:'Відкрий плавучий музей опівночі',i:'compass',h:'Відкриття, на яке не давали афіш',ok:S=>S.ra.a.done&&S.ra.a.dk,m:20000},
  {id:'h_can',n:'Санітар дна',t:'Підняти 15 бляшанок і не здатися',i:'can',h:'Хтось же має це прибирати',ok:S=>S.found.can>=15,m:500},
  {id:'h_brk',n:'Слон у посудній лавці',t:'Зламати три речі поспіль',i:'glasses',h:'Руки сьогодні не з того місця',ok:S=>S.ac.bk,m:500},
  {id:'h_air',n:'Повітря для слабаків',t:'Тричі лишитися без повітря',i:'g:tank',h:'Ще трошки, ще одну річ...',ok:S=>S.ac.air>2,m:300},
