@@ -23,7 +23,7 @@ const comH=(p,m)=>`<li${m[2]?' class="my"':''}><b>${m[0]}</b> ${m[1]}${m[2]?`<i 
 function comms(p,all){const L=p.m.slice(0,p.vis),n=all?L.length:3,cut=L.length>n;return`${cut?`<button class="more" data-g="all:${p.o}">Усі коментарі: ${L.length}</button>`:''}<ul data-cl="${p.o}">${L.slice(-n).map(m=>comH(p,m)).join('')}</ul>`}
 // ролик завжди має обкладинку: свій кадр, готовий знімок місця чи тварини або знахідка на тлі
 const vid=(q,o,x='',i=1,cls='')=>`<div class="gm vidm ${q.k?'itm':''}${cls}"${x}${q.k?` style="background-image:url(gram/${bg(q.k+o)}.webp)"`:''}>${q.k?`<img alt="${ITEMS[q.k].n}" src="${c.icon(q.k,1)}" data-ph="${q.k}|1">`:`<img alt="Кадр із ролика" src="${q.u}">`}${i?`<i>${svg(I.play)}</i>`:''}</div>`;
-function media(p){if(p.pid)return vid(FILM.cover(p),p.o,` data-dbl="${p.o}"`);
+function media(p){if(p.im)return`<div class="gm" data-dbl="${p.o}"><img alt="" loading="lazy" src="gram/${p.im}.webp"></div>`;if(p.pid)return vid(FILM.cover(p),p.o,` data-dbl="${p.o}"`);
  if(p.t=='mile')return`<div class="gm milem" data-dbl="${p.o}"><b>${num(FEED.MILE[Math.max(0,FEED.MILE.findIndex(m=>m[2]==p.x))][0])}</b><span>підписників</span></div>`;
  const t=p.tid&&GTX.TOWN.find(t=>t.id==p.tid);if(t&&t.im)return`<div class="gm" data-dbl="${p.o}"><img alt="" loading="lazy" src="gram/${t.im}.webp"></div>`;
  const k=t?t.k:p.k,q=t?2:st(p);return ITEMS[k]?`<div class="gm itm" data-dbl="${p.o}" style="background-image:url(gram/${bg(k+p.o)}.webp)"><img alt="${ITEMS[k].n}" src="${c.icon(k,q)}" data-ph="${k}|${q}"></div>`:''}

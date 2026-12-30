@@ -60,7 +60,7 @@ function adopt(S){S.gr={...fresh(),...S.gr};const G=S.gr,gap=G.d?S.day-G.d:0;S.r
 // ---------- що показати ----------
 const trend=S=>{const L=GTX.TREND.filter(t=>t[0]!='vid'||S.gear.camera);return L[Math.floor(S.day/3)*7%L.length]},
  kind=e=>e.b?'brk':e.c>1?'fix':e.c?'cln':'raw',
- hot=(S,e)=>{const t=trend(S)[0];return t=='raw'?!e.c&&!e.b:t=='fix'?e.c>0&&!e.b:t=='art'?FINDS.cat(S,e)=='art'||FINDS.cat(S,e)=='val':false},HOT=1.4;
+ hot=(S,e)=>{const t=trend(S)[0];return t=='raw'?!e.c&&!e.b:t=='fix'?e.c>0&&!e.b:t=='art'?/art|val|uni/.test(FINDS.cat(S,e)):false},HOT=1.4;
 const feed=S=>S.posts.concat(S.gr.w).sort((a,b)=>b.d-a.d||b.o-a.o),find=(S,o)=>S.posts.find(p=>p.o==o)||S.gr.w.find(p=>p.o==o),
  // сповіщення про лист, який ще не відкрито, вдруге не рахуємо: одна новина, одна цифра
  unread=S=>S.gr.n.filter(n=>n.u&&!(n.to&&(n.to.n&&S.bm.u||n.to.c&&S.req.some(q=>q.id==n.to.c&&!q.v)))).length,

@@ -1,33 +1,34 @@
 // Замкнені скрині: знахідка, яку можна продати не відкриваючи або відкрити з ризиком.
-// CRATE.KIND описує кожен вид: t таблиця вмісту за ступенями (мотлох, звичайне, цінне, рідкісне, легендарне), ch шанси ступенів у відсотках,
+// CRATE.KIND описує кожен вид: t таблиця вмісту за ступенями (мотлох, звичайне, цінне, рідкісне, легендарне), ch шанси ступенів у відсотках.
+// З версії 47 у скринях із дна мотлоху немає, а приблизно в кожній третій лежить унікальна річ із колекції (uniq.js, ступінь 5),
 // at водойми, де така скриня лежить на дні, st вигляд. Нова скриня (наприклад, із чорного ринку): рядок у ITEMS з полем box:1, рядок у KIND
 // зі своїми шансами й вмістом і без at (тоді на дні її не буде), а в S.home покласти CRATE.make(ключ). Решту зроблять кнопки, анімація й продаж.
 // Поле z знахідки: зерно вмісту. Воно обране, щойно скриня знайдена, тож перезапуск гри нічого не міняє.
 Object.assign(ITEMS,{
- crate1:{n:'Замкнена скринька',p:330,box:1,oc:1,metal:1,t:'Щось усередині перекочується. Ключа, звісно, немає.'},
- crate2:{n:'Замкнена мальована скриня',p:1000,box:1,oc:1,metal:1,t:'Колись у ній лежало придане. А тепер?'},
- crate3:{n:'Замкнена моряцька скриня',p:2400,box:1,oc:1,metal:1,t:'Важка. Може, скарб, а може, чиїсь чоботи.'},
- crate4:{n:'Замкнена скарбниця',p:4000,box:1,oc:1,metal:1,t:'Три пальці заліза й жодної підказки.'}
+ crate1:{n:'Замкнена скринька',p:600,box:1,oc:1,metal:1,t:'Щось усередині перекочується. Ключа, звісно, немає.'},
+ crate2:{n:'Замкнена мальована скриня',p:1900,box:1,oc:1,metal:1,t:'Колись у ній лежало придане. А тепер?'},
+ crate3:{n:'Замкнена моряцька скриня',p:4500,box:1,oc:1,metal:1,t:'Важка. Може, скарб, а може, чиїсь чоботи.'},
+ crate4:{n:'Замкнена скарбниця',p:8000,box:1,oc:1,metal:1,t:'Три пальці заліза й жодної підказки.'}
 });
 const CRATE=(()=>{
-const TIER=['Мотлох','Звичайна річ','Цінна річ','Рідкісна річ','Легендарна знахідка'],CH=[50,27,17,5,1],
- GLOW=['#9c8f74','#ffd9a0','#ffc233','#4fe3ff','#d98bff'],LIGHT=[.16,.42,.8,1.25,1.8];// що рідкісніша річ, то яскравіше світло
+const TIER=['Мотлох','Звичайна річ','Цінна річ','Рідкісна річ','Легендарна знахідка','Унікальна знахідка'],CH=[0,55,32,10,3],
+ GLOW=['#9c8f74','#ffd9a0','#ffc233','#4fe3ff','#d98bff','#7dffb0'],LIGHT=[.16,.42,.8,1.25,1.8,2];// що рідкісніша річ, то яскравіше світло
 const KIND={
- crate1:{at:['river'],ch:CH,t:[['can','bottle','lure','coin'],['lamp','jug','skate'],['silver','plate','iron'],['clock','msg','gramo'],['gold','compass']]},
- crate2:{at:['lake'],ch:CH,t:[['can','bottle','shoe','coin'],['skate','iron','plate','reel'],['clock','gramo','gold'],['dirk','spy','pearl'],['sextant','amphora']]},
- crate3:{at:['sea','shoal','ship','exp'],ch:CH,t:[['can','bottle','shoe','lure'],['msg','clock','gramo'],['compass','spy','pearl'],['amphora','sextant','sabre'],['cup','crown']]},
- crate4:{at:['ocean','abyss'],ch:CH,t:[['can','bottle','rapana','lamp'],['nautil','dubloon','compass'],['chrono','vase','idol'],['ingot','cup','astro'],['crown','mech']]}
+ crate1:{at:['river'],ch:CH,t:[[],['lamp','jug','skate'],['silver','plate','iron'],['clock','msg','gramo'],['gold','compass']]},
+ crate2:{at:['lake'],ch:CH,t:[[],['skate','iron','plate','reel'],['clock','gramo','gold'],['dirk','spy','pearl'],['sextant','amphora']]},
+ crate3:{at:['sea','shoal','ship','exp'],ch:CH,t:[[],['msg','clock','gramo'],['compass','spy','pearl'],['amphora','sextant','sabre'],['cup','crown']]},
+ crate4:{at:['ocean','abyss'],ch:CH,t:[[],['nautil','dubloon','compass'],['chrono','vase','idol'],['ingot','cup','astro'],['crown','mech']]}
 };
 const is=e=>!!ITEMS[e.k].box,seed=()=>1+Math.random()*1e9|0,make=k=>({k,c:0,z:seed()}),
  rnd=(z,n)=>{let h=(z^n*0x9e3779b9)>>>0;h=Math.imul(h^h>>>16,0x45d9f3b);h=Math.imul(h^h>>>16,0x45d9f3b);return((h^h>>>16)>>>0)/4294967296};
 // що всередині: {k річ, tier ступінь}. Те саме зерно завжди дає те саме
 function peek(e){const K=KIND[e.k],z=e.z||(e.z=seed());let r=rnd(z,1)*K.ch.reduce((a,b)=>a+b,0),i=0;while(i<4&&(r-=K.ch[i])>=0)i++;const L=K.t[i];return{k:L[Math.min(L.length-1,rnd(z,2)*L.length|0)],tier:i}}
-const kindAt=l=>Object.keys(KIND).find(k=>KIND[k].at&&KIND[k].at.includes(l)),chance=k=>['Мотлох','Звичайне','Цінне','Рідкісне','Легендарне'].map((n,i)=>[n,KIND[k].ch[i]+'\u00a0%']),odds=k=>['мотлох','звичайне','цінне','рідкісне','легендарне'].map((n,i)=>`${n} ${KIND[k].ch[i]} %`).join(', '),
-// середня ціна вмісту (його дістають чистим), щоб тест стеріг баланс
- mean=k=>{const K=KIND[k],s=K.ch.reduce((a,b)=>a+b,0);return K.t.reduce((a,L,i)=>a+K.ch[i]/s*L.reduce((q,x)=>q+ITEMS[x].p,0)/L.length,0)*WORTH[1]},
+const kindAt=l=>Object.keys(KIND).find(k=>KIND[k].at&&KIND[k].at.includes(l)),uq=k=>!!KIND[k].at,part=k=>uq(k)?1-UNIQ.EACH:1,chance=k=>['Мотлох','Звичайне','Цінне','Рідкісне','Легендарне'].map((n,i)=>[n,Math.round(KIND[k].ch[i]*part(k))+'\u00a0%']).filter((x,i)=>KIND[k].ch[i]),
+// середня ціна вмісту (його дістають чистим, унікальне ще й цілим), щоб тест стеріг баланс
+ avg=(k,f)=>{const K=KIND[k],s=K.ch.reduce((a,b)=>a+b,0),q=K.t.reduce((a,L,i)=>L.length?a+K.ch[i]/s*L.reduce((q,x)=>q+f(ITEMS[x].p*WORTH[1]),0)/L.length:a,0);if(!uq(k))return q;const U=UNIQ.SET[k].k;return q*part(k)+(1-part(k))*U.reduce((a,x)=>a+f(ITEMS[x].p*WORTH[2]),0)/U.length},mean=k=>avg(k,x=>x),
 // частка скринь, вміст яких дорожчий за закриту
- win=k=>{const K=KIND[k],s=K.ch.reduce((a,b)=>a+b,0);return K.t.reduce((a,L,i)=>a+K.ch[i]/s*L.filter(x=>ITEMS[x].p*WORTH[1]>=ITEMS[k].p).length/L.length,0)};
-return{win,TIER,GLOW,LIGHT,KIND,is,make,seed,peek,kindAt,odds,chance,mean}})();
+ win=k=>avg(k,x=>x>=ITEMS[k].p?1:0);
+return{win,TIER,GLOW,LIGHT,KIND,is,make,seed,rnd,peek,kindAt,chance,mean}})();
 
 // ---------- моделі: корпус і кришка окремо, щоб кришка могла відлетіти ----------
 const CRATEG={};{

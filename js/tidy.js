@@ -6,4 +6,5 @@ const up=(g,o,n,h)=>{const P=g.attributes.position,N=g.attributes.normal,E=new M
  for(let j=o;j<o+n;j++){const q=Math.round(P.getX(j)*1e5)+','+Math.round(P.getY(j)*1e5)+','+Math.round(P.getZ(j)*1e5),v=V(N.getX(j),N.getY(j),N.getZ(j));let e=E.get(q);if(!e)E.set(q,e=[]);if(!e.some(w=>w.dot(v)>.98))e.push(v);K.push(e)}
  for(const e of E.values()){const m=V();e.forEach(v=>m.add(v));if(m.lengthSq()<1e-6)m.copy(e[0]);m.normalize();e.d=m.multiplyScalar(h/Math.max(.45,Math.min(...e.map(v=>v.dot(m)))))}
  for(let j=0;j<n;j++){const d=K[j].d,i=o+j;P.setXYZ(i,P.getX(i)+d.x,P.getY(i)+d.y,P.getZ(i)+d.z)}};
-for(const k in UP){const g=GEO[k];g.computeBoundingBox();const s=g.boundingBox.getSize(V()),R=Math.max(s.x,s.y,s.z)*9e-4;let o=0;g.parts.forEach((n,i)=>{if(UP[k][i])up(g,o,n,UP[k][i]*R);o+=n});g.boundingBox=null}}
+const fix=(g,T)=>{g.computeBoundingBox();const s=g.boundingBox.getSize(V()),R=Math.max(s.x,s.y,s.z)*9e-4;let o=0;g.parts.forEach((n,i)=>{if(T[i])up(g,o,n,T[i]*R);o+=n});g.boundingBox=null;return g};
+for(const k in UP)fix(GEO[k],UP[k]);window.TIDY=fix}

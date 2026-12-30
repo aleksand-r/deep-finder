@@ -13,7 +13,7 @@ function pay(S){const t=S.team;let n=0;if(t.day!=S.day){t.day=S.day;t.ok='';t.lo
 const MENU=1/3;let idle=0;
 // true, коли щось змінилося й меню треба оновити. Платню беремо не одразу, щоб можна було передумати
 function menu(S,dt,done){if(!busy(S,'w')&&!busy(S,'r')){idle=0;return false}if((idle+=dt)<3)return false;const p=pay(S);let n=0;tick(S,dt*MENU,(k,e)=>{n++;done(k,e)});return p>0||n>0}
-function tick(S,dt,done){const t=S.team;for(const k of['w','r']){if(!t[k]||!t.ok.includes(k))continue;const e=Q(S,k)[0];if(!e)continue;e.pr=(e.pr||0)+dt;if(e.pr<W[k].sec[t[k]-1])continue;delete e.pr;delete e.j;if(FRAIL.roll(S,e,k)){(t.log.b=t.log.b||[]).push(e.k);done(k,e);continue}if(k=='w'){e.c=Math.max(1,e.c);if(e.ch&&t.r&&S.gear.tools)e.j='r';delete e.ch}else e.c=S.gear.tools>1||t.r>2?3:2;t.log[k].push(e.k);done(k,e)}}
+function tick(S,dt,done){const t=S.team;for(const k of['w','r']){if(!t[k]||!t.ok.includes(k))continue;const e=Q(S,k)[0];if(!e)continue;e.pr=(e.pr||0)+dt;if(e.pr<W[k].sec[t[k]-1])continue;delete e.pr;delete e.j;{const f=FRAIL.risk(S,e,k)>0,b=FRAIL.roll(S,e,k);if(f)ACH.broke(S,b);if(b){(t.log.b=t.log.b||[]).push(e.k);done(k,e);continue}}if(k=='w'){e.c=Math.max(1,e.c);if(e.ch&&t.r&&S.gear.tools)e.j='r';delete e.ch}else e.c=S.gear.tools>1||t.r>2?3:2;t.log[k].push(e.k);done(k,e)}}
 function give(S,e){const t=S.team;delete e.pr;delete e.ch;if(!e.c&&t.w){e.j='w';if(t.r&&S.gear.tools)e.ch=1}else if(e.c==1&&t.r&&S.gear.tools)e.j='r'}
 const can=(S,e)=>!e.j&&!e.b&&!ITEMS[e.k].box&&(e.c==0&&S.team.w||e.c==1&&S.team.r&&S.gear.tools),back=e=>{delete e.j;delete e.pr;delete e.ch};
 return{W,fresh,pay,tick,menu,give,can,back,Q,busy,part:(S,k)=>{const e=Q(S,k)[0];return e?(e.pr||0)/W[k].sec[S.team[k]-1]:0}}})();

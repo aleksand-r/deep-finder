@@ -41,7 +41,7 @@ const mapCost=o=>Math.round(EXPS[o.k]*1.1/100)*100,boxCost=k=>ITEMS[k].night;
 function day(S){const B=S.bm;if(!B.k){if(!GRAM.shady(S)){B.w=0;return 0}B.w++;if(!night(S)&&B.w<2)return 0;S.tod=3;B.k=S.day;B.q=0;B.u=1;SAY.hi.forEach(x=>line(S,x));stock(S);GRAM.note(S,'night',WHO,'пише тобі в приватні. Уночі, без підпису.',{n:1});return 1}
  sync(S);if(open(S))stock(S);return 0}
 // ---------- що й за скільки він бере. Довіра на ціну не впливає ----------
-const kind=(S,e)=>ITEMS[e.k].box||e.j||ITEMS[e.k].q!=null?'':e.r?'ask':ITEMS[e.k].own?'own':e.b?'':e.nb?'np':/art|val/.test(FINDS.cat(S,e))?'art':'';
+const kind=(S,e)=>ITEMS[e.k].box||e.j||ITEMS[e.k].q!=null?'':e.r?'ask':ITEMS[e.k].own?'own':e.b?'':e.nb?'np':/art|val|uni/.test(FINDS.cat(S,e))?'art':'';
 const worth=e=>ITEMS[e.k].p*(e.b?FRAIL.SCRAP:WORTH[e.c||0])*(e.hand&&e.c>1?1.1:1),
  price=(S,e)=>{const t=kind(S,e);return!t?0:Math.round(t=='ask'?FEED.by(e.r).r*ASKK*(e.b?.7:FINDS.THX[e.c||0]):worth(e)*(t=='own'?OWN:t=='np'?NP:ART))},
 // шанс, що власник дізнається: уночі менший, ніж на базарі
@@ -49,7 +49,7 @@ const worth=e=>ITEMS[e.k].p*(e.b?FRAIL.SCRAP:WORTH[e.c||0])*(e.hand&&e.c>1?1.1:1
  vow=(S,e)=>e.r&&S.req.some(q=>q.id==e.r&&GRAM.taken(q))?GRAM.lateCost(S):0,
  list=S=>S.home.map((e,i)=>({e,i,t:kind(S,e),p:price(S,e)})).filter(x=>x.p>0).sort((a,b)=>(b.t!='art'&&b.t!='np')-(a.t!='art'&&a.t!='np')||b.p-a.p);
 function sell(S,i){const e=S.home[i];if(!e||!awake(S))return null;const t=kind(S,e);if(lim(t)&&left(S)<1)return null;const full=price(S,e);if(!full)return null;const r=risk(S,e),v=vow(S,e),ch=Math.random()<CHEAT,p=ch?Math.round(full*CUT):full;
- S.home.splice(i,1);S.money+=p;if(lim(t))deal(S);
+ S.home.splice(i,1);S.money+=p;ACH.inc(S,'nt');if(lim(t))deal(S);
  if(t=='ask'){const a=FEED.by(e.r);if(v)GRAM.trust(S,-v,a.who+': обіцяну річ продано');GRAM.close(S,S.req.find(q=>q.id==e.r)||{id:e.r},'sold',{n:v});if(Math.random()<r)GRAM.leak(S,{k:e.k,c:e.c||0,p,who:a.who,sev:6,x:`${a.n}: @аквалангіст обіцяє знайти й повернути. А сьогодні я бачу свою річ у чужих руках. Кажуть, її продали вночі в порту. Як так?`})}
  else if(t=='own'&&Math.random()<r)GRAM.leak(S,{k:e.k,c:e.c||0,p});
  line(S,`${e.r?FEED.by(e.r).n:ITEMS[e.k].n}. Скільки даєш?`,1);line(S,ch?any(SAY.cheat):any(SAY[t=='ask'?'own':t]));line(S,ch?`У конверті лише ${p.toLocaleString('uk-UA')} ₴, решта нарізаний папір`:`Отримано ${p.toLocaleString('uk-UA')} ₴`,0,ch?'dn':'up');return{e,p,full,ch,v}}

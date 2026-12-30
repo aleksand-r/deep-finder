@@ -12,7 +12,7 @@ async function pack(){if(game.S.seen)game.save();const o={g:'aqualanger',s:game.
 // короткий код для нотатки чи месенджера: увесь прогрес, але без обкладинок роликів, давніх дописів і їхніх коментарів. Вони є лише у файлі.
 // Замість _ тут плюс: Telegram перетворює __ на курсив і псує код
 const cut=(L,n,c)=>(L||[]).slice(0,n).map((p,i)=>i<c||!p.m?p:{...p,m:[]});
-function slim(f){const s={...f},G=s.gr||{},W=G.w||[];for(const k of['keep','keepO','keepC','keepTs','ts','said'])delete s[k];if(s.bm)s.bm={...s.bm,box:null};s.posts=cut(s.posts,12,2);s.gr={...G,n:(G.n||[]).slice(0,10),w:cut(W.filter(p=>p.t!='town'),6,2).concat(cut(W.filter(p=>p.t=='town'),4,0))};return s}
+function slim(f){const s={...f},G=s.gr||{},W=G.w||[];for(const k of['keep','keepO','keepC','keepU','keepTs','ts','said'])delete s[k];if(s.bm)s.bm={...s.bm,box:null};s.posts=cut(s.posts,12,2);s.gr={...G,n:(G.n||[]).slice(0,10),w:cut(W.filter(p=>p.t!='town'),6,2).concat(cut(W.filter(p=>p.t=='town'),4,0))};return s}
 const MB=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function short(){if(game.S.seen)game.save();const s=slim(game.flat()),K=Object.keys(s.map||{}).slice(0,15),text=JSON.stringify({...s,map:K}),u=ZIP.pack(text,K.map(k=>MB(s.map[k])));
  // перевіряємо код одразу: якщо він не читається назад, віддаємо старий, довгий
@@ -46,7 +46,7 @@ async function take(t,f){let o;try{o=await unpack(t)}catch(e){got=null;const q=$
  got=o;say('mvS2','');const h=$('mvP');h.innerHTML=`<p style="margin-top:14px"><b>Знайдено прогрес</b></p>${sum(o.s)}${game.S.seen?`<p class="bad">Він замінить теперішній: день ${num(game.S.day)}, ${num(game.S.money)} ₴.</p>`:''}<div class="act"><button id="mvN">Не треба</button><button id="mvY" class="go">Перенести</button></div>`;
  $('mvN').onclick=()=>{got=null;h.textContent=''};$('mvY').onclick=put;$('mvY').scrollIntoView({block:'nearest'})}
 function put(){if(!got)return;const s={...got.s,ts:Date.now()};
- for(const k of['keepO','keepC'])if(s[k])s[k]={...s[k],ts:s.ts};s.keepTs=s.ts;// мітки часу мають збігатися з ts
+ for(const k of['keepO','keepC','keepU'])if(s[k])s[k]={...s[k],ts:s.ts};s.keepTs=s.ts;// мітки часу мають збігатися з ts
  try{const old=localStorage.getItem(KEY);if(old&&game.S.seen)localStorage.setItem(KEY+'-before',old);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){say('mvS2','Телефон не дав записати прогрес: бракує місця або сховище вимкнено.','bad');return}
  game.frozen=true;try{localStorage.setItem(PK,JSON.stringify(got.p||{}))}catch(e){}// без обкладинок роликів гра теж працює
  say('mvS2','Перенесено. Запускаю гру…','ok');location.reload()}

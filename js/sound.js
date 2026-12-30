@@ -2,7 +2,7 @@
 // Під водою берег глухне. Файл водойми підвантажується, коли гравець туди потрапляє.
 const AMB=(()=>{
 // водойма: чиї записи, гучність, крутість (океан нижчий і важчий)
-const PL={river:['river',1],lake:['lake',1],sea:['sea',1],ocean:['ocean',1],shoal:['sea',.85],ship:['ocean',.9],exp:['sea',.95]},
+const PL={river:['river',1],lake:['lake',1],sea:['sea',1],ocean:['ocean',1],shoal:['sea',.85],ship:['ocean',.9],exp:['sea',.95],atl:['ocean',.9],dream:['sea',1]},
 // голоси: назва, пауза від і до (с), гучність, коли: d удень, n уночі, a завжди
  VO={river:[['horn',14,34,.13,'a'],['bike',11,30,.12,'d'],['dog',22,55,.10,'a'],['toll',70,150,.12,'d']],lake:[['bird',7,18,.17,'d'],['duck',18,44,.15,'d'],['crow',26,60,.12,'d'],['frog',9,24,.13,'n'],['owl',16,40,.16,'n']],sea:[['gull',4,13,.17,'d'],['gull',22,50,.08,'n']],ocean:[['gull',26,60,.07,'d']]},SEAG={ocean:'sea'};
 let ac=null,bus,lp,out,cur='',L={},buf={},wait={},T=[],night,rain,seen=0;const V='40';
