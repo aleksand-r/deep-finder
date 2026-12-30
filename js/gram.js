@@ -39,6 +39,11 @@ function replyThx(S,p,i){if(p.r!=null)return null;const r=GTX.RTHX[i],k=r.k||(Ma
 // ---------- продане чуже: рішення кидається під час продажу, а правда спливає за кілька днів ----------
 const risk=(S,k)=>GTX.OWNER[k]?Math.min(.9,GTX.OWNER[k].risk+Math.min(.22,Math.log10(1+S.fol)*.05)):0;
 function sold(S,e,p){if(!ITEMS[e.k].own)return;S.gr.sold.push({k:e.k,c:e.c||0,p,at:S.day+2+(Math.random()*3|0),hit:Math.random()<risk(S,e.k)?1:0})}
+// річ за проханням продано вдень: обіцяне коштує довіри одразу, а на базарі власник помічає частіше, ніж уночі (NIGHT.risk .35)
+// базарна ціна речі з прохання: трохи більша за подяку без надбавок за довіру і менша, ніж уночі (NIGHT 1.6)
+const ASKB=1.2,askP=(e,c=e.c)=>Math.round(FEED.by(e.r).r*ASKB*(e.b?.7:FINDS.THX[c||0]));
+const ASKR=.6,vow=(S,e)=>e.r&&S.req.some(q=>q.id==e.r&&taken(q))?lateCost(S):0;
+function soldAsk(S,e,p){const a=FEED.by(e.r),v=vow(S,e),n=v?-trust(S,-v,a.who+': обіцяну річ продано'):0;close(S,S.req.find(q=>q.id==e.r)||{id:e.r},'day',{n});if(Math.random()<ASKR)leak(S,{k:e.k,c:e.c||0,p,who:a.who,sev:6,x:`${a.n}: ${v?'@аквалангіст обіцяє знайти й повернути':'прохання про допомогу бачили всі, і @аквалангіст теж'}. А сьогодні моя річ лежить на базарі з цінником. Як так?`});return n}
 // leak: правда, яка точно спливе (продане вночі чуже, підробка); власника, текст і вагу можна задати
 function leak(S,o){S.gr.sold.push({...o,at:S.day+2+(Math.random()*3|0),hit:1})}
 function scandal(S,s){S.gr.sc=(S.gr.sc||0)+1;const o=s.x?s:GTX.OWNER[s.k],who=s.who||owner(s.k),n=-trust(S,-(o.sev+Math.round(S.rep*.06)),who+': '+(s.why||'чужу річ продано')),f=Math.round(S.fol*.03);S.fol-=f;const p=world(S,{t:'bad',who,k:s.k,c:s.c,x:o.x,p:s.p,n,f:-f,m:comms([GTX.BADC],4,who),l:Math.round(20+S.fol*(.08+Math.random()*.08))});note(S,'bad',who,`скаржиться на тебе. ${n?'Довіра −'+n:'Довіра й так на нулі'}${f?', підписників −'+f:''}.`,{p:p.o})}
@@ -68,4 +73,4 @@ const feed=S=>S.posts.concat(S.gr.w).sort((a,b)=>b.d-a.d||b.o-a.o),find=(S,o)=>S
  unDM=S=>S.req.filter(q=>!q.v&&!q.sn).length+(S.nw==1&&S.film.ord?1:0)+(S.bm.u==1?1:0),seenDM=S=>{for(const q of S.req)q.sn=1;if(S.nw)S.nw=2;if(S.bm.u)S.bm.u=2},
  // чи відповів гравець: 0 ще ні, 1 так, undefined коли відповідати нема на що
  said=(S,n)=>{if(!n.to)return;if(n.to.p!=null){const p=find(S,n.to.p);return p&&(p.t=='thx'||p.t=='bad')?p.r==null?0:1:undefined}if(n.to.c){const q=S.req.find(q=>q.id==n.to.c);return q?taken(q)?1:0:undefined}};
-return{fresh,world,trust,mult,STEP,LOW,TOP,shady,lateCost,note,days,left,taken,has,accept,refuse,close,thanks,owner,replyThx,risk,sold,leak,replyBad,day,adopt,trend,kind,hot,HOT,feed,find,unread,unDM,seenDM,said,comms,fame,hash,any}})();
+return{fresh,world,trust,mult,STEP,LOW,TOP,shady,lateCost,note,days,left,taken,has,accept,refuse,close,thanks,owner,replyThx,risk,ASKR,askP,vow,sold,soldAsk,leak,replyBad,day,adopt,trend,kind,hot,HOT,feed,find,unread,unDM,seenDM,said,comms,fame,hash,any}})();

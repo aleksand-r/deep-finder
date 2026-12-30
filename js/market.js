@@ -41,7 +41,7 @@ const mapCost=o=>Math.round(EXPS[o.k]*1.1/100)*100,boxCost=k=>ITEMS[k].night;
 function day(S){const B=S.bm;if(!B.k){if(!GRAM.shady(S)){B.w=0;return 0}B.w++;if(!night(S)&&B.w<2)return 0;S.tod=3;B.k=S.day;B.q=0;B.u=1;SAY.hi.forEach(x=>line(S,x));stock(S);GRAM.note(S,'night',WHO,'пише тобі в приватні. Уночі, без підпису.',{n:1});return 1}
  sync(S);if(open(S))stock(S);return 0}
 // ---------- що й за скільки він бере. Довіра на ціну не впливає ----------
-const kind=(S,e)=>ITEMS[e.k].box||e.j||ITEMS[e.k].q!=null?'':e.r?'ask':ITEMS[e.k].own?'own':e.b?'':e.nb?'np':/art|val|uni/.test(FINDS.cat(S,e))?'art':'';
+const kind=(S,e)=>ITEMS[e.k].box||e.j||ITEMS[e.k].q!=null&&!e.r?'':e.r?'ask':ITEMS[e.k].own?'own':e.b?'':e.nb?'np':/art|val|uni/.test(FINDS.cat(S,e))?'art':'';
 const worth=e=>ITEMS[e.k].p*(e.b?FRAIL.SCRAP:WORTH[e.c||0])*(e.hand&&e.c>1?1.1:1),
  price=(S,e)=>{const t=kind(S,e);return!t?0:Math.round(t=='ask'?FEED.by(e.r).r*ASKK*(e.b?.7:FINDS.THX[e.c||0]):worth(e)*(t=='own'?OWN:t=='np'?NP:ART))},
 // шанс, що власник дізнається: уночі менший, ніж на базарі
