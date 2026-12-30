@@ -18,7 +18,9 @@ const near=(x,y,r=22)=>{let h=hit(x,y);for(let i=0;i<8&&!h;i++){const q=i%2?r:r*
 function hit(x,y){nd.set(x/SCR.w*2-1,1-y/SCR.h*2);ray.setFromCamera(nd,c);M.p.updateMatrixWorld(true);const h=ray.intersectObject(M.o,false)[0];return h||null}
 function scrub(h,k){lp.copy(h.point);M.o.worldToLocal(lp);const mn=U.uMn.value,iv=U.uIv.value,R=.34*M.r,p=[lp.x,lp.y,lp.z],lo=[],hi=[],ax=['x','y','z'];ax.forEach((q,i)=>{lo[i]=Math.max(0,Math.floor((p[i]-R-mn[q])*iv[q]*DN));hi[i]=Math.min(DN-1,Math.ceil((p[i]+R-mn[q])*iv[q]*DN))});
  for(let i=lo[2];i<=hi[2];i++)for(let j=lo[1];j<=hi[1];j++)for(let l=lo[0];l<=hi[0];l++){const d=Math.hypot(mn.x+(l+.5)/DN/iv.x-p[0],mn.y+(j+.5)/DN/iv.y-p[1],mn.z+(i+.5)/DN/iv.z-p[2])/R;if(d<1){const n=(i*DN+j)*DN+l;DIRT[n]=Math.max(0,DIRT[n]-k*255*(1-d*d))}}
- DTEX.needsUpdate=true;puff(h.point,2);let t=0;for(const n of pts)t+=DIRT[n];left=t/pts.length/255;if(left<at&&api.brk())crack();else if(left<.16)finish()}
+ DTEX.needsUpdate=true;puff(h.point,2);let t=0;for(const n of pts)t+=DIRT[n];left=t/pts.length/255;judge()}
+// поки світиться підказка, річ не домивається й не тріскає сама від тертя спереду: спершу гравець бачить стрілку щонайменше три секунди
+function judge(){if(tn.on&&tn.age<3)return;if(left<at&&api.brk())crack();else if(left<.16)finish()}
 function finish(){if(!e||e.c||melt)return;if(api.brk()){crack();return}melt=1}
 // зламана річ: справжні уламки з shard.js, кожен окремою формою; k від 0 (ціла) до 1 (розійшлися)
 let BR=null,brk=0;
@@ -32,7 +34,7 @@ let at=.5;function open(entry,o){if(!built)build();if(M)s.remove(M.p);drop();brk
 const on=()=>api&&api.active()&&!brk;
 // Підказка «поверни річ»: спереду вже чисто, а бруд лишився там, куди не видно. Стрілка блимає біля речі, палець показує, де й куди вести.
 // Перші три рази з'являється майже одразу, далі лише коли кілька секунд не вдається знайти бруд.
-let NP=[],rot=0;const tn={w:0,t:0,on:false,r0:0,key:'',el:document.getElementById('wkR'),hide(){this.on=false;this.key='';this.el.hidden=true},
+let NP=[],rot=0;const tn={w:0,t:0,on:false,age:0,r0:0,key:'',el:document.getElementById('wkR'),hide(){this.on=false;this.key='';this.el.hidden=true},
  look(){M.p.updateMatrixWorld(true);const q=M.o.matrixWorld.elements,s=[0,0,0];let f=0,fd=0,hd=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<pts.length;i++){const j=i*6,v=DIRT[pts[i]]/255,X=NP[j],Y_=NP[j+1],Z=NP[j+2],nx=q[0]*X+q[4]*Y_+q[8]*Z,ny=q[1]*X+q[5]*Y_+q[9]*Z,nz=q[2]*X+q[6]*Y_+q[10]*Z,k=Math.hypot(nx,ny,nz)||1;if(v>.35){hd++;s[0]+=nx/k;s[1]+=ny/k;s[2]+=nz/k}
    a.set(NP[j+3],NP[j+4],NP[j+5]).applyMatrix4(M.o.matrixWorld).project(c);const x=(a.x+1)*SCR.w/2,y=(1-a.y)*SCR.h/2;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   // чи чисте саме те, що видно: промені сіткою по речі
@@ -44,8 +46,9 @@ let NP=[],rot=0;const tn={w:0,t:0,on:false,r0:0,key:'',el:document.getElementByI
   const C=v?[[L.x1+52,cy-k*n/2],[L.x0-52,cy-k*n/2]]:[[L.x1+(k>0?40:40+n),cy],[L.x0-(k>0?40+n:40),cy],[cx-k*n/2,L.y1+58],[cx-k*n/2,L.y0-40]];
   for(const lim of[1,0])for(const[x,y]of C){const xe=v?x:x+k*n,ye=v?y+k*n:y;if(Math.min(x,xe)<34||Math.max(x,xe)>W-34||lim&&(Math.min(y,ye)<T0||Math.max(y,ye)>T1-26)||!lim&&(Math.min(y,ye)<60||Math.max(y,ye)>SCR.h-90)||near(x,y))continue;return{x,y,v,k,n}}return null},
  tick(dt){if(!M||!e||e.c||e.b||melt||brk||heal||!on()){if(this.on)this.hide();this.w=0;return}
-  if(this.on&&rot-this.r0>.7){this.hide();this.w=0;api.turn.ok();return}
-  if((this.t-=dt)>0)return;this.t=.3;const L=this.look();if(!L.ok){this.w=0;if(this.on)this.hide();return}this.w+=.3;if(this.on)return;if(this.w<(api.turn.n()<3?.6:4.5))return;const p=this.place(L);if(!p)return;this.on=true;this.r0=rot;
+  // стрілка світиться, доки річ справді не почнуть повертати; тертя її не ховає
+  if(this.on){this.age+=dt;if(rot-this.r0>.7){this.hide();this.w=0;api.turn.ok();judge()}else if(this.age>=3&&(left<.16||left<at&&api.brk()))judge();return}
+  if((this.t-=dt)>0)return;this.t=.3;const L=this.look();if(!L.ok){this.w=0;return}this.w+=.3;if(this.w<(api.turn.n()<3?.6:4.5))return;const p=this.place(L);if(!p)return;this.on=true;this.age=0;this.r0=rot;
   const E=this.el,m=p.v?'translate(-50%,-50%) rotate('+(p.k>0?90:-90)+'deg)':'translate(-50%,-50%) scaleX('+p.k+')';E.className=(api.touch?'byf':'bym')+(api.calm()?' calm':'');E.style.cssText=`left:${p.x+(p.v?0:p.k*p.n/2)}px;top:${p.y+(p.v?p.k*p.n/2:0)}px;--dx:${p.v?0:p.k*p.n}px;--dy:${p.v?p.k*p.n:0}px`;E.firstElementChild.style.transform=m;E.hidden=false}};
 cv.addEventListener('pointerdown',v=>{if(!on()||drag)return;v.preventDefault();const h=!e.c&&!melt&&near(SCR.x(v),SCR.y(v));drag={id:v.pointerId,x:SCR.x(v),y:SCR.y(v),s:!!h};if(h)scrub(h,.3);try{cv.setPointerCapture(v.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',v=>{if(!on()||!drag||v.pointerId!=drag.id)return;const dx=SCR.x(v)-drag.x,dy=SCR.y(v)-drag.y,l=Math.hypot(dx,dy);if(l<2)return;idleT=0;if(drag.s){const n=Math.min(4,Math.ceil(l/16));for(let i=1;i<=n;i++){const h=near(drag.x+dx*i/n,drag.y+dy*i/n);if(h&&!melt&&!brk&&!e.c)scrub(h,.42)}if(performance.now()-sT>95){sT=performance.now();api.sound()}if(!drag)return;api.ui()}
@@ -64,4 +67,4 @@ function draw(dt,R,calm){light(dt);tn.tick(dt);const w=SCR.w,h=SCR.h,as=w/h;c.as
  if(heal&&heal>.55&&api.brk()){U.uFix.value=0;crack()}
  if(heal){heal=Math.min(1,heal+dt*.62);U.uFix.value=heal;if(heal>=1){heal=0;e.c=api.level;api.done(2)}}
  const P=foam.geometry.attributes.position;FP.forEach((f,i)=>{if(f.t>0){f.t-=dt;f.v.y-=dt*.7;f.p.addScaledVector(f.v,dt);if(f.t<=0)f.p.y=-99}P.setXYZ(i,f.p.x,f.p.y,f.p.z)});P.needsUpdate=true;POST.render(R,s,c)}
-return{probe:()=>{const v=M.p.position.clone().project(c);return[(v.x+1)*SCR.w/2,(1-v.y)*SCR.h/2,D]},room(){if(!built)build();foam.visible=false;if(M){s.remove(M.p);drop();M=null}return{s}},light,dim,open,draw,finish,fix(level){if(e.c==1&&!e.b&&!heal){api.level=level;heal=.001}},close(){tn.hide();api=null;drag=null;U.uAmt.value=U.uFix.value=0},get clean(){return 1-Math.max(0,(left-.16)/.84)},get busy(){return !!(heal||melt||brk)},get entry(){return e},hit,scrub,tn,get left(){return left}}})();
+return{probe:()=>{const v=M.p.position.clone().project(c);return[(v.x+1)*SCR.w/2,(1-v.y)*SCR.h/2,D]},room(){if(!built)build();foam.visible=false;if(M){s.remove(M.p);drop();M=null}return{s}},light,dim,open,draw,finish,fix(level){if(e.c==1&&!e.b&&!heal){api.level=level;heal=.001}},close(){tn.hide();api=null;drag=null;U.uAmt.value=U.uFix.value=0},get clean(){return Math.min(tn.on?.97:1,1-Math.max(0,(left-.16)/.84))},get busy(){return !!(heal||melt||brk)},get entry(){return e},hit,scrub,tn,get left(){return left}}})();

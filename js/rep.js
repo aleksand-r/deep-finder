@@ -3,11 +3,15 @@
 // S.lq: позначки, про які ще не показано картку.
 const REP=(()=>{
 const TOP=100,AT=[30,60,100],CITY=['Новенький','Добра душа','Гордість району','Легенда міста'],PORT=['Новенький','Контрабандист','Тінь причалу','Привид порту'];
-const sv=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,IC={c:sv('<path d="M12 20S4 15 4 9.500A4 4 0 0112 7a4 4 0 018 2.500C20 15 12 20 12 20z"/>'),p:sv('<path d="M20 14.800A8.500 8.500 0 019.200 4 8.500 8.500 0 1020 14.800z"/>'),o:sv('<path d="M12 5l7 7-7 7-7-7z"/>')};
+const sv=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,IC={c:sv('<path d="M12 20S4 15 4 9.500A4 4 0 0112 7a4 4 0 018 2.500C20 15 12 20 12 20z"/>'),p:sv('<path d="M2 16.200c2.200-1.500 4.300-2.200 5-2.300C7.200 9 8 5.400 10 5c.800 0 1.200.600 2 .600s1.200-.600 2-.600c2 .400 2.800 4 3 8.900.700.100 2.800.800 5 2.300-2.500 1.700-6 2.600-10 2.600s-7.500-.900-10-2.600z"/>'),o:sv('<path d="M12 5l7 7-7 7-7-7z"/>')};
 const lv=v=>AT.filter(a=>v>=a).length,city=S=>Math.max(0,S.rep),port=S=>Math.max(0,-S.rep),side=r=>r>0?'c':r<0?'p':'o',
  name=r=>r<0?PORT[lv(-r)]:CITY[lv(r)],
  // словами, що означає рух: b місце на шкалі до нього
- mv=(b,n)=>n>0?b>=TOP?'довіра повна':b<0?'порт\u00a0−'+n:'довіра\u00a0+'+n:n<0?b<=-TOP?'порт: вище нікуди':b>0?'довіра\u00a0−'+-n:'порт\u00a0+'+-n:'репутація без змін',
+ // крок ліворуч за вчинок це плюс порту, а втрачена довіра (loss: строк, відмова, ціна квитка) лишається мінусом
+ mv=(b,n,loss)=>n>0?b>=TOP?'довіра повна':'довіра\u00a0+'+n:n<0?loss?'довіра\u00a0−'+-n:b<=-TOP?'порт: вище нікуди':'порт\u00a0+'+-n:'репутація без змін',
+ // те саме значком: сердечко або капелюх зі своїм плюсом
+ st=(b,n)=>n>0&&b<TOP||n<0&&b>-TOP?`<span class="stp ${n>0?'c':'p'}">${IC[n>0?'c':'p']}+${Math.abs(n)}</span>`:mv(b,n),
+ HB=IC.c.replace('<svg','<svg class="bi"'),HAT=IC.p.replace('<svg','<svg class="bi"'),
  Mv=(b,n)=>{const t=mv(b,n);return t[0].toUpperCase()+t.slice(1)};
 // що дає позначка назавжди
 const GIVE={c:['Подяки за прохання більші на 10 %','Подяки за прохання більші на 20 %','Подяки за прохання більші на 30 %'],p:['Пан Ніхто дурить із грішми вдвічі рідше','Власники дізнаються вдвічі рідше, менше підробок і фальшивих карт','Пан Ніхто більше не дурить, а його скрині дешевші на 15 %']};
@@ -23,4 +27,4 @@ function move(S,n,e){const a=S.rep;let b=Math.max(-TOP,Math.min(TOP,a+n));if(e==
 function adopt(S,o){if(S.rp!=null&&Math.max(0,S.rp)==S.rep)S.rep=S.rp;delete S.rp;S.rep=Math.max(-TOP,Math.min(TOP,Math.round(S.rep)||0));const old=!(o&&o.rk);S.rk={c:0,p:0,...S.rk};if(!Array.isArray(S.lq))S.lq=[];
  S.rk.c=Math.max(S.rk.c,lv(city(S)),old&&S.rep>=90?3:old&&S.rep>=70?2:0);S.rk.p=Math.max(S.rk.p,lv(port(S)));if(o&&o.gear&&old&&(o.seen||o.day>1))S.rnw=1}
 const pack=S=>({rep:city(S),rp:S.rep});
-return{TOP,AT,CITY,PORT,IC,GIVE,lv,city,port,side,name,mv,Mv,badge,label,scale,move,adopt,pack}})();
+return{TOP,AT,CITY,PORT,IC,GIVE,lv,city,port,side,name,mv,Mv,st,HB,HAT,badge,label,scale,move,adopt,pack}})();

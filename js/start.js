@@ -16,6 +16,7 @@ const I=(n,c='',s='')=>`<img alt="" class="${c}" src="${n}"${s?` style="${s}"`:'
 const SC={finds:()=>bg('loc_river')+it('keys','fl a1')+it('watch','fl a2')+`<i class="net">${'<svg viewBox="0 0 24 24"><path d="M7 7a5 4 0 0110 0M4 7h16l-2 14H6zM9 7l-1 14M15 7l1 14M5 14h14"/></svg>'}</i>`,
  gear:m=>bg('loc_river','dm')+pop('+'+m(180),'c1')+['mask','fins','torch','tank'].map((k,i)=>g(k,'gx',`left:${7+i*23}%;animation-delay:${.7+i*.35}s`)).join(''),
  work:()=>bg('st_mus','dm')+it('watch1','wk d')+it('watch','wk c')+FING+pop('дорожче','c2'),
+ crew:()=>{const f=(n,c)=>`<span class="face ${c}" style="background:${FEED.color(n)}">${n[0]}</span>`;return bg('st_mus','dm')+it('watch1','cr0')+it('watch','cr1')+f('Тарас','f1')+f('Віра','f2')+pop('Тарас миє','n1')+pop('пані Віра лагодить','n2')},
  feed:()=>bg('loc_river','dm')+'<span class="bb l">Ключі впустила з причалу. Допоможеш?</span>'+it('keys','gv')+'<span class="bb r">Дякую, золотий ти мій! ♥</span>',
  trip:()=>bg('loc_river')+bg('loc_lake','x1')+bg('loc_sea','x2')+pop('Річка','p0')+pop('Озеро','p1')+pop('Море','p2'),
  mus:m=>bg('st_mus','zm')+[1,2,3].map(i=>pop('+'+m(20*i),'tk t'+i)).join(''),
@@ -29,6 +30,7 @@ const CARD={finds:['Знахідки','Усе підняте з дна лежи�
  gear:['Крамниця','Тепер є за що купувати: спорядження дає більше повітря, швидкості й світла.','gear'],
  feed:['Deep Wave','Тут люди пишуть, що вони загубили, а ти знаходиш. Що більше довіри, то кращі ціни.','feed'],
  work:['Майстерня','Потри річ пальцем, щоб змити намул. Чиста коштує дорожче, а полагоджена ще більше.','work'],
+ crew:['Найми майстрів','Не хочеш мити сам? Тарас миє знахідки, а пані Віра лагодить чисті, поки ти пірнаєш. Платиш за занурення, і лише тоді, коли є робота.','','','Для ремонту потрібен набір майстра: % у «Крамниці». Полагоджене продається ще дорожче.'],
  trip:['Мандри','Далі за річкою озеро, море й океан. Тут видно, чого бракує, щоб туди потрапити.','trip'],
  mus:['Музей','Можна відкрити власну залу: ставиш знахідки на стенди, а люди платять за квитки.','mus'],
  air:['Стеж за повітрям','Цього разу тебе просто підняло на берег. Надалі без повітря губитиметься половина знахідок.','','Без повітря тебе піднімає на берег, а половина знахідок лишається на дні. Жовта риска показує, скільки треба на дорогу вгору.'],
@@ -40,7 +42,7 @@ return{TB,LOCKI,all,LOCK_,CARD,SC,cnt,
   const ui=(k,h,a)=>{busy=k;B.innerHTML=`<div>${h}<div class="act">${a}</div></div>`;B.hidden=false;const b=B.querySelector('.go');b&&b.focus({preventScroll:true})},
   close=()=>{if(!busy)return;busy='';B.hidden=true;B.innerHTML='';cool=1.2;const f=after;after=null;if(f)f()};
   // картка: live перегляд із налаштувань не веде в розділ
-  function show(k,o={}){const[t,x0,to,x1]=CARD[k],x=o.live&&x1||x0;after=o.after||null;c.icons([['watch',1],['watch',0]]);S().cd[k]=1;ui(k,`<div class="scn s-${k}" aria-hidden="true">${SC[k](c.money)}</div><h2>${k=='feed'?`<small>${o.nw?'Відкрито місцеву соцмережу':'Місцева соцмережа'}</small>`:o.nw?'<small>Відкрито</small>':''}${t}</h2><p>${x}</p>`,!o.live&&to?'<button data-c="x">Пізніше</button><button class="go" data-c="go">Спробувати</button>':`<button class="go" data-c="x">${o.ok||'Зрозуміло'}</button>`);if(!o.live){c.save();c.sfx.pop(1)}}
+  function show(k,o={}){const[t,x0,to,x1,x2]=CARD[k],x=o.live&&x1||x0;after=o.after||null;c.icons([['watch',1],['watch',0]]);S().cd[k]=1;ui(k,`<div class="scn s-${k}" aria-hidden="true">${SC[k](c.money)}</div><h2>${k=='feed'?`<small>${o.nw?'Відкрито місцеву соцмережу':'Місцева соцмережа'}</small>`:o.nw?'<small>Відкрито</small>':''}${t}</h2><p>${x}${x2?`<b class="cx">${x2.replace('%',c.money(GEAR.tools.c[0]))}</b>`:''}</p>`,!o.live&&to?'<button data-c="x">Пізніше</button><button class="go" data-c="go">Спробувати</button>':`<button class="go" data-c="x">${o.ok||'Зрозуміло'}</button>`);if(!o.live){c.save();c.sfx.pop(1)}}
   function level(q){const k=q[0],n=+q[1];ui('lv',`<div class="lvh ${k}">${REP.IC[k]}</div><h2><small class="${k}">${k=='c'?'Нове ім\'я в місті':'Нове ім\'я в порту'}</small>${REP[k=='c'?'CITY':'PORT'][n]}</h2><p>${LV[q]}</p>${REP.scale(S())}<p class="ask">${REP.GIVE[k][n-1]}. Це назавжди.</p>`,'<button class="go" data-c="x">Чудово</button>');c.sfx.pop(1)}
   function open(k){const s=S();s.op[k]=1;s.opd=s.opd&&s.opd[0]==s.day?[s.day,s.opd[1]+1]:[s.day,1];nw=k;c.draw();show(k,{nw:1})}
   function tap(k){const L=LOCK_(S(),c.money)[k];if(L.ok){open(k);return}ui('l',`<div class="lh">${LOCKI}</div><h2>${L.n}</h2><p>${L.w}</p><p class="ask">Щоб відкрити, ${L.ask}.</p>${L.p?`<div class="lp"><u><i style="width:${Math.min(1,L.p[0]/L.p[1])*100}%"></i></u><span>${L.p[2]}</span></div>`:''}`,'<button class="go" data-c="x">Зрозуміло</button>');c.sfx.tick()}
@@ -48,6 +50,6 @@ return{TB,LOCKI,all,LOCK_,CARD,SC,cnt,
   addEventListener('keydown',e=>{if(busy&&e.code=='Escape'){e.stopPropagation();close()}},true);
   return{lk,tap,show,close,open,get on(){return!!busy},get nw(){return nw},seen:k=>{if(nw==k)nw=''},
    // нові розділи з'являються по одному й не більше двох за день
-   tick(dt){if(busy||(cool-=dt)>0)return;const s=S();if(s.lq.length){const q=s.lq.pop();s.lq=s.lq.filter(x=>x[0]!=q[0]);level(q);c.save();return}if(s.opd&&s.opd[0]==s.day&&s.opd[1]>1)return;cool=.5;const L=LOCK_(s,c.money),k=TB.find(k=>!s.op[k]&&L[k].ok);if(k)open(k)},wait:t=>{cool=Math.max(cool,t)},
+   tick(dt){if(busy||(cool-=dt)>0)return;const s=S();if(s.lq.length){const q=s.lq.pop();s.lq=s.lq.filter(x=>x[0]!=q[0]);level(q);c.save();return}if(!s.cd.crew&&!(s.team.w&&s.team.r)&&c.at()=='work'){show('crew');return}if(s.opd&&s.opd[0]==s.day&&s.opd[1]>1)return;cool=.5;const L=LOCK_(s,c.money),k=TB.find(k=>!s.op[k]&&L[k].ok);if(k)open(k)},wait:t=>{cool=Math.max(cool,t)},
    // у налаштуваннях: усе, що вже відкрито
-   list:()=>Object.keys(CARD).filter(k=>TB.includes(k)?S().op[k]:S().cd[k]||{air:S().bo,tank:S().gear.tank,boat:S().gear.boat,sub:S().gear.sub}[k])}}}})();
+   list:()=>Object.keys(CARD).filter(k=>TB.includes(k)?S().op[k]:S().cd[k]||{crew:S().op.work,air:S().bo,tank:S().gear.tank,boat:S().gear.boat,sub:S().gear.sub}[k])}}}})();

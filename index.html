@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts/fonts.css?v=70fff15e">
 <link rel="stylesheet" href="style.css?v=5f33f811">
-<link rel="stylesheet" href="new.css?v=2e314f3a"></head><body>
+<link rel="stylesheet" href="new.css?v=b00242ed"></head><body>
 <canvas id="c" aria-label="Підводний світ річки"></canvas>
 <div id="mask"></div><div id="cold"></div><div id="dark"></div><div id="flash"></div>
 
@@ -60,8 +60,9 @@
 
 <section id="turn" role="dialog" aria-modal="true" aria-labelledby="turnT" hidden><div><h2 id="turnT">Вимкни автоповорот</h2><p id="turnP"></p><ol><li>Проведи пальцем униз від правого верхнього кута екрана.</li><li>Натисни замок із круглою стрілкою, щоб він засвітився.</li><li>Повернися в гру й поверни телефон верхом уліво.</li></ol><button id="turnX" class="go">Зрозуміло</button></div></section>
 
-<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div><header><h2 id="setT">Налаштування</h2><button id="setX">Закрити</button></header><div class="sb"><h3>Гучність: <span id="volT" role="status"></span></h3><div class="vol"><button id="volM" aria-label="Тихіше">−</button><div id="volB" class="vb" role="slider" tabindex="0" aria-label="Гучність" aria-valuemin="0" aria-valuemax="10"></div><button id="volP" aria-label="Гучніше">+</button></div><p id="volN"></p><h3 id="senH" class="s2">Чутливість: <span id="senT" role="status"></span></h3><div class="vol"><button id="senM" aria-label="Повільніше">−</button><div id="senB" class="vb" role="slider" tabindex="0" aria-label="Чутливість" aria-valuemin="1" aria-valuemax="10"></div><button id="senP" aria-label="Швидше">+</button></div><button id="tipO">Показати підказки знову</button><button id="ltO" aria-pressed="false">Легка графіка: <span>вимкнено</span></button><p id="ltN">Менше тіней і простіша картинка. Увімкни, якщо гра смикається або телефон гріється.</p><h3 class="s2">Збереження</h3><p id="svS" role="status"></p><button id="movO">Код збереження</button><div id="inst" hidden></div><div id="how2"></div><div id="keysL"></div><div id="rs" hidden></div></div></div></section>
+<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div><header><h2 id="setT">Налаштування</h2><button id="setX">Закрити</button></header><div class="sb"><h3>Гучність: <span id="volT" role="status"></span></h3><div class="vol"><button id="volM" aria-label="Тихіше">−</button><div id="volB" class="vb" role="slider" tabindex="0" aria-label="Гучність" aria-valuemin="0" aria-valuemax="10"></div><button id="volP" aria-label="Гучніше">+</button></div><p id="volN"></p><h3 id="senH" class="s2">Чутливість: <span id="senT" role="status"></span></h3><div class="vol"><button id="senM" aria-label="Повільніше">−</button><div id="senB" class="vb" role="slider" tabindex="0" aria-label="Чутливість" aria-valuemin="1" aria-valuemax="10"></div><button id="senP" aria-label="Швидше">+</button></div><button id="tipO">Показати підказки знову</button><button id="ltO" aria-pressed="false">Легка графіка: <span>вимкнено</span></button><p id="ltN">Менше тіней і простіша картинка. Увімкни, якщо гра смикається або телефон гріється.</p><h3 class="s2">Збереження</h3><p id="svS" role="status"></p><button id="movO">Код збереження</button><button id="repO" hidden>Повідомити про помилку</button><div id="inst" hidden></div><div id="how2"></div><div id="keysL"></div><div id="rs" hidden></div></div></div></section>
 
+<section id="rep" role="dialog" aria-modal="true" aria-labelledby="repT" hidden><div><header><h2 id="repT">Написати автору</h2><button id="repX">Закрити</button></header><div class="sb" id="repB"></div></div></section>
 <section id="mov" role="dialog" aria-modal="true" aria-labelledby="movT" hidden><div><header><h2 id="movT">Код збереження</h2><button id="movX">Закрити</button></header><div class="sb" id="movB"></div></div></section>
 
 <section id="work" hidden>
@@ -127,12 +128,12 @@
 <script src="js/shade.js?v=25dab7cd"></script>
 <script src="js/post.js?v=ce67244f"></script>
 <script src="js/gram-data.js?v=d89c6104"></script>
-<script src="js/rep.js?v=5508b6b7"></script>
+<script src="js/rep.js?v=d5f5c9e3"></script>
 <script src="js/gram.js?v=ff6e698a"></script>
 <script src="js/feed.js?v=754642bf"></script>
 <script src="js/trip.js?v=044a90b3"></script>
 <script src="js/film.js?v=3dd05adb"></script>
-<script src="js/tools.js?v=fb6227aa"></script><script src="js/work.js?v=d3140105"></script>
+<script src="js/tools.js?v=fb6227aa"></script><script src="js/work.js?v=f677541f"></script>
 <script src="js/frail.js?v=8b8beb98"></script>
 <script src="js/uniq.js?v=93f28eff"></script>
 <script src="js/finds.js?v=296266d3"></script>
@@ -143,15 +144,16 @@
 <script src="js/folk.js?v=114cb844"></script>
 <script src="js/mus3d.js?v=daa54b26"></script>
 <script src="js/sub.js?v=78d5da46"></script>
-<script src="js/gram-ui.js?v=86678382"></script>
+<script src="js/gram-ui.js?v=50ff0d13"></script>
 <script src="js/mus-ui.js?v=96371f08"></script>
 <script src="js/sound.js?v=6c345eb5"></script>
-<script src="js/start.js?v=d9b16ded"></script>
+<script src="js/start.js?v=06bd593c"></script>
 <script src="js/ach.js?v=4a62f85f"></script>
 <script src="js/raise.js?v=e50794d4"></script>
-<script src="js/cards.js?v=623e4fcc"></script>
-<script src="js/game.js?v=fbc7d292"></script>
+<script src="js/cards.js?v=2c50a4d2"></script>
+<script src="js/game.js?v=f5d2b885"></script>
 <script src="js/title.js?v=080514a3"></script>
 <script src="js/zip.js?v=1e369e6c"></script>
 <script src="js/move.js?v=3b05496c"></script>
+<script src="js/report.js?v=da89ba68"></script>
 </body></html>
