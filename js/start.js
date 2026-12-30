@@ -23,12 +23,15 @@ const SC={finds:()=>bg('loc_river')+it('keys','fl a1')+it('watch','fl a2')+`<i c
  tank:()=>bg('st_sea','dm')+g('tank','tki')+dial('fi')+pop('на воді: лише вдих','c3')+pop('берег або човен: повний балон','c4'),
  boat:()=>bg('st_sea')+g('boat','bt')+pop('Мілина','p1')+pop('«Оріон»','p2'),
  sub:()=>bg('st_sub','zm')};
+// Дві колонки про чужу річ: обидва шляхи рівноцінні, чорний ринок лише натяком. d: числа саме цієї речі, у налаштуваннях їх немає
+const WAYS=d=>`<div class="ways"><section class="wg"><h3>Повернути</h3><ul><li>${d?`Подяка <b>${d.r}</b> і довіра`:'Подяка й довіра'}</li><li>Більша довіра: вищі ціни за твої речі</li><li>Без довіри не відкрити озеро, море й океан</li></ul></section><section class="ws"><h3>Продати</h3><ul><li>${d?`<b>${d.p}</b> одразу`:'Більше грошей одразу'}</li><li>Власник може впізнати річ, і&nbsp;довіра впаде</li><li>Кажуть, і&nbsp;на цьому шляху є свої знайомства й&nbsp;заробіток</li></ul></section></div>`;
 const CARD={finds:['Знахідки','Усе підняте з дна лежить тут. Продай річ або поверни власнику, якщо на ній сердечко.','finds'],
  gear:['Крамниця','Тепер є за що купувати: спорядження дає більше повітря, швидкості й світла.','gear'],
  feed:['Deep Wave','Тут люди пишуть, що вони загубили, а ти знаходиш. Що більше довіри, то кращі ціни.','feed'],
  work:['Майстерня','Потри річ пальцем, щоб змити намул. Чиста коштує дорожче, а полагоджена ще більше.','work'],
  trip:['Мандри','Далі за річкою озеро, море й океан. Тут видно, чого бракує, щоб туди потрапити.','trip'],
  mus:['Музей','Можна відкрити власну залу: ставиш знахідки на стенди, а люди платять за квитки.','mus'],
+ two:['Повернути чи продати?','У цієї речі є власник. Як учинити, вирішуєш ти, і щоразу можна інакше.','','У деяких речей є власник. Як учинити, вирішуєш ти, і щоразу можна інакше.'],
  air:['Стеж за повітрям','Цього разу тебе просто підняло на берег. Надалі без повітря губитиметься половина знахідок.','','Без повітря тебе піднімає на берег, а половина знахідок лишається на дні. Жовта риска показує, скільки треба на дорогу вгору.'],
  tank:['Балон','На поверхні ти вдихаєш лише в легені. Балон наповнюється на березі або на човні.'],
  boat:['Човен','Вийди в море й обери точку на мапі. На човні можна поповнити балон і скласти знахідки.'],
@@ -38,7 +41,7 @@ return{TB,LOCKI,all,LOCK_,CARD,SC,cnt,
   const ui=(k,h,a)=>{busy=k;B.innerHTML=`<div>${h}<div class="act">${a}</div></div>`;B.hidden=false;const b=B.querySelector('.go');b&&b.focus({preventScroll:true})},
   close=()=>{if(!busy)return;busy='';B.hidden=true;B.innerHTML='';cool=1.2;const f=after;after=null;if(f)f()};
   // картка: live перегляд із налаштувань не веде в розділ
-  function show(k,o={}){const[t,x0,to,x1]=CARD[k],x=o.live&&x1||x0;after=o.after||null;c.icons([['watch',1],['watch',0]]);S().cd[k]=1;ui(k,`<div class="scn s-${k}" aria-hidden="true">${SC[k](c.money)}</div><h2>${k=='feed'?`<small>${o.nw?'Відкрито місцеву соцмережу':'Місцева соцмережа'}</small>`:o.nw?'<small>Відкрито</small>':''}${t}</h2><p>${x}</p>`,!o.live&&to?'<button data-c="x">Пізніше</button><button class="go" data-c="go">Спробувати</button>':`<button class="go" data-c="x">${o.ok||'Зрозуміло'}</button>`);if(!o.live){c.save();c.sfx.pop(1)}}
+  function show(k,o={}){const[t,x0,to,x1]=CARD[k],x=o.live&&x1||x0;after=o.after||null;c.icons([['watch',1],['watch',0]]);S().cd[k]=1;if(k=='two'){ui(k,`<h2>${t}</h2><p>${x}</p>${WAYS(o.d)}`,'<button class="go" data-c="x">Зрозуміло</button>');if(!o.live){c.save();c.sfx.pop(1)}return}ui(k,`<div class="scn s-${k}" aria-hidden="true">${SC[k](c.money)}</div><h2>${k=='feed'?`<small>${o.nw?'Відкрито місцеву соцмережу':'Місцева соцмережа'}</small>`:o.nw?'<small>Відкрито</small>':''}${t}</h2><p>${x}</p>`,!o.live&&to?'<button data-c="x">Пізніше</button><button class="go" data-c="go">Спробувати</button>':`<button class="go" data-c="x">${o.ok||'Зрозуміло'}</button>`);if(!o.live){c.save();c.sfx.pop(1)}}
   function open(k){const s=S();s.op[k]=1;s.opd=s.opd&&s.opd[0]==s.day?[s.day,s.opd[1]+1]:[s.day,1];nw=k;c.draw();show(k,{nw:1})}
   function tap(k){const L=LOCK_(S(),c.money)[k];if(L.ok){open(k);return}ui('l',`<div class="lh">${LOCKI}</div><h2>${L.n}</h2><p>${L.w}</p><p class="ask">Щоб відкрити, ${L.ask}.</p>${L.p?`<div class="lp"><u><i style="width:${Math.min(1,L.p[0]/L.p[1])*100}%"></i></u><span>${L.p[2]}</span></div>`:''}`,'<button class="go" data-c="x">Зрозуміло</button>');c.sfx.tick()}
   B.onclick=e=>{if(e.target==B){close();return}const b=e.target.closest('[data-c]');if(!b)return;const k=busy;if(b.dataset.c=='go'){after=null;close();nw='';c.go(CARD[k][2])}else close()};

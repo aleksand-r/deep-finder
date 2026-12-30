@@ -200,3 +200,8 @@
 /* Deep Wave */
 .ig{background:linear-gradient(150deg,#58e6c8,#1d9fd6 52%,#3b46b8)}
 html:not(.short) #title .full{margin-left:calc(var(--lw)/2);transform:translateX(-50%)}
+/* три кнопки під річчю на вузькому екрані: перша на весь рядок, щоб суми й ризик не обрізались */
+@media(max-width:560px){html:not(.short) #work .act{flex-wrap:wrap}html:not(.short) #work .act button:first-child:nth-last-child(3){flex:1 0 100%}}
+/* картка «Повернути чи продати?» */
+#card>div:has(.ways){width:min(100%,560px)}#card .ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 16px 0;text-align:left}.ways section{padding:11px 12px 12px;border-radius:10px;background:#0d1b2e;border-top:4px solid #dff1fb}.ways .ws{border-color:var(--sun)}.ways h3{margin:0 0 7px;font:800 17px/1.1 var(--num);color:#dff1fb}.ways .ws h3{color:var(--sun)}.ways ul{margin:0;padding:0;list-style:none}.ways li{font:400 14px/1.35 Onest,sans-serif;color:#d3e1ed;text-wrap:pretty}.ways li+li{margin-top:6px}.ways b{color:#fff;font-weight:700}
+.short #card>div:has(.ways){width:min(100%,640px);padding-bottom:14px}.short #card>div:has(.ways) .act{margin-top:12px}
