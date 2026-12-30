@@ -102,7 +102,7 @@ function step(dt,best){const w=wk();tgt=null;if(!w)return false;const p=me.p,t=U
  if(best&&!job&&tgt&&best.p.distanceTo(p)<bd*.8)tgt=null;
  const b=$('take');
  if(job&&(job.q.o.distanceTo(p)>11||tgt&&tgt!=job.q&&job.q.o.distanceTo(p)>4.6)){job.q.t=job.t;job=null}
- if(job){const q=job.q,d=q.o.distanceTo(p),far=d>(q.k=='a'?6.6:4.6),F=fx();b.hidden=false;const pc=Math.min(99,Math.floor(job.t/q.s*100)),v=far?'Swim closer':pc+'% done';if(b.textContent!=v)b.textContent=v;if(!far){job.t+=dt;work(q,job.t/q.s,dt,F)}F.a.tick(dt,5,-999);F.b.tick(dt,-.25,-999);if(job.t>=q.s)finish(q);return true}
+ if(job){const q=job.q,d=q.o.distanceTo(p),far=d>(q.k=='a'?6.6:4.6),F=fx();b.hidden=false;b.classList.add('nk');const pc=Math.min(99,Math.floor(job.t/q.s*100)),v=far?'Swim closer':pc+'% done';if(b.textContent!=v)b.textContent=v;if(!far){job.t+=dt;work(q,job.t/q.s,dt,F)}F.a.tick(dt,5,-999);F.b.tick(dt,-.25,-999);if(job.t>=q.s)finish(q);return true}
  if(spk&&spk.l==CUR){spk.a.tick(dt,5,-999);spk.b.tick(dt,-.25,-999)}
  if(tgt){b.hidden=false;if(b.textContent!=tgt.v)b.textContent=tgt.v;return true}
  if(w.pts.length&&(beaT-=dt)<0&&p.y<-3){beaT=26;if(hinted++<3)c.say('Work spots glow gold and are marked on the map. Left: '+w.pts.length+'.',5)}

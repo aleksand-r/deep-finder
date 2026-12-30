@@ -402,3 +402,13 @@ button.back,.mh button.back,#np .act .back{--f:#ffa39b;--e:#ffa39b;color:#380d07
 /* вибір мови */
 .lng{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lng button{min-height:44px;--f:var(--win)}.lng button[aria-pressed=true]{--f:#1f5a46;--e:#6fe3a4}#lngN{margin:7px 0 0;font-size:14px;color:var(--dim)}#lngO{margin-bottom:16px}
 html[lang=en] .rst_ .f b{max-width:80px}
+
+/* клавіші на комп'ютері: data-k ставить game.js лише коли є мишка */
+#kys{display:none}
+html:not(.touch) #hud [data-k]:not(.nk):after,html:not(.touch) #drm.swim #drS:after,#kys kbd{content:attr(data-k);display:inline-block;box-sizing:border-box;min-width:21px;height:21px;padding:0 6px;border:1.5px solid;border-bottom-width:3px;border-radius:5px;font:700 12.5px/17px var(--num);text-align:center;vertical-align:middle;white-space:nowrap}
+html:not(.touch) #hud [data-k]:not(#rec):after{margin-left:8px}html:not(.touch) #drm.swim #drS:after{content:"Esc";margin-left:8px}
+html:not(.touch) #hud #miniB:after{position:absolute;right:5px;bottom:5px;margin:0;background:#0f1b2ee0;color:#dff1fb;border-color:#6d99b8}
+html:not(.touch) #ashore.hot:not(.off):not(.nk){animation:kyHot 1.3s ease-in-out infinite}@keyframes kyHot{50%{background:#ffd447;--f:#ffd447}}@media(prefers-reduced-motion:reduce){html:not(.touch) #ashore.hot{animation:none!important;background:#ffd447}}
+html:not(.touch):not(.short):not(.dreamy) #kys{position:absolute;left:14px;bottom:14px;display:grid;gap:6px;pointer-events:none;font-size:13.5px;color:#e6f2fb;text-shadow:0 1px 3px #061220,0 0 8px #061220b0}
+#kys p{margin:0}#kys kbd{margin-right:8px;background:#0f1b2eb8;border-color:#8fb4cfa0;text-shadow:none}#kys .s,.sail #kys .w{display:none}.sail #kys .s{display:block}
+html:not(.touch) #hud.subm #rec{width:90px!important}
