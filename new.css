@@ -421,3 +421,7 @@ html:not(.touch) #hud.subm #rec{width:90px!important}
 /* кнопка заставки заповнюється, поки вантажиться гра (завантажувач у build.py) */
 #start:disabled{background:linear-gradient(90deg,#2b8fcb var(--p,0%),#2c4a63 0);color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #0b1c2c}
 #icoB>.go+.n{margin-bottom:8px}
+/* вертикальний телефон: логотип, опис і кнопки по центру екрана, напис про права внизу */
+html:not(.short):not(.dsk) #title{align-items:center;justify-content:center;padding-bottom:calc(var(--p) + var(--st));background:radial-gradient(75% 34% at 50% 50%,#0b1a2c94,#0b1a2c52 55%,transparent),linear-gradient(transparent 78%,#0a1a2c80)}
+html:not(.short):not(.dsk) #title :is(#start,.full){margin-left:0;transform:none}
+html:not(.short):not(.dsk) #title .cr_{position:absolute;left:0;right:0;bottom:calc(14px + var(--sb));width:auto;margin:0}
