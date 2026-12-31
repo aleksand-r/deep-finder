@@ -412,11 +412,6 @@ html:not(.touch) #ashore.hot:not(.off):not(.nk){animation:kyHot 1.3s ease-in-out
 html:not(.touch):not(.short):not(.dreamy) #kys{position:absolute;left:14px;bottom:14px;display:grid;gap:6px;pointer-events:none;font-size:13.5px;color:#e6f2fb;text-shadow:0 1px 3px #061220,0 0 8px #061220b0}
 #kys p{margin:0}#kys kbd{margin-right:8px;background:#0f1b2eb8;border-color:#8fb4cfa0;text-shadow:none}#kys .s,.sail #kys .w{display:none}.sail #kys .s{display:block}
 html:not(.touch) #hud.subm #rec{width:90px!important}
-/* сон: куди повернути погляд, коли стрілочок у воді не видно (js/dream.js) */
-#drA{position:absolute;width:62px;height:52px;opacity:0;transition:opacity .35s}#drA.on{opacity:.62}#drA svg{width:100%;height:100%;fill:none;stroke:#fff0b8;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px #061220a0)}
-#drA:is(.l,.r){top:calc(50% - 26px)}#drA.r{right:calc(18px + var(--sr))}#drA.l{left:calc(18px + var(--sl));transform:scaleX(-1)}#drA:is(.u,.d){left:calc(50% - 31px)}#drA.d{bottom:22%;transform:rotate(90deg)}#drA.u{top:24%;transform:rotate(-90deg)}
-#drA path{animation:drA 1.5s ease-in-out infinite}#drA path:nth-child(2){animation-delay:.18s}#drA path:nth-child(3){animation-delay:.36s}@keyframes drA{0%,70%,100%{opacity:.3}30%{opacity:1}}
-@media(prefers-reduced-motion:reduce){#drA path{animation:none}}
 #icoW #icoN{--f:#22324a;--e:transparent;color:#d5e3ef;font-weight:500}
 /* кнопка заставки заповнюється, поки вантажиться гра (завантажувач у build.py) */
 #start:disabled{background:linear-gradient(90deg,#2b8fcb var(--p,0%),#2c4a63 0);color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #0b1c2c}
@@ -425,3 +420,16 @@ html:not(.touch) #hud.subm #rec{width:90px!important}
 html:not(.short):not(.dsk) #title{align-items:center;justify-content:center;padding-bottom:calc(var(--p) + var(--st));background:radial-gradient(75% 34% at 50% 50%,#0b1a2c94,#0b1a2c52 55%,transparent),linear-gradient(transparent 78%,#0a1a2c80)}
 html:not(.short):not(.dsk) #title :is(#start,.full){margin-left:0;transform:none}
 html:not(.short):not(.dsk) #title .cr_{position:absolute;left:0;right:0;bottom:calc(14px + var(--sb));width:auto;margin:0}
+/* вбудований браузер (Telegram тощо): легкий екран із переходом замість завантаження гри, build.py */
+.gate #title :is(.full,#how){display:none}#gate{display:grid;gap:10px;width:min(330px,84vw);text-align:center}#title #gate p{width:auto}#title #gate .n{font-size:14px;line-height:1.35;color:#cfdeeb}#gate div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.short #gate{width:min(400px,52vw);gap:7px;text-align:left}.short #title #gate p{text-align:left;font-size:14px}.short #title #gate .n{font-size:12.5px}.short #gate div{justify-content:flex-start}.short.gate #title>p{display:none}.short.gate #logo{width:200px}.short.gate #title{gap:6px;padding-top:8px;padding-bottom:8px}.short.gate #start{min-height:46px}.short.gate .cr_{display:none}
+/* м'яка підказка про повний екран на березі (js/home.js) */
+#fsT{position:absolute;z-index:3;left:50%;transform:translateX(-50%);top:calc(72px + var(--st));width:min(330px,calc(100% - 24px));padding:12px 14px;border-radius:12px;background:#131d2df2;box-shadow:0 6px 22px #0007;pointer-events:auto;animation:fsT .4s ease-out}#fsT[hidden]{display:none}#fsT p{margin:0 0 10px;font-size:15.5px;line-height:1.35;text-align:center}#fsT div{display:flex;gap:8px}#fsT button{flex:1;min-height:44px;font-size:15px;padding:7px 8px}@media(orientation:portrait){#fsT{top:calc(112px + var(--st))}}@keyframes fsT{from{opacity:0;translate:0 -10px}}@media(prefers-reduced-motion:reduce){#fsT{animation:none}}
+/* версія 63: порада почати з маски, картка подяки */
+.pc.rec{position:relative;background:#27425e;box-shadow:0 0 0 2px var(--sun),0 0 26px #ffc94a59;animation:rec 1.8s ease-in-out infinite alternate}@keyframes rec{from{box-shadow:0 0 0 2px var(--sun),0 0 12px #ffc94a33}to{box-shadow:0 0 0 2px var(--sun),0 0 30px #ffc94a80}}
+#shore .pc .rcb{position:absolute;right:8px;top:-9px;padding:3px 9px;border-radius:9px;background:var(--sun);color:#2a1c00;font:700 12px/1.2 Onest,sans-serif;white-space:nowrap}#shore .pc.rec button{background:linear-gradient(#74d0fa,#35a5e2);color:#06233a}#shore .pc.rec button em{color:#06233a}#shore .pcs:has(.rec){margin-top:14px}
+.scn .gx.rec{filter:drop-shadow(0 0 9px #ffd257) drop-shadow(0 0 20px #ffc94a)}
+.thx{display:grid;place-items:center;height:112px;border-radius:14px 14px 0 0}.thx .face{width:72px;height:72px;font-size:32px;box-shadow:0 0 0 4px #ffffff2e}#card .q_{font-size:17px;line-height:1.4;color:#fff}#card .thx~.ask{color:var(--sun);font:800 22px/1.2 var(--num)}
+.short #card>div:has(.thx){width:min(100%,560px);display:grid;grid-template:auto auto auto 1fr/120px 1fr;padding:0;text-align:left}.short .thx{grid-row:1/5;height:100%;min-height:200px;border-radius:14px 0 0 14px}
+@media(prefers-reduced-motion:reduce){.pc.rec{animation:none}}
+:is(.narrow,.short) body:has(#card:not([hidden])) #achT,:is(.narrow,.short) body:has(#card:not([hidden])) #achT.dv{top:calc(8px + var(--st))!important;bottom:auto!important}
+.narrow .dive #toast.on~#hint{top:222px}.short .dive #toast.on~#hint{top:74px}

@@ -53,4 +53,10 @@ function put(){if(!got)return;const s={...got.s,ts:Date.now()};
 $('movX').onclick=close;$('mov').onclick=e=>{if(e.target==$('mov'))close()};
 addEventListener('keydown',e=>{if($('mov').hidden)return;if(e.code=='Escape')close();if(e.target.tagName!='BUTTON'||e.code!='Enter'&&e.code!='Space')e.stopImmediatePropagation()},true);
 if(!inClaude){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
-return{open,close,pack,short,unpack}})();
+// Прогрес із браузера всередині X тощо приходить у Safari в самому посиланні (…#g=AKVA2.код). Беремо його до запуску гри й лише коли тут своєї гри ще немає.
+// Посилання може скласти будь-хто, тому з рядків прибираємо розмітку, крім простих тегів
+const wash=v=>typeof v=='string'?v.replace(/<(?!\/?(?:b|i|br|small|em)>)[^>]*>?/gi,'').replace(/"/g,'″'):Array.isArray(v)?v.map(wash):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[wash(k),wash(x)])):v;
+const link=/[#&?]g=(AKVA2\.[\w+-]+)/.exec(location.href);let bring=null;
+if(link&&!inClaude){try{history.replaceState(null,'',location.pathname)}catch(e){}
+ bring=(async()=>{try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&old.seen)return;const s=wash((await unpack(link[1])).s);s.ts=Date.now();localStorage.setItem(KEY,JSON.stringify(s))}catch(e){console.warn('link',e.message)}})()}
+return{open,close,pack,short,unpack,bring}})();window.AQWAIT=MOVE.bring;

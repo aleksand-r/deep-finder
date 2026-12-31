@@ -1,4 +1,4 @@
-// «Грай на весь екран»: як поставити гру на головний екран телефона. На заставці під час кожного входу з браузера, на кнопці «На весь екран» і кнопкою в налаштуваннях.
+// «Грай на весь екран»: як поставити гру на головний екран телефона. Відкривають його м'яка підказка на березі, кнопка «На весь екран» і кнопка в налаштуваннях.
 // Назви пунктів з довідок Apple (uk-ua, iOS 27) і Google Chrome (uk). На комп'ютері, у ярлику та всередині Claude вікна немає.
 const HOME=(()=>{
 const $=i=>document.getElementById(i),KEY='aqualanger-home',U=navigator.userAgent,droid=/Android/.test(U),ipad=SCR.ios&&!/iPhone|iPod/.test(U),
@@ -25,12 +25,12 @@ function note(){if(inner||droid)return'';// Chrome на Android має одне 
 function alt(){return!by?'':SCR.own?'Поки що просто повернути гру боком':/iPhone|iPod/.test(U)?'':'Поки що грати в браузері'}
 const goB=c=>`<button id="icoA" class="${c}">${SCR.ios?'Відкрити в Safari':'Відкрити в Chrome'}</button>`;
 function draw(){const L=steps();$('icoB').innerHTML=done?'<p class="ok">Готово. Закрий браузер і відкрий Deep Finder з іконки на головному екрані.</p>':
- `${inner?`<p>Гру відкрито всередині іншого застосунку. Тут не буде повного екрана, а прогрес може зникнути. Спершу відкрий її в ${SCR.ios?'Safari':'Chrome'}.</p>${goB('go')}<p class="n">Кнопка не спрацювала?</p>`:'<p>Для найкращих вражень і повноекранного режиму дуже радимо додати гру на головний екран. Це потрібно зробити лише один раз.</p>'}${ask?'<button id="icoG" class="go">Установити</button>':`<ol class="k${L.length}">${L.map(([p,t])=>`<li><span class="ip" aria-hidden="true">${p}</span><span class="it">${t}</span></li>`).join('')}</ol>`}${inner?'<button id="icoL">Скопіювати посилання</button><p id="icoS" role="status"></p>':''}${note()}${SCR.ios&&!inner&&!other&&window.INAPP?`<div class="nb"><p class="n">Відкрив посилання з Telegram чи іншого застосунку й цих кнопок немає? Спершу відкрий гру в Safari.</p>${goB('')}</div>`:''}${alt()?`<button id="icoN">${alt()}</button>`:''}`;
+ `${inner?`<p>Гру відкрито всередині іншого застосунку. Повний екран є лише в ${SCR.ios?'Safari':'Chrome'}, і прогрес там не зникне.${game.S.seen?' Твоя гра перейде разом із тобою.':''}</p>${goB('go')}<p class="n">Кнопка не спрацювала?</p>`:'<p>Для найкращих вражень і повноекранного режиму дуже радимо додати гру на головний екран. Це потрібно зробити лише один раз.</p>'}${ask?'<button id="icoG" class="go">Установити</button>':`<ol class="k${L.length}">${L.map(([p,t])=>`<li><span class="ip" aria-hidden="true">${p}</span><span class="it">${t}</span></li>`).join('')}</ol>`}${inner?'<button id="icoL">Скопіювати посилання</button><p id="icoS" role="status"></p>':''}${note()}${alt()?`<button id="icoN">${alt()}</button>`:''}`;
  if($('icoA'))$('icoA').onclick=()=>{location.href=INAPP.url};
  if($('icoN'))$('icoN').onclick=()=>{const g=by.go;close();g()};
  if($('icoG'))$('icoG').onclick=async()=>{const a=ask;ask=null;try{a.prompt();const r=await a.userChoice;if(r&&r.outcome=='accepted')done=true}catch(e){}draw()};
  if($('icoL'))$('icoL').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);$('icoS').textContent='Скопійовано.'}catch(e){$('icoS').textContent=u}}}
-function open(o){if(!can)return;by=o&&o.go?o:null;back=document.activeElement;$('icoW').hidden=false;draw();$('icoX').focus({preventScroll:true})}
+function open(o){if(!can)return;by=o&&o.go?o:null;if(inner&&game.S.seen)MOVE.short().then(c=>{INAPP.carry=c.length<6000?c:''},()=>{});back=document.activeElement;$('icoW').hidden=false;draw();$('icoX').focus({preventScroll:true})}
 function close(){$('icoW').hidden=true;$('icoB').textContent='';const o=by;by=null;if(o)o.end();if(back&&back.focus)back.focus({preventScroll:true})}
 $('icoX').onclick=close;$('icoW').onclick=e=>{if(e.target==$('icoW'))close()}// код збереження відкривається поверх, а після нього видно ті самі кроки;
 addEventListener('keydown',e=>{if($('icoW').hidden)return;if(e.code=='Escape')close();if(e.target.tagName!='BUTTON'||e.code!='Enter'&&e.code!='Space')e.stopImmediatePropagation()},true);
@@ -38,6 +38,12 @@ addEventListener('keydown',e=>{if($('icoW').hidden)return;if(e.code=='Escape')cl
 addEventListener('beforeinstallprompt',e=>{if(!can)return;e.preventDefault();ask=e;if(done){done=false;put({})}if(!$('icoW').hidden)draw()});
 addEventListener('appinstalled',()=>{done=true;ask=null;put({ok:1});if(!$('icoW').hidden)draw()});
 $('icoO').hidden=!can;$('icoO').onclick=open;
-// ok: ярлик установлено (знає лише Chrome на Android); тоді замість кроків нагадуємо відкрити гру з іконки. Якщо Chrome знову пропонує встановлення, ярлик видалено.
-if(can){const t=setInterval(()=>{if(game.mode!='title'){clearInterval(t);return}if(window.TITLEOK&&!$('start').disabled&&$('set').hidden&&$('mov').hidden){clearInterval(t);setTimeout(()=>{if(game.mode=='title'&&$('icoW').hidden&&$('set').hidden&&$('mov').hidden)open()},500)}},200)}
+// Спершу гра, потім ярлик: на вході вікон немає. М'яка підказка з'являється на березі після першого занурення або коли гравець уперше поверне телефон боком.
+// d: день останньої підказки, k: скільки їх було; після «Пізніше» наступна через 4, 10 і далі 20 занурень. ok: ярлик установлено (знає лише Chrome на Android).
+if(can){const tip=document.createElement('div');tip.id='fsT';tip.hidden=true;tip.setAttribute('role','status');$('shore').append(tip);let on=false,calm_=0,wide=innerWidth>innerHeight,turned=false;
+ const due=()=>{const o=got(),S=game.S;return!o.ok&&(turned&&!o.k||S.seen&&S.day>1&&(!o.k||S.day<o.d||S.day-o.d>=[4,10,20][Math.min(o.k,3)-1]))};
+ const hide=()=>{on=false;tip.hidden=true;tip.textContent=''};
+ const show=()=>{const o=got();put({...o,k:(o.k||0)+1,d:game.S.day});on=true;tip.innerHTML='<p><b>Подобається?</b> На весь екран ще краще.</p><div><button id="fsN">Пізніше</button><button id="fsY" class="go">Показати як</button></div>';$('fsN').onclick=hide;$('fsY').onclick=()=>{hide();open()}};
+ SCR.sub(()=>{const w=innerWidth>innerHeight;if(w&&!wide&&!SCR.on&&game.mode!='title'){turned=true;if((game.mode=='dive'||game.mode=='sail')&&!got().k&&!got().s){put({...got(),s:1});game.say('На весь екран ще краще. На березі покажу, як.',5)}}wide=w});
+ setInterval(()=>{const q=game.quiet&&$('icoW').hidden&&!$('push').className&&!document.querySelector('#achT.on');calm_=q?calm_+1:0;tip.hidden=!on||!game.quiet;if(on&&!['shore','work','box'].includes(game.mode))hide();if(!on&&calm_>2&&!SCR.on&&due())show()},500)}
 return{open,close,can}})();
