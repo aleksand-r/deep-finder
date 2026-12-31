@@ -1,7 +1,7 @@
 // «Повідомити про помилку»: запис іде в Google Форму власника гри. Поки F порожнє, кнопки в налаштуваннях немає.
 // F: адреса форми до /formResponse, E: номери полів (entry.N) для типу, тексту й даних гри. Обидва є в «заповненому посиланні» форми.
 const REPORT=(()=>{
-const VER=59,F='',E={t:'',x:'',d:''},KEY='aqualanger-rep',MAX=1500,KIND=['Bug','Idea','Feedback'],$=i=>document.getElementById(i);
+const VER=60,F='',E={t:'',x:'',d:''},KEY='aqualanger-rep',MAX=1500,KIND=['Bug','Idea','Feedback'],$=i=>document.getElementById(i);
 const HINT={'Bug':'What happened, and what were you doing just before?','Idea':'What is the game missing?','Feedback':'What do you like and what don\'t you like?'};
 let kind=KIND[0],back=null,busy=false,url=F,ent=E;
 // модель телефона браузер не каже, тож лише система, її версія й розмір екрана

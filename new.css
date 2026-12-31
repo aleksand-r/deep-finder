@@ -418,3 +418,6 @@ html:not(.touch) #hud.subm #rec{width:90px!important}
 #drA path{animation:drA 1.5s ease-in-out infinite}#drA path:nth-child(2){animation-delay:.18s}#drA path:nth-child(3){animation-delay:.36s}@keyframes drA{0%,70%,100%{opacity:.3}30%{opacity:1}}
 @media(prefers-reduced-motion:reduce){#drA path{animation:none}}
 #icoW #icoN{--f:#22324a;--e:transparent;color:#d5e3ef;font-weight:500}
+/* кнопка заставки заповнюється, поки вантажиться гра (завантажувач у build.py) */
+#start:disabled{background:linear-gradient(90deg,#2b8fcb var(--p,0%),#2c4a63 0);color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #0b1c2c}
+#icoB>.go+.n{margin-bottom:8px}

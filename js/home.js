@@ -4,7 +4,7 @@ const HOME=(()=>{
 const $=i=>document.getElementById(i),KEY='aqualanger-home',U=navigator.userAgent,droid=/Android/.test(U),ipad=SCR.ios&&!/iPhone|iPod/.test(U),
  framed=(()=>{try{return window.top!==window.self}catch(e){return true}})(),can=(SCR.ios||droid)&&!SCR.app&&!framed&&!window.claude;
 // браузер усередині Telegram, X, Instagram тощо ярлика не вміє: спершу треба відкрити справжній
-const inner=/Twitter|Instagram|FBAN|FBAV|Telegram|Line\/|; wv\)/.test(U)||SCR.ios&&!/Safari\//.test(U),other=/CriOS|FxiOS|EdgiOS|OPT\//.test(U),
+const inner=!!(window.INAPP&&INAPP.on),other=/CriOS|FxiOS|EdgiOS|OPT\//.test(U),
  ver=+(U.match(/Version\/(\d+)/)||[])[1]||0;
 const got=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},put=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 let back=null,ask=null,done=!!got().ok,by=null;// by: вікно відкрила кнопка «На весь екран» {end, go}
@@ -14,7 +14,7 @@ const bar=(l,r)=>`<span class="ib">${l||''}<i>сайт</i>${r||''}</span>`,hot=d
  row=(d,t,on)=>`<span class="ir${on?' hot':''}">${svg(d)}<em>${t}</em></span>`,icon='<span class="ih"><img alt="" src="icons/icon-192.png"><em>Deep Finder</em></span>',sheet=t=>`<span class="is"><img alt="" src="icons/icon-192.png"><em>Deep Finder</em><b class="hot tx">${t}</b></span>`;
 // крок: картинка, текст
 function steps(){
- if(inner)return[[row(DOT3,SCR.ios?'Відкрити в Safari':'Відкрити в Chrome',1),`Гру відкрито всередині іншого застосунку. Відкрий його меню ••• і вибери «Відкрити в ${SCR.ios?'Safari':'Chrome'}».`],[bar(),'Немає такого пункту? Скопіюй посилання й встав його в браузер сам.']];
+ if(inner)return[[row(DOT3,SCR.ios?'Відкрити в Safari':'Відкрити в Chrome',1),SCR.ios?'Торкнись значка Safari (компас) або меню ••• біля краю екрана й вибери «Відкрити в Safari».':'Торкнись меню ⋮ угорі й вибери «Відкрити в Chrome» або «Відкрити в браузері».'],[bar(),'Немає такого пункту? Скопіюй посилання й встав його в браузер сам.']];
  if(droid)return[[bar('',hot(DOTS)),'Торкнись меню ⋮ біля адреси сайту.'],[row(DOWN,'Установити й створити ярлик',1),'Вибери «Установити й створити ярлик» або «Додати на головний екран».'],[sheet('Установити'),'Підтверди: «Установити».'],[icon,'Відкривай гру з іконки.']];
  const end=[[row(PLUS,'На Початковий екран',1),'Прокрути вниз до «На Початковий екран».'],[sheet('Додати'),'Лиши перемикач увімкненим, торкнись «Додати».'],[icon,'Відкривай гру з іконки.']];
  if(ipad||other||ver&&ver<26)return[[bar('',hot(SHARE)),`Торкнись «Поширити» ${other||ipad?'біля адреси сайту':'на панелі Safari'}.`],...end];
@@ -23,8 +23,10 @@ function note(){if(inner||droid)return'';// Chrome на Android має одне 
  return game.S.seen?'<div class="nb"><p class="n">У грі з іконки прогрес окремий. Щоб не починати спочатку, візьми код збереження і встав його там у налаштуваннях.</p><button data-code>Взяти код збереження</button></div>':'<p class="n">Краще зробити це зараз: у грі з іконки прогрес свій, окремий від браузера.</p>'}
 // ярлик можна відкласти: у браузері лишається те, що він уміє сам
 function alt(){return!by?'':SCR.own?'Поки що просто повернути гру боком':/iPhone|iPod/.test(U)?'':'Поки що грати в браузері'}
+const goB=c=>`<button id="icoA" class="${c}">${SCR.ios?'Відкрити в Safari':'Відкрити в Chrome'}</button>`;
 function draw(){const L=steps();$('icoB').innerHTML=done?'<p class="ok">Готово. Закрий браузер і відкрий Deep Finder з іконки на головному екрані.</p>':
- `<p>Для найкращих вражень і повноекранного режиму дуже радимо додати гру на головний екран. Це потрібно зробити лише один раз.</p>${ask?'<button id="icoG" class="go">Установити</button>':`<ol class="k${L.length}">${L.map(([p,t])=>`<li><span class="ip" aria-hidden="true">${p}</span><span class="it">${t}</span></li>`).join('')}</ol>`}${inner?'<button id="icoL" class="go">Скопіювати посилання</button><p id="icoS" role="status"></p>':''}${note()}${alt()?`<button id="icoN">${alt()}</button>`:''}`;
+ `${inner?`<p>Гру відкрито всередині іншого застосунку. Тут не буде повного екрана, а прогрес може зникнути. Спершу відкрий її в ${SCR.ios?'Safari':'Chrome'}.</p>${goB('go')}<p class="n">Кнопка не спрацювала?</p>`:'<p>Для найкращих вражень і повноекранного режиму дуже радимо додати гру на головний екран. Це потрібно зробити лише один раз.</p>'}${ask?'<button id="icoG" class="go">Установити</button>':`<ol class="k${L.length}">${L.map(([p,t])=>`<li><span class="ip" aria-hidden="true">${p}</span><span class="it">${t}</span></li>`).join('')}</ol>`}${inner?'<button id="icoL">Скопіювати посилання</button><p id="icoS" role="status"></p>':''}${note()}${SCR.ios&&!inner&&!other&&window.INAPP?`<div class="nb"><p class="n">Відкрив посилання з Telegram чи іншого застосунку й цих кнопок немає? Спершу відкрий гру в Safari.</p>${goB('')}</div>`:''}${alt()?`<button id="icoN">${alt()}</button>`:''}`;
+ if($('icoA'))$('icoA').onclick=()=>{location.href=INAPP.url};
  if($('icoN'))$('icoN').onclick=()=>{const g=by.go;close();g()};
  if($('icoG'))$('icoG').onclick=async()=>{const a=ask;ask=null;try{a.prompt();const r=await a.userChoice;if(r&&r.outcome=='accepted')done=true}catch(e){}draw()};
  if($('icoL'))$('icoL').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);$('icoS').textContent='Скопійовано.'}catch(e){$('icoS').textContent=u}}}
