@@ -93,7 +93,6 @@ claude-share{position:absolute;right:16px;top:16px;--claude-color:#eef7ff}
 article{padding:12px 14px;margin:0 0 8px;--e:#3d5875;--f:var(--card)}article p{margin:4px 0 0;font-size:14.5px;color:var(--dim)}article b{color:var(--foam)}.ph{display:grid;place-items:center;clip-path:var(--cut);padding:10px;background:linear-gradient(#3c86b4,#183453)}.ph img{width:132px;height:132px}
 #snd svg,#mgo svg{width:23px;height:23px;flex:none;display:block;fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#boatB,#subB{min-height:44px;padding:8px 12px 8px 9px;flex:none;align-items:center;gap:7px;font-size:14px;--e:var(--sun)}#boatB:not([hidden]),#subB:not([hidden]){display:flex}#snd svg{stroke:var(--dim)}
 #hint:empty{display:none}
-#turn{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#0a1626d9;padding:14px}#turn[hidden]{display:none}#turn>div{position:relative;isolation:isolate;clip-path:var(--cut);background:var(--edge);max-width:430px;padding:20px 20px 18px}#turn>div:before{content:"";position:absolute;inset:1.5px;z-index:-1;clip-path:var(--cut);background:#1b283c}#turn h2{margin:0 0 8px}#turn p{margin:0 0 8px;color:var(--dim);font-size:15px;line-height:1.4}#turn ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.4}#turn li{margin:0 0 7px}.short #turn>div{max-width:560px;padding:14px 20px}.short #turn li{margin:0 0 3px}.short #turn ol{margin-bottom:10px}
 .full{display:flex;align-items:center;gap:10px}.full svg{width:24px;height:24px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.full.on svg{transform:scale(.8)}
 #fullH{position:absolute;left:8px;top:104px;width:42px;height:42px;padding:10px;--e:var(--edge);--f:#1b283c;opacity:.86}.short #fullH{top:95px}
 #fullS svg{stroke:var(--dim)}
@@ -330,7 +329,7 @@ article{padding:12px 14px;margin:0 0 8px;--e:#3d5875;--f:var(--card)}article p{m
 .isl.app{--sr:min(env(safe-area-inset-right,0px),16px)}.isr.app{--sl:min(env(safe-area-inset-left,0px),16px)}.app.land.short{--sb:min(env(safe-area-inset-bottom,0px),12px)}
 #hud,#shore{inset:var(--st) var(--sr) var(--sb) var(--sl)}#stick{position:fixed}
 #title{--p:clamp(20px,6vmin,72px);padding:calc(var(--p) + var(--st)) calc(var(--p) + var(--sr)) calc(var(--p) + var(--sb)) calc(var(--p) + var(--sl))}.short #title{padding:calc(20px + var(--st)) calc(28px + var(--sr)) calc(20px + var(--sb)) calc(28px + var(--sl))}
-#map,#turn{padding:calc(14px + var(--st)) calc(14px + var(--sr)) calc(14px + var(--sb)) calc(14px + var(--sl))}#chart,#set,#mov,#dock{padding:calc(10px + var(--st)) calc(10px + var(--sr)) calc(10px + var(--sb)) calc(10px + var(--sl))}
+#map{padding:calc(14px + var(--st)) calc(14px + var(--sr)) calc(14px + var(--sb)) calc(14px + var(--sl))}#chart,#set,#mov,#dock{padding:calc(10px + var(--st)) calc(10px + var(--sr)) calc(10px + var(--sb)) calc(10px + var(--sl))}
 .short #dock{padding:calc(6px + var(--st)) calc(6px + var(--sr)) calc(6px + var(--sb)) calc(6px + var(--sl))}
 .rot #map{padding:calc(8px + var(--st)) calc(8px + var(--sr)) calc(8px + var(--sb)) calc(8px + var(--sl))}.short #chart{padding:calc(6px + var(--st)) calc(6px + var(--sr)) calc(6px + var(--sb)) calc(6px + var(--sl))}
 #work header{padding-top:calc(16px + var(--st));padding-left:calc(16px + var(--sl));padding-right:calc(16px + var(--sr))}#work footer{padding-bottom:calc(20px + var(--sb))}.short #work header{padding:calc(10px + var(--st)) calc(14px + var(--sr)) 30px calc(14px + var(--sl))}.short #work footer{padding-bottom:calc(10px + var(--sb));padding-left:max(calc(14px + var(--sl)),calc(50% - 330px));padding-right:max(calc(14px + var(--sr)),calc(50% - 330px))}
@@ -358,7 +357,7 @@ button b,.tl b{font-family:inherit}
 #toast{background:#16233aeb;clip-path:none;border-radius:10px}#toast:before{display:none}#hint{clip-path:none;border-radius:10px;background:#142033d0}#vf,#nav{clip-path:none}
 #nav{border-radius:0 8px 8px 0;background:#16233ae0}
 /* вікна */
-#map>div,#chart>div,#dock>div,#set>div,#mov>div,#turn>div{background:var(--win);padding:0;clip-path:none;border-radius:12px;overflow:hidden}#map>div:before,#chart>div:before,#dock>div:before,#set>div:before,#mov>div:before,#turn>div:before{display:none}#turn>div{padding:20px 20px 18px}.short #turn>div{padding:14px 20px}
+#map>div,#chart>div,#dock>div,#set>div,#mov>div{background:var(--win);padding:0;clip-path:none;border-radius:12px;overflow:hidden}#map>div:before,#chart>div:before,#dock>div:before,#set>div:before,#mov>div:before{display:none}
 #map header,#chart header,#dock header,#set header,#mov header{background:none;border-bottom:1px solid var(--hl);padding-right:14px!important}.short #map header{padding:6px 10px 6px 14px!important}
 #mapX,#chX,#dkX,#setX,#movX,#wkX{--e:transparent;--f:#22324a;color:#d5e3ef;font-weight:500}
 #dkF{border-top:1px solid var(--hl);background:var(--win);margin:0;clip-path:none}.short .dkd .act{background:var(--win)}

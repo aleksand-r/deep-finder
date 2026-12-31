@@ -56,16 +56,29 @@ const DITEM=[11,-38];BUILD.dream=buildDream;
 const DGLOW=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,250,220,1)');g.addColorStop(.1,'rgba(255,232,160,.8)');g.addColorStop(.3,'rgba(255,208,110,.13)');g.addColorStop(1,'rgba(255,190,90,0)');x.fillStyle=g;x.fillRect(0,0,128,128);x.globalCompositeOperation='lighter';for(const[w,h]of[[122,3],[3,122]]){const q=x.createRadialGradient(64,64,0,64,64,60);q.addColorStop(0,'rgba(255,245,205,.9)');q.addColorStop(1,'rgba(255,220,140,0)');x.fillStyle=q;x.fillRect(64-w/2,64-h/2,w,h)}
  const m=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.SrcAlphaFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,transparent:true,depthWrite:false,toneMapped:false}));m.renderOrder=7;m.visible=false;scene.add(m);return m})();
 
+// дороговказ: напівпрозорі стрілочки пливуть у воді від гравця до блиску, над дном. Коли дороги не видно, той самий знак стоїть біля краю екрана (#drA)
+const DWAY=(()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,0,.42, .62,0,-.16, .62,0,-.44, 0,0,.14, -.62,0,-.16, -.62,0,-.44],3));g.setIndex([0,1,2,0,2,3,0,3,5,0,5,4]);g.rotateX(-.55);
+ const N=5,L=[],a=V(),b=V(),c=V();for(let i=0;i<N;i++){const m=new T.Mesh(g,new T.MeshBasicMaterial({color:'#fff0b8',side:T.DoubleSide,fog:false,blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,transparent:true,depthWrite:false,toneMapped:false}));m.renderOrder=6;m.visible=false;m.frustumCulled=false;scene.add(m);L.push(m)}
+ // точка дороги за s метрів від гравця: пряма до речі, але не нижче дна й не вище поверхні
+ const at=(p,o,d,s,v)=>{const k=Math.min(1,s/d);v.lerpVectors(p,o,k);v.y=clamp(lerp(p.y-.85,o.y+.5,k),ground(v.x,v.z)+.75,-.7);return v};
+ const off=()=>{for(const m of L)m.visible=false;return''};
+ // k: сила 0..1; повертає бік екрана, куди повернути погляд: l r u d або порожньо
+ return{off,tick(p,o,t,k,calm){const d=Math.hypot(o.x-p.x,o.z-p.z);if(k<=0||d<4)return off();const fade=k*sstep(4,8,d),run=calm?.5:t*.55%1;
+  L.forEach((m,i)=>{const s=2.5+(i+run)*1.25,f=Math.sin(Math.PI*clamp((i+run)/N,0,1));m.visible=s<d-1;at(p,o,d,s,m.position);at(p,o,d,s+.6,b);m.lookAt(b);m.material.opacity=.62*f*fade});
+  at(p,o,d,5,a);cam.updateMatrixWorld();cam.worldToLocal(c.copy(a));const ty=Math.tan(cam.fov/114.592),tx=ty*cam.aspect,z=-c.z;
+  if(z<.2||Math.abs(c.x)>tx*z*.92)return c.x<0?'l':'r';return Math.abs(c.y)>ty*z*.92?c.y>0?'u':'d':''}}})();
+
 // ---------- хід сну ----------
 // c з game.js: say, sfx, me, touch, calm, item() річ на дні, finish(new) кінець; фази: free, air, далі wake() і кадри
-const DREAM=c=>{const $=i=>document.getElementById(i),root=document.documentElement,B=$('drm');let on=false,ph='',t=0,told=0,near=0,cam0=null,camT=0,tm=[],idx=0,held=false;
- const wait=(f,s)=>{const i=setTimeout(f,s*1000);tm.push(i)},clear=()=>{tm.forEach(clearTimeout);tm=[]},show=n=>{B.className=n};
+const DREAM=c=>{const $=i=>document.getElementById(i),root=document.documentElement,B=$('drm'),A=$('drA');let on=false,ph='',t=0,told=0,near=0,cam0=null,camT=0,tm=[],idx=0,held=false;
+ const wait=(f,s)=>{const i=setTimeout(f,s*1000);tm.push(i)},clear=()=>{tm.forEach(clearTimeout);tm=[]},show=n=>{B.className=n},way=s=>{const w=s&&'on '+s;if(A.className!=w)A.className=w};
  const LINES=['Почни з рідної річки: затамуй подих і пірни.','Знайди село, яке сховало озеро.','Купи човен і вийди далеко в море.','Спустись у батискафі туди, де немає сонця.','Відкрий власний музей своїх знахідок.','А одного дня підніми з дна цілий корабель.'],PIC=['st_river','st_lake','st_sea','st_sub','st_mus','st_atl'];
  // картинки кадрів вантажаться, поки гравець плаває
  const pre=()=>PIC.forEach(k=>{const i=new Image();i.src=`gram/${k}.webp`});
  function start(){on=true;ph='free';t=told=near=0;clear();cam0=null;B.hidden=false;show('swim');$('drS').textContent='Пропустити сон';root.classList.add('dreamy');root.classList.remove('dair');pre();c.say(c.touch?'Лівий палець пливе, правий озирається.':'WASD пливти, миша озиратися: клацни, щоб захопити її.',7)}
  function tick(dt){t+=dt;const me=c.me,o=c.item();dreamTick(dt,t);
   if(ph=='free'){me.air=me.max;const d=o?o.p.distanceTo(me.p):0;if(o){const k=clamp(d/40,.05,1),s=(.9+5.4*k)*sstep(1.6,6,d)*(1+.16*Math.sin(t*3.1)+.10*Math.sin(t*7.7));DGLOW.visible=d>1.8;DGLOW.position.copy(me.p).sub(o.p).setLength(Math.min(d*.3,2.2)).add(o.p);DGLOW.position.y+=.25+s*.16;DGLOW.scale.setScalar(s);DGLOW.material.opacity=.55+.35*Math.sin(t*2.3)**2}
+   way(o?DWAY.tick(me.p,o.p,t,sstep(1.5,4,t),c.calm):DWAY.off());
    // без поспіху: спершу дивимось на риф, підказки приходять самі
    if(told<1&&t>9){told=1;c.say(c.touch?'Подивись униз і пливи вперед, щоб пірнути глибше.':'Подивись униз і пливи вперед, щоб пірнути глибше. Пробіл угору, Shift униз.',6)}
    if(told<2&&(t>24||me.p.z<2)){told=2;c.say('О, бачиш? За рифом, у глибині, щось мерехтить.',6);c.sfx.ping()}
@@ -73,13 +86,13 @@ const DREAM=c=>{const $=i=>document.getElementById(i),root=document.documentElem
    if(told>1&&o&&(near+=dt)>(told>2?14:20)&&d>5){near=0;const a=Math.atan2(-(o.p.x-me.p.x),-(o.p.z-me.p.z))-me.yaw,q=Math.atan2(Math.sin(a),Math.cos(a));c.say('Блиск '+(Math.abs(q)<.5?'просто попереду, глибше':Math.abs(q)>2.3?'позаду тебе':q>0?'ліворуч':'праворуч')+'.',4)}}
   else if(ph=='air'){DGLOW.visible=false;if(!held&&(near+=dt)>1.1){held=true;c.say('Повітря закінчується! Угору!',6)}}}
  // річ у руках: повітря, про яке досі не думав, раптом скінчується
- function got(){ph='air';near=0;held=false;c.me.max=30;c.me.air=11.5;root.classList.add('dair');c.sfx.take()}
- function wake(){if(ph=='wake')return;ph='wake';clear();DGLOW.visible=false;show('black');c.out();c.sfx.bub();
+ function got(){ph='air';way(DWAY.off());near=0;held=false;c.me.max=30;c.me.air=11.5;root.classList.add('dair');c.sfx.take()}
+ function wake(){if(ph=='wake')return;ph='wake';clear();DGLOW.visible=false;way(DWAY.off());show('black');c.out();c.sfx.bub();
   wait(()=>{show('black txt');$('drT').textContent='Знову цей сон…'},.9);wait(()=>{show('black');c.shore();cam0=1;camT=0},3.2);wait(()=>show('eyes'),3.8);wait(()=>{show('eyes txt low');$('drT').textContent='Берег рідної річки. Ранок.'},6.2);wait(()=>story(0),9.4)}
  // кадри про весь шлях: самі змінюються, дотик гортає
  function story(i){clear();ph='story';idx=i;if(i>=PIC.length)return end();cam0=null;show('film');$('drS').textContent='Пропустити';const F=$('drF'),im=document.createElement('figure');im.innerHTML=`<img alt="" src="gram/${PIC[i]}.webp"><figcaption>${LINES[i]}</figcaption>`;im.className='k'+i%3+' '+PIC[i];if(F.lastChild)F.lastChild.classList.add('old');F.append(im);while(F.children.length>2)F.firstChild.remove();requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.add('on')));$('drP').innerHTML=PIC.map((_,j)=>`<i class="${j<=i?'y':''}"></i>`).join('');
   if(i==PIC.length-1){show('film last');return}wait(()=>story(i+1),2.9)}
- function end(){clear();on=false;ph='';cam0=null;DGLOW.visible=false;show('');B.hidden=true;$('drF').innerHTML='';root.classList.remove('dreamy','dair');c.finish()}
+ function end(){clear();on=false;ph='';cam0=null;DGLOW.visible=false;way(DWAY.off());show('');B.hidden=true;$('drF').innerHTML='';root.classList.remove('dreamy','dair');c.finish()}
  $('drS').onclick=e=>{e.stopPropagation();if(!on)return;if(ph=='free'||ph=='air')wake();else if(ph=='wake'){clear();c.shore();story(0)}else end()};
  $('drG').onclick=e=>{e.stopPropagation();if(ph=='story')end()};$('drF').onclick=()=>{if(ph=='story'&&idx<PIC.length-1)story(idx+1)};
  addEventListener('keydown',e=>{if(!on||!/Enter|Space|Escape/.test(e.code)||e.repeat)return;if(ph=='story'){e.preventDefault();idx<PIC.length-1?story(idx+1):end()}else if(e.code=='Escape')$('drS').click()},true);

@@ -412,3 +412,9 @@ html:not(.touch) #ashore.hot:not(.off):not(.nk){animation:kyHot 1.3s ease-in-out
 html:not(.touch):not(.short):not(.dreamy) #kys{position:absolute;left:14px;bottom:14px;display:grid;gap:6px;pointer-events:none;font-size:13.5px;color:#e6f2fb;text-shadow:0 1px 3px #061220,0 0 8px #061220b0}
 #kys p{margin:0}#kys kbd{margin-right:8px;background:#0f1b2eb8;border-color:#8fb4cfa0;text-shadow:none}#kys .s,.sail #kys .w{display:none}.sail #kys .s{display:block}
 html:not(.touch) #hud.subm #rec{width:90px!important}
+/* сон: куди повернути погляд, коли стрілочок у воді не видно (js/dream.js) */
+#drA{position:absolute;width:62px;height:52px;opacity:0;transition:opacity .35s}#drA.on{opacity:.62}#drA svg{width:100%;height:100%;fill:none;stroke:#fff0b8;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px #061220a0)}
+#drA:is(.l,.r){top:calc(50% - 26px)}#drA.r{right:calc(18px + var(--sr))}#drA.l{left:calc(18px + var(--sl));transform:scaleX(-1)}#drA:is(.u,.d){left:calc(50% - 31px)}#drA.d{bottom:22%;transform:rotate(90deg)}#drA.u{top:24%;transform:rotate(-90deg)}
+#drA path{animation:drA 1.5s ease-in-out infinite}#drA path:nth-child(2){animation-delay:.18s}#drA path:nth-child(3){animation-delay:.36s}@keyframes drA{0%,70%,100%{opacity:.3}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#drA path{animation:none}}
+#icoW #icoN{--f:#22324a;--e:transparent;color:#d5e3ef;font-weight:500}
